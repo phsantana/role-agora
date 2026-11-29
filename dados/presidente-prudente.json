@@ -1,6 +1,6 @@
 {
  "coletado": "2026-11-28",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-11-28T11:50)",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-11-28T20:51)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -1193,7 +1193,8 @@
    "recf95b11": "Sertanejo",
    "rbc93d4cf": "Encontros e Palestras",
    "rc5b602ea": "Sertanejo",
-   "rcbbd209c": "Sertanejo"
+   "rcbbd209c": "Sertanejo",
+   "r638ce6cd": "Sertanejo"
   },
   "sesc_thermas": {
    "r620d9408": "Teatro",
@@ -1283,66 +1284,6 @@
  },
  "rows": [
   [
-   "ra4ad9a0c",
-   "Cia Pé de Ciranda",
-   "sesc_thermas",
-   "Infantil",
-   "2026-11-28",
-   "11:00",
-   "cia-pe-de-ciranda",
-   0
-  ],
-  [
-   "r0f9cca77",
-   "Elly Guimaraes",
-   "varanda_boa_vista",
-   "Samba",
-   "2026-11-28",
-   "12:00",
-   "elly-guimaraes",
-   6324
-  ],
-  [
-   "r68487454",
-   "Soul do Samba",
-   "varanda_boa_vista",
-   "Samba",
-   "2026-11-28",
-   "12:00",
-   "soul-do-samba",
-   6546
-  ],
-  [
-   "re891e397",
-   "Berta Tofanelli",
-   "varanda_boa_vista",
-   "Brasilidades",
-   "2026-11-28",
-   "12:00",
-   "berta-tofanelli",
-   2330
-  ],
-  [
-   "r09abd8eb",
-   "Ginger And The Peppers",
-   "sesc_thermas",
-   "Rock",
-   "2026-11-28",
-   "16:00",
-   "ginger-and-the-peppers",
-   356226
-  ],
-  [
-   "re29bf5fb",
-   "Felpz",
-   "quinta_aula",
-   "Eletrônica",
-   "2026-11-28",
-   "16:30",
-   "felpz",
-   2178
-  ],
-  [
    "r84f55ed6",
    "Tofano",
    "estacao_foodpark",
@@ -1401,6 +1342,16 @@
    "20:00",
    "denise-leal",
    5918
+  ],
+  [
+   "r638ce6cd",
+   "Diego Costta",
+   "vo_laura_gourmet",
+   "Sertanejo",
+   "2026-11-28",
+   "20:30",
+   "diego-costta",
+   11692
   ],
   [
    "ra133615f",
