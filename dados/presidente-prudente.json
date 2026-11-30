@@ -1,6 +1,6 @@
 {
- "coletado": "2026-11-28",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-11-28T20:51)",
+ "coletado": "2026-11-30",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-11-30T13:03)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -1159,7 +1159,9 @@
    "rea584df5": "Samba",
    "re89b1da1": "Samba",
    "r475d0e10": "Pagode",
-   "rfeabb076": "Sertanejo"
+   "rfeabb076": "Sertanejo",
+   "r444c3195": "Samba",
+   "r7ccccb98": "Samba"
   },
   "cult_bar": {
    "antigo48": "Rock",
@@ -1284,214 +1286,24 @@
  },
  "rows": [
   [
-   "r84f55ed6",
-   "Tofano",
-   "estacao_foodpark",
-   "Sertanejo",
-   "2026-11-28",
-   "18:00",
-   "tofano",
-   6293
-  ],
-  [
-   "r30336207",
-   "Vertex",
-   "overdrive_music_bar",
-   "Pop Rock",
-   "2026-11-28",
-   "18:30",
-   "vertex",
-   348
-  ],
-  [
-   "r6efd56f6",
-   "Matheus Ceará",
-   "toledo_prudente_centro_universitario",
-   "Stand Up",
-   "2026-11-28",
-   "20:00",
-   "matheus-ceara",
-   6818873
-  ],
-  [
-   "rfa132189",
-   "Ernesto Farah",
-   "cult_bar",
-   "Música regional brasileira",
-   "2026-11-28",
-   "20:00",
-   "ernesto-farah",
-   648
-  ],
-  [
-   "rfa29f8f3",
-   "Germano E Guilherme",
-   "alphaville_bar_e_petiscaria",
-   "Sertanejo",
-   "2026-11-28",
-   "20:00",
-   "germano-e-guilherme",
-   837
-  ],
-  [
-   "rfeabb076",
-   "Denise Leal",
-   "bar_da_onca",
-   "Sertanejo",
-   "2026-11-28",
-   "20:00",
-   "denise-leal",
-   5918
-  ],
-  [
-   "r638ce6cd",
-   "Diego Costta",
-   "vo_laura_gourmet",
-   "Sertanejo",
-   "2026-11-28",
-   "20:30",
-   "diego-costta",
-   11692
-  ],
-  [
-   "ra133615f",
-   "Da Silva",
-   "exquina_bar",
-   "MPB",
-   "2026-11-28",
-   "20:30",
-   "da-silva",
-   4085
-  ],
-  [
-   "ra5d5dac1",
-   "Samba Do Caixa",
-   "villa_18_container_bar",
-   "Samba",
-   "2026-11-28",
-   "21:30",
-   "samba-do-caixa",
-   97
-  ],
-  [
-   "r460458e4",
-   "João Marcelo e Juliano",
-   "seu_bastiao_pub",
-   "Sertanejo",
-   "2026-11-28",
-   "22:00",
-   "joao-marcelo-e-juliano",
-   31044
-  ],
-  [
-   "r4c8114b8",
-   "Pedro Henrique e Trevisan",
-   "seu_bastiao_pub",
-   "Sertanejo",
-   "2026-11-28",
-   "22:00",
-   "pedro-henrique-e-trevisan",
-   15083
-  ],
-  [
-   "r55021a42",
-   "DJ Misper",
-   "seu_bastiao_pub",
-   "Eletrônica",
-   "2026-11-28",
-   "22:00",
-   "dj-misper",
-   1927
-  ],
-  [
-   "r5bdff208",
-   "Dj Abduzza",
-   "new_york_lounge_nyl",
-   "Discotecagem",
-   "2026-11-28",
-   "23:00",
-   "dj-abduzza",
-   194
-  ],
-  [
-   "r75505395",
-   "Mariah Bernardes Maia",
-   "new_york_lounge_nyl",
-   "Discotecagem",
-   "2026-11-28",
-   "23:00",
-   "mariah-bernardes-maia",
-   565241
-  ],
-  [
-   "r96f86ae4",
-   "Robson Reis",
-   "choperia_colina_bancarios",
-   "Sertanejo",
-   "2026-11-29",
-   "12:30",
-   "robson-reis",
-   11172
-  ],
-  [
-   "re8ac9a2d",
-   "Bia Marks",
-   "alphaville_bar_e_petiscaria",
-   "Sertanejo",
-   "2026-11-29",
-   "13:30",
-   "bia-marks",
-   7372
-  ],
-  [
-   "r880ac75a",
-   "Circo Imaginário",
-   "sesc_thermas",
-   "Performance",
-   "2026-11-29",
-   "15:00",
-   "circo-imaginario",
-   0
-  ],
-  [
-   "r22fee87c",
-   "Cia Tempos Juncos",
-   "sesc_thermas",
-   "Teatro",
-   "2026-11-29",
-   "16:00",
-   "cia-tempos-juncos",
-   0
-  ],
-  [
-   "rbbc5bdd1",
-   "Pagode Do Kota",
-   "rooftop_bar",
-   "Pagode",
-   "2026-11-29",
-   "18:00",
-   "pagode-do-kota",
-   17991
-  ],
-  [
-   "re9077750",
-   "Qdahorapp",
-   "villa_18_container_bar",
-   "Pagode",
-   "2026-11-29",
-   "20:00",
-   "qdahorapp",
-   299
-  ],
-  [
-   "rf0cfa65c",
+   "r444c3195",
    "Soul do Samba",
-   "villa_18_container_bar",
+   "bar_da_onca",
    "Samba",
-   "2026-11-29",
+   "2026-11-30",
    "20:00",
    "soul-do-samba",
    6546
+  ],
+  [
+   "r7ccccb98",
+   "Samba E Suor",
+   "bar_da_onca",
+   "Samba",
+   "2026-12-03",
+   "20:00",
+   "samba-e-suor",
+   2238
   ],
   [
    "r95d5ea8b",
