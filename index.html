@@ -1168,7 +1168,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .nh-stat .n{display:flex;align-items:center;gap:8px;height:24px;font:700 16px/1.3 var(--display)}
 .nh-stat small{font:400 12px/1.5 var(--body);white-space:nowrap}
 .nh-body{display:flex;flex-direction:column;gap:40px;margin-top:-109px;padding:0 16px}
-.nh-ms+.nh-sec{margin-top:-16px} /* missão → Categorias: 24px; entre as seções: 40px */
+.nh-ms+.nh-sec,.nh-ms+.nh-sec[hidden]+.nh-sec{margin-top:-16px} /* missão → Categorias: 24px; entre as seções: 40px */
 .nh-ic{position:relative;flex:none;display:block;overflow:hidden}
 .nh-ic>span{position:absolute;display:block}
 .nh-ic img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
@@ -3549,8 +3549,8 @@ function nhBase(){var l=nhTodos();return nhCat?l.filter(function(e){return grupo
 function renderNhCats(){
   var n={};nhTodos().forEach(function(e){var g=grupoDe(e.genre);if(g) n[g]=(n[g]||0)+1;});
   var gs=Object.keys(n).sort(function(a,b){return n[b]-n[a]||(NH_GG_POS[a]||99)-(NH_GG_POS[b]||99);});
-  if(nhCat&&!n[nhCat]) nhCat=null;
-  document.getElementById('nh-cats-s').hidden=!gs.length;
+  if(gs.length<2||(nhCat&&!n[nhCat])) nhCat=null; // com uma categoria só, não há o que filtrar: a seção some
+  document.getElementById('nh-cats-s').hidden=gs.length<2;
   document.getElementById('nh-cats').innerHTML=gs.map(function(s){var on=s===nhCat;return '<button type="button" class="nh-cat" data-nh-cat="'+s+'" aria-pressed="'+on+'" aria-label="'+esc(NH_GG[s][2])+', '+plural(n[s],'rolê','rolês')+(on?'. Tocar de novo mostra tudo':'')+'"><span class="bx">'+nhIcGrupo(s)+'</span><span class="t">'+esc(NH_GG[s][2])+'</span></button>';}).join('');
 }
 function nhUnico(l){var v={};return l.filter(function(e){var k=norm(e.name);if(v[k]) return false;v[k]=1;return true;});}
