@@ -3763,15 +3763,27 @@ function nhPvLista(){
   var pts=function(e){var v=VENUES[e.venueKey]||{};return state.profile?(e.aff||0)*10+Math.log10((e.fans||0)+1):Math.log10((e.fans||0)+1)*2+(v.nota||3.5)+(semFotoHc(e)?-3:0)-dayDiff(e.date)*.15;};
   return nhUnico(base.sort(function(a,b){return pts(b)-pts(a)||(a.date-b.date);})).slice(0,5);
 }
-function nhGeneros(base){var c={};base.forEach(function(e){if(e.genre&&e.genre!=='evento'&&(nhCat||!NAO_MUSICAL[e.genre])) c[e.genre]=(c[e.genre]||0)+(state.profile?1+(e.aff||0)/25:1);});
-  return Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b);}).slice(0,6);}
+/* chips de "Rolês que você pode gostar": com gosto salvo (onboarding ou Spotify), primeiro os gêneros que a pessoa escolheu,
+   na ordem de preferência; depois os gêneros da mesma família de gosto (Rentfrow & Gosling, 2003; Pereira, 2015 — TRIBO_DE),
+   pesando quanto a família pesa no gosto dela e quantos rolês o gênero tem. Só entram gêneros com rolê na agenda. */
+function nhGeneros(base){
+  var c={};base.forEach(function(e){if(e.genre&&e.genre!=='evento'&&(nhCat||!NAO_MUSICAL[e.genre])) c[e.genre]=(c[e.genre]||0)+1;});
+  var pop=function(){return Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b);});};
+  if(!state.profile) return pop().slice(0,6);
+  var pr=state.profile,mix=triboUsuario()||mixVazio();
+  var escolhidos=Object.keys(pr).sort(function(a,b){return pr[b]-pr[a];}).filter(function(g){return c[g];});
+  var nota=function(g){var f=triboDe(g);return f?mix[f]*(1+Math.log(1+c[g])):0;};
+  var afins=Object.keys(c).filter(function(g){return escolhidos.indexOf(g)<0&&nota(g)>0;}).sort(function(a,b){return nota(b)-nota(a)||a.localeCompare(b);});
+  var l=escolhidos.concat(afins).slice(0,6);
+  return l.length?l:pop().slice(0,6); // nada do gosto na agenda (ou categoria sem música): mostra o que tem
+}
 function nhLi(e){return '<button type="button" class="nh-li" data-nh-ev="'+e.id+'" aria-label="'+esc(e.name)+', '+esc(nhOnde(e))+', '+quando(e.date)+'">'+skImg(e)+'<span class="tx"><span class="nh-nm">'+esc(e.name)+'</span>'+nhMeta(e)+'</span></button>';}
 function nhCard(e){return '<button type="button" class="nh-card" data-nh-ev="'+e.id+'" aria-label="'+esc(e.name)+', '+esc(nhOnde(e))+', '+quando(e.date)+'">'+skImg(e)+'<span class="tx"><span class="nh-nm">'+esc(e.name)+'</span><span class="nh-meta">'+nhIc('cal',12)+'<span>'+esc(nhQuando(e))+'</span></span></span></button>';}
 function nhGdots(n,i){document.getElementById('nh-gdots').innerHTML=n>1?Array.apply(null,{length:n}).map(function(_,k){return '<img'+(k===i?' class="on" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSImIzE5NTsmIzEyOTt0b21vcy9Eb3QiPgo8Y2lyY2xlIGlkPSJDaGVja2VkPVRydWUiIGN4PSI4IiBjeT0iOCIgcj0iOCIgZmlsbD0iI0QxMEE4NyIvPgo8L2c+Cjwvc3ZnPgo="':' src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDggOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMTk1OyYjMTI5O3RvbW9zL0RvdCI+CjxjaXJjbGUgaWQ9IkNoZWNrZWQ9RmFsc2UiIG9wYWNpdHk9IjAuNCIgY3g9IjQiIGN5PSI0IiByPSI0IiBmaWxsPSIjRDEwQTg3Ii8+CjwvZz4KPC9zdmc+Cg=="')+' alt="">';}).join(''):'';}
 function renderNhGostar(base){
   var gs=nhGeneros(base);if(gs.indexOf(nhGen)<0) nhGen=gs[0]||null;
   document.getElementById('nh-chips').innerHTML=gs.map(function(g){return '<button type="button" class="nh-chip" data-nh-gen="'+esc(g)+'" aria-pressed="'+(g===nhGen)+'">'+esc(g)+'</button>';}).join('');
-  var l=nhUnico(base.filter(function(e){return e.genre===nhGen;}).sort(state.profile?byTop:byList)).slice(0,8),cols='';
+  var l=nhUnico(base.filter(function(e){return e.genre===nhGen;}).sort(function(a,b){return state.profile?(e_aff(b)-e_aff(a))||(semFotoHc(a)-semFotoHc(b))||byTop(a,b):byList(a,b);})).slice(0,8),cols=''; // mais compatível primeiro; no empate, quem tem foto
   for(var i=0;i<l.length;i+=2) cols+='<div class="nh-col">'+evHtml(l[i])+(l[i+1]?evHtml(l[i+1]):'')+'</div>'; // o mesmo item da lista do radar
   var g=document.getElementById('nh-grid');g.innerHTML=cols||'<p class="nh-vazio">Nenhum rolê desse gênero agora.</p>';g.scrollLeft=0;nhGdots(Math.ceil(l.length/2),0);
   document.getElementById('nh-gostar').hidden=!gs.length;
