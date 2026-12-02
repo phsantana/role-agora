@@ -1520,6 +1520,78 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .ob-man{margin-top:16px;scroll-margin-top:16px}
 .ob-man .ob-busca{margin-top:0}
 @media (prefers-reduced-motion:reduce){.ob-plat[aria-busy=true] .ob-plat-ic{animation:none}}
+/* ---------- Página de cupons ---------- */
+.screen.cp{background:var(--surface);color:var(--text)}
+.cp-topo{background:#FCE7F2;padding:max(16px,env(safe-area-inset-top,0px)) 16px 72px;border-radius:0 0 40px 40px}
+.cp-bar{max-width:430px;margin:0 auto;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px}
+.cp-back{width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.cp-title{margin:0;text-align:center;font:700 22px/1.3 var(--display);color:var(--text)}
+.cp-ajuda{border:0;background:none;padding:12px 0;font:600 14px/1.5 var(--body);color:#7A0650;cursor:pointer}
+.cp-status{margin:8px 0 0;text-align:center;font:400 16px/1.5 var(--body);color:#7A0650}
+.cp-in{max-width:430px;margin:-56px auto 0;padding:0 16px calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:32px}
+.cp-eco{position:relative;display:flex;align-items:center;gap:8px;width:100%;padding:20px;border:1px solid #F0F0F0;border-radius:var(--r-lg);background:#fff;box-shadow:0 8px 24px rgba(23,23,23,.08);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cp-eco .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cp-eco .t{font:600 18px/1.4 var(--body)}
+.cp-eco .v{display:flex;align-items:center;gap:6px;font:700 32px/1.2 var(--display)}
+.cp-eco .d{font:400 14px/1.5 var(--body);color:var(--text-2)}
+.cp-eco-il{flex:none;width:96px;height:96px;margin:-8px -4px -8px 0;filter:drop-shadow(0 6px 10px rgba(209,10,135,.25))}
+.cp-hoje{display:flex;align-items:center;gap:12px;margin-top:-16px;padding:16px;border-radius:var(--r-lg);background:#171717;color:#fff}
+.cp-hoje .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.cp-hoje b{font:700 16px/1.4 var(--body)}
+.cp-hoje .tx span{font:400 13px/1.4 var(--body);color:rgba(255,255,255,.75)}
+.cp-cont{flex:none;display:flex;flex-direction:column;align-items:center;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.12)}
+.cp-cont span{font:400 11px/1.3 var(--body);color:rgba(255,255,255,.75)}
+.cp-cont time{font:700 18px/1.3 var(--body);font-variant-numeric:tabular-nums;color:#FFC21A}
+.cp-sec{display:flex;flex-direction:column;gap:12px}
+.cp-sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cp-h{margin:0;font:700 20px/1.3 var(--display)}
+.cp-sub{margin:2px 0 0;font:400 14px/1.5 var(--body);color:var(--text-2)}
+.cp-quads{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cp-q{position:relative;aspect-ratio:1/1;border:0;border-radius:18px;background:#F5F5F5;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.cp-q:active{transform:scale(.94)}
+.cp-q:focus-visible,.cp-card:focus-visible,.cp-eco:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.cp-q.usado{background:#fff;border:1.5px dashed #D4D4D4}
+.cp-q.trava .cad{position:absolute;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#fff;color:#737373;display:grid;place-items:center}
+.cp-q.vip{background:linear-gradient(160deg,#9B5CFF,#6A1FE0);color:#fff;display:flex;flex-direction:column;gap:2px}
+.cp-q.vip .vip-t{font:800 13px/1 var(--display);letter-spacing:.06em}
+.cp-resta{margin:0;font:400 16px/1.5 var(--body);color:var(--text-2)}
+.cp-resta b{font-weight:700}
+.cp-rail{display:flex;gap:12px;margin:0 -16px;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.cp-rail::-webkit-scrollbar{display:none}
+.cp-card{position:relative;flex:none;width:164px;display:flex;flex-direction:column;border:1px solid #E5E5E5;border-radius:var(--r-lg);background:#fff;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer;scroll-snap-align:start}
+.cp-card img{width:100%;height:84px;object-fit:cover;display:block}
+.cp-card .tx{display:flex;flex-direction:column;padding:10px 14px 14px;border-top:1.5px dashed #E5E5E5}
+.cp-card small{font:400 13px/1.3 var(--body);color:var(--text-2)}
+.cp-card b{font:700 22px/1.25 var(--body);color:#D10A87}
+.cp-card .min{font:400 13px/1.4 var(--body);color:var(--text-2)}
+.cp-card .onde{margin-top:6px;font:600 13px/1.4 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-card.usado{opacity:.55}
+.cp-card.usado b{color:var(--text-2)}
+.cp-tag{position:absolute;left:10px;top:10px;padding:2px 10px;border-radius:var(--r-pill);background:#171717;color:#fff;font:600 12px/1.5 var(--body)}
+.cp-cta{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;align-items:center;padding:20px;border:1px solid #E5E5E5;border-radius:var(--r-lg)}
+.cp-cta .ic{width:48px;height:48px;display:grid;place-items:center}
+.cp-cta .ic svg{width:44px;height:44px}
+.cp-cta .tx{display:flex;flex-direction:column;min-width:0}
+.cp-cta .tx>b{font:700 18px/1.3 var(--display)}
+.cp-cta .tx>span{font:400 14px/1.5 var(--body);color:var(--text-2)}
+.cp-cta .cod{font-weight:700;color:var(--text);letter-spacing:.04em}
+.cp-btn{grid-column:1/-1;height:48px;margin-top:12px;border:1.5px solid var(--action);border-radius:var(--r-pill);background:#fff;color:var(--action);font:600 16px/1.5 var(--body);cursor:pointer}
+.cp-cta.vip{background:#F6F0FF;border-color:#E6D9FF}
+.cp-cta.vip .cp-btn{border-color:#7B2FF7;color:#6A1FE0;background:#fff}
+.cp-btn:hover{background:var(--action-subtle)}
+.cp-miss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cp-miss li{display:flex;align-items:center;gap:10px;font:400 14px/1.5 var(--body);color:var(--text-2)}
+.cp-miss li span:nth-child(2){flex:1}
+.cp-miss li b{color:var(--text);font-weight:600}
+.cp-miss .b{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #D4D4D4;display:grid;place-items:center;font:700 12px/1 var(--body);color:#fff}
+.cp-miss li.ok .b{background:#FF7A2F;border-color:#FF7A2F}
+.cp-miss li.ok{color:var(--text)}
+.cp-nota{text-align:center;margin-top:-8px}
+.cp-ajuda-l{margin:12px 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:400 16px/1.5 var(--body);color:var(--text-2)}
+.cp-ajuda-l b{color:var(--text)}
+.cp-hist{list-style:none;margin:16px 0 0;padding:0}
+.cp-hist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #F0F0F0}
+.cp-hist small{display:block;font-size:12px;color:var(--text-2)}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -1839,6 +1911,7 @@ html.ob-on{overflow:hidden}
 <section class="screen evs" id="evs" role="dialog" aria-modal="true" aria-labelledby="evs-title" aria-hidden="true"></section>
 <section class="screen vs evs" id="vs" role="dialog" aria-modal="true" aria-labelledby="vs-title" aria-hidden="true"></section>
 <section class="screen ar evs" id="ar" role="dialog" aria-modal="true" aria-labelledby="ar-title" aria-hidden="true"></section>
+<section class="screen cp" id="cp" role="dialog" aria-modal="true" aria-labelledby="cp-title" aria-hidden="true"></section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="handle"></div><button class="close" id="sheet-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div id="sheet-body"></div></div>
 <nav class="navbar" id="navbar" aria-label="Menu principal">
@@ -3417,7 +3490,7 @@ function openAvisos(){
 document.getElementById('bell').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();openAvisos();});
 document.getElementById('nav-agenda').onclick=openAgenda;
 document.getElementById('nav-radar').onclick=function(){var estava=homeOpen;if(agOpen) closeAgenda();closeHome();window.scrollTo({top:0,behavior:estava?'auto':'smooth'});};
-[].forEach.call(document.querySelectorAll('[data-nav]'),function(b){b.onclick=function(){toast(b.dataset.nav+' fica fora deste protótipo. Aqui é só o Radar.');};});
+[].forEach.call(document.querySelectorAll('[data-nav]'),function(b){b.onclick=function(){if(b.dataset.nav==='Cupom'){openCupons();return;}toast(b.dataset.nav+' fica fora deste protótipo. Aqui é só o Radar.');};});
 
 /* ---------- Agenda automática ----------
    Monta agendas com os rolês 60%+ a sua cara dos próximos 14 dias, sem horário batendo:
@@ -3584,7 +3657,8 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&sheet.cla
 var evsEl=document.getElementById('evs'),evsOpen=false,evsLastFocus=null,evsId=null;
 var vsEl=document.getElementById('vs'),vsOpen=false,vsLastFocus=null,vsKey=null;
 var arEl=document.getElementById('ar'),arOpen=false,arLastFocus=null,arNome=null;
-function syncScreenLock(){var h=document.documentElement,mt=document.getElementById('meta-tema');if(mt) mt.content=homeOpen&&!agOpen&&!evsOpen&&!vsOpen&&!arOpen?'#D10A87':'#FFFFFF';h.classList.toggle('screen-open',agOpen||evsOpen||vsOpen||arOpen||homeOpen);h.classList.toggle('home-on',homeOpen&&!agOpen&&!evsOpen&&!vsOpen&&!arOpen);
+var cpEl=document.getElementById('cp'),cpOpen=false,cpLastFocus=null,cpTimer=null;
+function syncScreenLock(){var h=document.documentElement,mt=document.getElementById('meta-tema');if(mt) mt.content=cpOpen?'#FCE7F2':homeOpen&&!agOpen&&!evsOpen&&!vsOpen&&!arOpen?'#D10A87':'#FFFFFF';h.classList.toggle('screen-open',agOpen||evsOpen||vsOpen||arOpen||cpOpen||homeOpen);h.classList.toggle('home-on',homeOpen&&!agOpen&&!evsOpen&&!vsOpen&&!arOpen&&!cpOpen);
   document.getElementById('nav-home').toggleAttribute('aria-current',homeOpen);if(homeOpen) document.getElementById('nav-home').setAttribute('aria-current','page');
   document.getElementById('nav-radar').toggleAttribute('aria-current',!homeOpen);if(!homeOpen) document.getElementById('nav-radar').setAttribute('aria-current','page');}
 /* ---------- Home: aba da navbar ---------- */
@@ -4224,7 +4298,7 @@ function nhMissoes(){
     var b=t.closest('[data-nh-ev],[data-open]');if(b){openEvent(b.getAttribute('data-nh-ev')||b.getAttribute('data-open'));return;}
     b=t.closest('[data-nh-gen]');if(b){nhGen=b.getAttribute('data-nh-gen');renderNhGostar(nhBase());return;}
     b=t.closest('[data-nh-cat]');if(b){var k=b.getAttribute('data-nh-cat');nhCat=nhCat===k?null:k;nhPvIdx=0;nhGen=null;renderNh();['nh-pvr','nh-perto','nh-fds','nh-grid','nh-chips'].forEach(function(id){var x=document.getElementById(id);if(x) x.scrollLeft=0;});nhDots(document.getElementById('nh-pvr').children.length,0);return;}
-    if(t.closest('#nh-stat-cupom')){nhCupons();return;}
+    if(t.closest('#nh-stat-cupom')){openCupons();return;}
     if(t.closest('#nh-stat-ag')){openAgenda();return;}
     if(t.closest('#nh-bell')){openAvisos();return;}
     if(t.closest('#nh-city')){abrirBuscaCidade();return;}
@@ -4241,7 +4315,7 @@ function nhMissoes(){
   setInterval(function(){
     var n=r.children.length,c=r.children[0];
     if(!homeOpen||n<2||!c||document.hidden||Date.now()-pvParado<5000||document.getElementById('nh').classList.contains('carregando')) return;
-    if(document.documentElement.classList.contains('locked')||evsOpen||vsOpen||arOpen||agOpen) return;
+    if(document.documentElement.classList.contains('locked')||evsOpen||vsOpen||arOpen||cpOpen||agOpen) return;
     var passo=c.offsetWidth+8,i=Math.round(r.scrollLeft/passo),prox=i+1>=n?0:i+1;
     r.scrollTo({left:prox*passo,behavior:reduceMotion?'auto':'smooth'});
   },3000);
@@ -4660,6 +4734,103 @@ function renderArtistPage(nome){
   var ag=document.getElementById('ar-ag-lista');if(ag) listaPorMes(ag,A.fut,function(id){closeArtistPage();if(vsOpen) closeVenuePage();openEvent(id);},false,arShowCard);
   arEl.querySelectorAll('[data-ar-local]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-ar-local');closeArtistPage();openVenuePage(k);};});
   arEl.querySelectorAll('[data-artista]').forEach(function(b){b.onclick=function(){openArtistPage(b.getAttribute('data-artista'));};});
+}
+/* ---------- Página de cupons (modelo "clube": economia total, cupons de hoje com contador, 4 tipos de cupom) ----------
+   Protótipo: os cupons são exemplos e valem só no dia de hoje; o que você usa fica guardado no aparelho. */
+var CP_VIP=[['Cupom VIP','R$ 20','Mínimo R$ 80'],['Cupom VIP','R$ 15','Sem mínimo'],['VIP','2 por 1','No chope'],['VIP','Entrada grátis','Em 1 rolê'],['Cupom VIP','R$ 10','Sem mínimo']];
+var CP_MISSAO={agenda:['Missão','R$ 5','Salve um rolê na agenda'],lugar:['Missão','R$ 5','Salve um lugar favorito'],cupom:['Missão','1 drink','Pegue um cupom']};
+var CP_COR={lugar:'#D10A87',vip:'#7B2FF7',missao:'#FF7A2F',mgm:'#1E810D'};
+function cpHoje(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function cpLer(k,def){try{var v=JSON.parse(localStorage.getItem(k));return v==null?def:v;}catch(e){return def;}}
+function cpGrava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function cpUsados(){var u=cpLer('radar-cupons-usados',{});return u.dia===cpHoje()?u:{dia:cpHoje(),ids:{}};} // zera a cada dia: cupom só vale hoje
+function cpVip(){return !!cpLer('radar-vip',false);}
+function cpValor(v){var m=/R\$\s*(\d+)/.exec(v);if(m) return +m[1];if(/%/.test(v)) return 12;if(/drink|chope|2 por 1/i.test(v)) return 18;if(/Entrada/i.test(v)) return 25;return 10;}
+function cpBRL(n){return 'R$ '+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function cpTicket(cor,vazio){return '<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4V7.5z" fill="'+(vazio?'#D4D4D4':cor)+'"/><path d="M14.5 7v10" stroke="#fff" stroke-width="1.3" stroke-dasharray="1.4 1.4"/><text x="9" y="13.6" font-size="6" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">%</text></g></svg>';}
+var CP_CADEADO='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function cpLista(){ // todos os cupons de hoje, por tipo
+  var L={lugar:[],vip:[],missao:[],mgm:[]};
+  var locs=Object.keys(VENUES).filter(function(k){var v=VENUES[k];return v.lat!=null&&cuponsDoLocal(k).length;}).sort(function(a,b){return km(ME,VENUES[a])-km(ME,VENUES[b]);}).slice(0,8);
+  locs.forEach(function(k){var c=cuponsDoLocal(k)[0];L.lugar.push({id:'l-'+k,tipo:'lugar',r:c[0],v:c[1],min:c[2],k:k,onde:VENUES[k].name});});
+  CP_VIP.forEach(function(c,i){L.vip.push({id:'v-'+i,tipo:'vip',r:c[0],v:c[1],min:c[2],onde:'Qualquer lugar parceiro',trava:!cpVip()});});
+  NH_MISSOES.forEach(function(m){var c=CP_MISSAO[m[0]],ok=nhFeita(m[0]);L.missao.push({id:'m-'+m[0],tipo:'missao',r:c[0],v:c[1],min:c[2],onde:'Qualquer lugar parceiro',trava:!ok,missao:m[1]});});
+  var ind=cpLer('radar-indicados',0);for(var i=0;i<ind;i++) L.mgm.push({id:'g-'+i,tipo:'mgm',r:'Indicação',v:'R$ 10',min:'Sem mínimo',onde:'Qualquer lugar parceiro'});
+  return L;
+}
+function openCupons(){
+  if(sheet.classList.contains('open')) closeSheet();
+  if(!cpOpen) cpLastFocus=document.activeElement;
+  renderCupons();cpEl.scrollTop=0;
+  if(!cpOpen){cpOpen=true;cpEl.classList.add('open');cpEl.setAttribute('aria-hidden','false');syncScreenLock();}
+  clearInterval(cpTimer);cpTimer=setInterval(cpRelogio,1000);
+  setTimeout(function(){var b=document.getElementById('cp-back');if(b) b.focus({preventScroll:true});},50);
+}
+function closeCupons(){cpOpen=false;clearInterval(cpTimer);cpEl.classList.remove('open');cpEl.setAttribute('aria-hidden','true');syncScreenLock();
+  if(homeOpen) renderNh();if(cpLastFocus&&cpLastFocus.focus&&document.contains(cpLastFocus)) cpLastFocus.focus({preventScroll:true});}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&cpOpen&&!sheet.classList.contains('open')){ev.stopImmediatePropagation();closeCupons();}},true);
+var cpDiaVisto=null;
+function cpRelogio(){ // contagem regressiva até 23:59:59 de hoje (os cupons de hoje somem à meia-noite)
+  var el=document.getElementById('cp-relogio');if(!el) return;
+  if(cpDiaVisto&&cpDiaVisto!==cpHoje()){renderCupons();return;}
+  var n=new Date(),fim=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((fim-n)/1000));
+  el.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(x){return String(x).padStart(2,'0');}).join(':');
+  el.setAttribute('datetime','PT'+Math.floor(s/3600)+'H'+Math.floor(s%3600/60)+'M');
+}
+function cpQuadros(lista,usados){ // quadradinhos estilo "clube": cheio = disponível, tracejado = usado, roxo com cadeado = VIP bloqueado
+  return '<div class="cp-quads">'+lista.map(function(c){var usado=!!usados.ids[c.id],cor=CP_COR[c.tipo];
+    if(c.trava&&c.tipo==='vip') return '<button type="button" class="cp-q trava vip" data-cp="'+c.id+'" aria-label="Cupom VIP '+esc(c.v)+', exclusivo para assinantes"><span class="vip-t">VIP</span>'+CP_CADEADO+'</button>';
+    if(c.trava) return '<button type="button" class="cp-q trava" data-cp="'+c.id+'" aria-label="Cupom bloqueado: '+esc(c.missao)+'">'+cpTicket(cor,true)+'<span class="cad">'+CP_CADEADO+'</span></button>';
+    return '<button type="button" class="cp-q'+(usado?' usado':'')+'" data-cp="'+c.id+'" aria-label="'+esc(c.r+' '+c.v)+(usado?', já usado hoje':'')+'">'+cpTicket(cor,usado)+'</button>';}).join('')+'</div>';
+}
+function cpResta(lista,usados){var tot=lista.filter(function(c){return !c.trava;}).length,rest=lista.filter(function(c){return !c.trava&&!usados.ids[c.id];}).length;return {tot:tot,rest:rest};}
+function renderCupons(){
+  cpDiaVisto=cpHoje();
+  var L=cpLista(),U=cpUsados(),vip=cpVip(),eco=cpLer('radar-economia',0),todos=[].concat(L.lugar,L.vip,L.missao,L.mgm);
+  var disp=todos.filter(function(c){return !c.trava&&!U.ids[c.id];}).length;
+  var rl=cpResta(L.lugar,U),rv=cpResta(L.vip,U),rm=cpResta(L.missao,U),ind=cpLer('radar-indicados',0),cod='ROLE'+(1000+hash(String(state.city.name)+'eu')%9000);
+  function sec(id,titulo,sub,extra,corpo){return '<section class="cp-sec" aria-labelledby="'+id+'"><div class="cp-sec-h"><div><h2 class="cp-h" id="'+id+'">'+titulo+'</h2><p class="cp-sub">'+sub+'</p></div>'+(extra||'')+'</div>'+corpo+'</section>';}
+  cpEl.innerHTML='<div class="cp-topo"><div class="cp-bar"><button type="button" class="cp-back" id="cp-back" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>'+
+      '<h1 class="cp-title" id="cp-title">Cupons</h1><button type="button" class="cp-ajuda" id="cp-ajuda">Ajuda</button></div>'+
+      '<p class="cp-status">'+(vip?'<b>VIP ativo</b> · Assinatura':'<b>Sem assinatura</b> · Plano grátis')+'</p></div>'+
+    '<div class="cp-in">'+
+    '<button type="button" class="cp-eco" id="cp-eco"><span class="tx"><span class="t">Economia total</span><span class="v">'+cpBRL(eco)+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="d">'+(eco?'Continue aproveitando os cupons':'Use um cupom e comece a economizar')+'</span></span><span class="cp-eco-il" aria-hidden="true">'+cpTicket('#D10A87',false).replace('width="32" height="32"','width="96" height="96"')+'</span></button>'+
+    '<div class="cp-hoje" role="group" aria-label="Cupons de hoje"><div class="tx"><b>'+disp+(disp===1?' cupom disponível':' cupons disponíveis')+' hoje</b><span>Valem só até meia-noite. Amanhã tem cupom novo.</span></div><div class="cp-cont"><span>Acabam em</span><time id="cp-relogio">--:--:--</time></div></div>'+
+    sec('cp-t-lugar','Dos lugares',plural(L.lugar.length,'lugar perto de você','lugares perto de você'),'',
+      '<div class="cp-rail">'+L.lugar.map(function(c){var usado=!!U.ids[c.id];return '<button type="button" class="cp-card'+(usado?' usado':'')+'" data-cp="'+c.id+'"><img src="'+(vfoto(c.k)||ph(c.onde,generoDoLocal(c.k)))+'" alt=""><span class="tx"><small>'+esc(c.r)+'</small><b>'+esc(c.v)+'</b><span class="min">'+esc(c.min)+'</span><span class="onde">'+esc(c.onde)+'</span></span>'+(usado?'<span class="cp-tag">Usado</span>':'')+'</button>';}).join('')+'</div>'+
+      '<p class="cp-resta">Restam <b style="color:'+CP_COR.lugar+'">'+rl.rest+' de '+rl.tot+'</b> cupons</p>')+
+    sec('cp-t-vip','Da assinatura VIP',vip?'5 pra usar em qualquer lugar parceiro':'Exclusivos pra quem é VIP','',
+      cpQuadros(L.vip,U)+(vip?'<p class="cp-resta">Restam <b style="color:'+CP_COR.vip+'">'+rv.rest+' de '+rv.tot+'</b> cupons</p>':
+      '<div class="cp-cta vip"><span class="ic">'+cpTicket('#7B2FF7',false)+'</span><div class="tx"><b>Seja VIP</b><span>5 cupons exclusivos todo dia, em qualquer lugar parceiro</span></div><button type="button" class="cp-btn" id="cp-assinar">Quero ser VIP</button></div>'))+
+    sec('cp-t-missao','De missões','Cumpra missões e ganhe cupons','',
+      cpQuadros(L.missao,U)+'<ul class="cp-miss">'+L.missao.map(function(c){return '<li class="'+(c.trava?'':'ok')+'"><span class="b" aria-hidden="true">'+(c.trava?'':'✓')+'</span><span>'+esc(c.missao)+'</span><b>'+esc(c.v)+'</b></li>';}).join('')+'</ul>'+
+      '<p class="cp-resta">'+(rm.tot?'Restam <b style="color:'+CP_COR.missao+'">'+rm.rest+' de '+rm.tot+'</b> cupons liberados':'Nenhum cupom liberado ainda')+'</p>')+
+    sec('cp-t-mgm','Por indicação','Ganhe R$ 10 por amigo que criar conta','',
+      (ind?cpQuadros(L.mgm,U):'')+
+      '<div class="cp-cta mgm"><span class="ic">'+cpTicket('#1E810D',false)+'</span><div class="tx"><b>Indique o Rolê Agora</b><span>Seu código: <b class="cod">'+cod+'</b> · '+(ind?plural(ind,'amigo entrou','amigos entraram'):'nenhum amigo entrou ainda')+'</span></div><button type="button" class="cp-btn" id="cp-indicar">Convidar amigos</button></div>')+
+    '<p class="prot-note cp-nota">Protótipo: os cupons são exemplos e não valem de verdade.</p></div>';
+  cpRelogio();
+  document.getElementById('cp-back').onclick=closeCupons;
+  document.getElementById('cp-ajuda').onclick=function(){openSheet('<h2 class="h3" id="sheet-title">Como funcionam os cupons</h2><ul class="cp-ajuda-l"><li><b>Dos lugares:</b> cada lugar parceiro libera seus cupons do dia.</li><li><b>Da assinatura VIP:</b> 5 cupons por dia pra quem assina, em qualquer lugar parceiro.</li><li><b>De missões:</b> cumpra missões no app e libere cupons.</li><li><b>Por indicação:</b> ganhe R$ 10 em cupom quando um amigo cria conta com o seu código.</li></ul><p class="desc-lg muted">Os cupons valem só no dia: à meia-noite eles somem e chegam os de amanhã.</p>'+(vip?'<button type="button" class="btn secondary lg block" id="cp-sair-vip">Cancelar o VIP (simulação)</button>':''),'Como funcionam os cupons');
+    var sv=document.getElementById('cp-sair-vip');if(sv) sv.onclick=function(){cpGrava('radar-vip',false);closeSheet();renderCupons();toast('Assinatura VIP cancelada.');};};
+  document.getElementById('cp-eco').onclick=function(){var h=cpLer('radar-economia-hist',[]);openSheet('<p class="eyebrow">Economia total</p><h2 class="h3" id="sheet-title">'+cpBRL(eco)+'</h2>'+(h.length?'<ul class="cp-hist">'+h.slice(-10).reverse().map(function(x){return '<li><span>'+esc(x.t)+'<small>'+esc(x.d)+'</small></span><b>'+cpBRL(x.v)+'</b></li>';}).join('')+'</ul>':'<p class="desc-lg muted">Você ainda não usou nenhum cupom. Quando usar, a economia aparece aqui.</p>'),'Economia total');};
+  var as=document.getElementById('cp-assinar');if(as) as.onclick=function(){openSheet('<p class="eyebrow">Assinatura</p><h2 class="h3" id="sheet-title">Rolê Agora VIP</h2><p class="desc-lg muted">5 cupons exclusivos todo dia em qualquer lugar parceiro, entrada grátis em rolês selecionados e 2 por 1 no chope.</p><button type="button" class="btn primary lg block" id="cp-vip-ok">Assinar (simulação)</button><p class="prot-note">Protótipo: nenhuma cobrança é feita.</p>','Rolê Agora VIP');
+    document.getElementById('cp-vip-ok').onclick=function(){cpGrava('radar-vip',true);closeSheet();renderCupons();toast('Pronto! Você agora é VIP e liberou 5 cupons hoje.');};};
+  document.getElementById('cp-indicar').onclick=function(){var txt='Bora pro rolê? Cria sua conta no Rolê Agora com o meu código '+cod+' e a gente ganha cupom.';
+    if(navigator.share){navigator.share({title:'Rolê Agora',text:txt}).catch(function(){});return;}
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Convite copiado. É só colar pros amigos.');},function(){toast(txt);});};
+  cpEl.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-cp'),c=todos.filter(function(x){return x.id===id;})[0];if(c) cpAbrir(c);};});
+}
+function cpAbrir(c){
+  if(c.trava&&c.tipo==='vip'){document.getElementById('cp-assinar').click();return;}
+  if(c.trava){openSheet('<p class="eyebrow">Missão</p><h2 class="h3" id="sheet-title">'+esc(c.missao)+'</h2><p class="desc-lg muted">Cumpra a missão pra liberar um cupom de '+esc(c.v)+' hoje.</p><button type="button" class="btn primary lg block" id="cp-ok">Entendi</button>','Missão');document.getElementById('cp-ok').onclick=closeSheet;return;}
+  var U=cpUsados(),usado=!!U.ids[c.id],cod='RADAR'+(10+hash(c.id+cpHoje())%90);
+  openSheet('<p class="eyebrow">'+(c.tipo==='lugar'?'Cupom • '+esc(c.onde):c.tipo==='vip'?'Cupom VIP':c.tipo==='missao'?'Cupom de missão':'Cupom de indicação')+'</p><h2 class="h3" id="sheet-title">'+esc(c.r+' '+c.v)+'</h2><p class="desc-lg muted">'+esc(c.min)+'. Vale só hoje, até meia-noite. Mostre o código no caixa antes de pedir a conta.</p>'+
+    '<div class="cupom-code" aria-label="Código do cupom">'+cod+'</div>'+(usado?'<p class="desc-lg muted">Você já usou este cupom hoje.</p>':'<button type="button" class="btn primary lg block" id="cp-usar">Copiar código e usar</button>')+'<p class="prot-note">Exemplo gerado para o protótipo: o cupom não vale de verdade.</p>',c.r+' '+c.v);
+  var b=document.getElementById('cp-usar');if(b) b.onclick=function(){var ok=function(){var U2=cpUsados(),val=cpValor(c.v);U2.ids[c.id]=1;cpGrava('radar-cupons-usados',U2);cpGrava('radar-economia',cpLer('radar-economia',0)+val);
+      var h=cpLer('radar-economia-hist',[]);h.push({t:c.r+' '+c.v+(c.tipo==='lugar'?' • '+c.onde:''),d:new Date().toLocaleDateString('pt-BR'),v:val});cpGrava('radar-economia-hist',h);
+      try{localStorage.setItem('radar-cupom-pego','1');}catch(e){}closeSheet();renderCupons();toast('Código '+cod+' copiado. Você economizou cerca de '+cpBRL(val)+'.');};
+    try{navigator.clipboard.writeText(cod).then(ok,ok);}catch(e){ok();}};
 }
 function pData(d,h){var a=d.split('-'),b=(h||'20:00').split(':');return new Date(+a[0],+a[1]-1,+a[2],+b[0],+b[1]);}
 function renderVenuePage(k){
