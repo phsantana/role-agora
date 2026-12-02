@@ -105,7 +105,7 @@ p,h1,h2,h3,h4{margin:0}
 .badge.fogo{background:#171717;color:var(--inverse);font-weight:600}
 .lota-t{font-weight:600;color:var(--text)}
 .hero .lota{position:absolute;left:0;background:#171717;color:var(--inverse);font-weight:600;font-size:12px;padding:6px 8px 6px 16px;border-radius:0 var(--r-pill) var(--r-pill) 0;display:flex;gap:var(--s-2xsm);align-items:center}
-.tile .fogo-ic{position:absolute;right:8px;top:40px;width:28px;height:28px;border-radius:50%;background:rgba(23,23,23,.7);display:grid;place-items:center}
+.tile .fogo-ic{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:rgba(23,23,23,.7);display:grid;place-items:center}
 .pin .tag{display:inline-flex;align-items:center;gap:2px}
 .pin .ring{position:relative}
 .pin .pin-estrela{position:absolute;z-index:2;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow)}
@@ -322,11 +322,12 @@ button.tchip:hover{background:var(--action-subtle)}
 .tile{position:relative;height:152px;border-radius:var(--r-lg);overflow:hidden;border:0;padding:0;text-align:left;color:var(--inverse);background:#171717;scroll-snap-align:start}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* degradê preto embaixo: contraste pro nome, data e distância */
+.tile .b~.fogo-ic{top:48px} /* com selo, o foguinho desce pra não encostar */
 .tile .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.92) 100%)}
-.tile .b{position:absolute;left:8px;top:8px}
-.tile .t{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column}
+.tile .b{position:absolute;left:12px;top:12px}
+.tile .t{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column}
 .tile .t .desc-sm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .t b{font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .t b{display:block;font-weight:600;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* título em uma linha só */
 
 /* Lista vertical (EventCard vertical) */
 .group{margin-top:var(--s-m)}
@@ -1351,6 +1352,47 @@ img.sk{object-position:-9999px 0}
 .screen.evs.carregando :is(h1,h2,h3,p):not(.screen-bar *),.screen.evs.carregando img:not(.nh-ic img),.screen.evs.carregando :is(.photo,.vid){background-color:#262626!important;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 100%)!important}
 @media (prefers-reduced-motion:reduce){.screen.carregando :is(.photo,.vid){animation:none}}
 @media (prefers-reduced-motion:reduce){.sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{animation:none}}
+/* ---------- Login (primeira tela depois da splash) e conexão de streaming no onboarding ---------- */
+.login{position:fixed;inset:0;z-index:950;background:var(--surface);color:var(--text);overflow-y:auto;overscroll-behavior:contain;transition:opacity .3s ease,transform .3s ease}
+.login[hidden]{display:none}
+.login.sai{opacity:0;transform:translateY(16px)}
+html.lg-on{overflow:hidden}
+.lg-in{max-width:430px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(48px,calc(env(safe-area-inset-top,0px) + 32px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.lg-logo{display:block;width:200px;height:72px;margin:0 auto}
+.login .lg-h{margin-top:40px;text-align:center}
+.lg-form{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.lg-campo{display:flex;flex-direction:column;gap:4px}
+/* Input / Text do Huszár DS: fundo surface, borda 1px, pill, padding 16, gap 16, ícone 24, texto 16px, descrição 14px */
+.ds-txt{display:flex;align-items:center;gap:16px;height:56px;padding:0 16px;border:1px solid #D4D4D4;border-radius:var(--r-pill);background:var(--surface);transition:border-color .15s}
+.ds-txt:focus-within{border-color:var(--text)}
+.ds-txt.erro{border-color:var(--live)}
+.ds-txt input{flex:1;min-width:0;height:24px;border:0;outline:0;background:transparent;padding:0;font:400 16px/1.5 var(--body);color:var(--text)}
+.ds-txt input::placeholder{color:var(--text-2);opacity:1}
+.nh-ic.cinza img{filter:brightness(0);opacity:.6}
+.lg-ver{flex:none;border:0;background:none;padding:8px 0;color:var(--text-2);font:600 14px/1.5 var(--body);cursor:pointer}
+.lg-erro{margin:0 0 0 16px;font:400 14px/1.5 var(--body);color:var(--live)}
+.lg-link{border:0;background:none;padding:8px 0;color:var(--action);font:600 14px/1.5 var(--body);cursor:pointer}
+.lg-esq{align-self:flex-end;margin:-8px 0 0}
+.lg-form .btn{margin-top:8px}
+.login .ob-ou{margin-top:24px}
+.lg-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:53px;margin-top:24px;border:1px solid #D4D4D4;border-radius:var(--r-pill);background:var(--surface);color:var(--text);font:600 14px/1.5 var(--body);cursor:pointer;transition:background .15s,transform .12s}
+.lg-google:hover{background:var(--subtle)}.lg-google:active{transform:scale(.98)}
+.lg-google[aria-busy=true]{opacity:.7;cursor:progress}
+.lg-pe{margin:24px 0 0;text-align:center;font:400 14px/1.5 var(--body);color:var(--text-2)}
+.lg-nota{margin:auto 0 0;padding-top:24px;text-align:center;font:400 12px/1.5 var(--body);color:var(--text-2)}
+.ob-streams{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.ob-stream{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:1px solid #D4D4D4;border-radius:var(--r-pill);background:var(--surface);color:var(--text);font:600 14px/1.5 var(--body);cursor:pointer;transition:background .15s,transform .12s}
+.ob-stream:hover{background:var(--subtle)}.ob-stream:active{transform:scale(.96)}
+.ob-stream .nh-ic img{filter:brightness(0)}
+.ob-stream[aria-pressed=true]{border-color:#24990F;background:#E9F5E7;color:#1E810D}
+.ob-eq{display:flex;align-items:flex-end;gap:2px;width:24px;height:24px;padding:3px 2px}
+.ob-eq i{flex:1;background:currentColor;border-radius:1px}
+.ob-eq i:nth-child(1){height:40%}.ob-eq i:nth-child(2){height:70%}.ob-eq i:nth-child(3){height:100%}.ob-eq i:nth-child(4){height:55%}
+.ob-streams+.ob-ou{margin-top:24px}
+.ob-ou+.ob-busca{margin-top:16px}
+html.ob-on .scrim{z-index:955}html.ob-on .sheet{z-index:960}
+html.ob-on .toast,html.lg-on .toast{z-index:970}
+@media (prefers-reduced-motion:reduce){.login,.lg-google,.ob-stream{transition:none}}
 /* ---------- Onboarding (primeiro acesso): gêneros e cidade, tema claro ---------- */
 .ob{position:fixed;inset:0;z-index:900;background:var(--surface);color:var(--text);overflow-y:auto;overscroll-behavior:contain;transition:opacity .3s ease,transform .3s ease}
 .ob.sai{opacity:0;transform:translateY(16px)}
@@ -1417,9 +1459,25 @@ html.ob-on{overflow:hidden}
 @keyframes sp-onda{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(2.6)}}
 @media (prefers-reduced-motion:reduce){.sp-anel,.sp-gota,.sp-ponta{animation:none}.sp-onda{display:none}.splash .sp-logo{transition:none}}
 </style>
+<section class="login" id="lg" role="dialog" aria-modal="true" aria-labelledby="lg-t" hidden><div class="lg-in">
+  <img class="lg-logo" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI3MiIgdmlld0JveD0iMCAwIDIwMCA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IlJvbCYjMTk1OyYjMTcwOyBBZ29yYS9Mb2dvdGlwbyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNzAuODEgNTkuMzc1MUMxNzIuOTExIDU5LjM3NTEgMTc0Ljk2IDU5LjE1MzcgMTc2LjkzNSA1OC43MzEyQzE3My41NjkgNjUuMzMyOCAxNzAuODEgNzAuMjU4MSAxNzAuODEgNzAuMjU4MUMxNzAuODEgNzAuMjU4MSAxNjguMDUyIDY1LjMzNTEgMTY0LjY4NSA1OC43MzEyQzE2Ni42NiA1OS4xNTM3IDE2OC43MDkgNTkuMzc1MSAxNzAuODEgNTkuMzc1MVpNMTcwLjgxIDE4LjQxNDVDMTY1Ljg2MiAxOC40MTQ1IDE2MS44NTIgMjIuNDI0NyAxNjEuODUyIDI3LjM3NDhDMTYxLjg1MiAzMi4zMjQ4IDE3MC44MSA1MC40NzM2IDE3MC44MSA1MC40NzM2QzE3MC44MSA1MC40NzM2IDE3OS43NyAzMi4zMjI2IDE3OS43NyAyNy4zNzQ4QzE3OS43NyAyMi40MjcgMTc1Ljc2IDE4LjQxNDUgMTcwLjgxIDE4LjQxNDVaTTE3MC44MSAxLjAwMjI2QzE1NC42OSAxLjAwMjI2IDE0MS42MjUgMTQuMDY5OSAxNDEuNjI1IDMwLjE4NzZDMTQxLjYyNSA0NC4yMDY0IDE1MS41MDkgNTUuOTE2MiAxNjQuNjg4IDU4LjcyOUMxNTkuNDE5IDQ4LjM5NTEgMTUyLjY2MSAzMy45NTE1IDE1Mi42NjEgMjcuODMzNEMxNTIuNjYxIDE3LjgwOSAxNjAuNzg4IDkuNjgyMzkgMTcwLjgxMiA5LjY4MjM5QzE4MC44MzcgOS42ODIzOSAxODguOTYzIDE3LjgwOSAxODguOTYzIDI3LjgzMzRDMTg4Ljk2MyAzMy45NDkzIDE4Mi4yMDYgNDguMzk1MSAxNzYuOTM3IDU4LjcyOUMxOTAuMTE2IDU1LjkxMzkgMjAwIDQ0LjIwNDEgMjAwIDMwLjE4NzZDMjAwIDE0LjA2NzYgMTg2LjkzMiAxIDE3MC44MTUgMUwxNzAuODEgMS4wMDIyNlpNNy4zNzQyNyAzNi4wNzUySDE0Ljc4N1YyNy45NzU3SDE4LjAzMzVMMjMuNDE5NiAzNi4wNzUySDMxLjk3NzhMMjUuNTk3NiAyNi43NTM1QzI4LjkyMSAyNS4zMzkyIDMxLjA5ODkgMjIuNjI4IDMxLjA5ODkgMTguNTM4N1YxOC40NjE5QzMxLjA5ODkgMTUuODI1NCAzMC4yOTY5IDEzLjc2MjYgMjguNzI4OSAxMi4yMzMxQzI2LjkzMjggMTAuMzk4NiAyNC4xMDY1IDkuMzI5OTQgMjAuMDE3MiA5LjMyOTk0SDcuMzY5NzVWMzYuMDc1Mkg3LjM3NDI3Wk0xNC43ODQ3IDIyLjE2NzFWMTUuNzQ4NUgxOS42Mzc2QzIyLjEyMDYgMTUuNzQ4NSAyMy42NTAxIDE2LjgxOTQgMjMuNjUwMSAxOC45MjA2VjE4Ljk5NzRDMjMuNjUwMSAyMC45NDQ5IDIyLjE5NzQgMjIuMTY5NCAxOS42NzYgMjIuMTY5NEgxNC43ODQ3VjIyLjE2NzFaTTQ4LjI5MiAzNi42MTA3QzU2LjU0NTEgMzYuNjEwNyA2Mi43MzMzIDMwLjM4MTkgNjIuNzMzMyAyMi43MDI2VjIyLjYyNThDNjIuNzMzMyAxNC45NDY1IDU2LjYxOTcgOC43OTQ1IDQ4LjM2NjUgOC43OTQ1QzQwLjExMzQgOC43OTQ1IDMzLjkyNTMgMTUuMDIzMyAzMy45MjUzIDIyLjcwMjZWMjIuNzc5NEMzMy45MjUzIDMwLjQ1ODcgNDAuMDM4OSAzNi42MTA3IDQ4LjI5MiAzNi42MTA3Wk00OC4zNjg4IDI5LjkyMzJDNDQuMzE3OSAyOS45MjMyIDQxLjUzIDI2LjU2MTQgNDEuNTMgMjIuNzAyNlYyMi42MjU4QzQxLjUzIDE4Ljc2NjkgNDQuMjQzNCAxNS40ODE5IDQ4LjI5MiAxNS40ODE5QzUyLjM0MDYgMTUuNDgxOSA1NS4xNjkyIDE4Ljg0MzcgNTUuMTY5MiAyMi43MDI2VjIyLjc3OTRDNTUuMTY5MiAyNi42MzgyIDUyLjQ1NTggMjkuOTIzMiA0OC4zNjg4IDI5LjkyMzJaTTY2LjU5MjEgMzYuMDc1Mkg4Ni45NTcyVjI5LjU3OThINzQuMDA0OFY5LjMyOTk0SDY2LjU5MjFWMzYuMDc1MlpNOTAuMTI3IDM2LjA3NTJIMTExLjgzVjI5Ljc3MTlIOTcuNDYyOFYyNS41MzEySDExMC4zVjE5LjY4NjVIOTcuNDYyOFYxNS42MzU2SDExMS42MzhWOS4zMzIySDkwLjEyN1YzNi4wNzc1VjM2LjA3NTJaTTkzLjEwNjkgNy41MzM4Mkg5Ny42OTFMMTAwLjkwMSA1LjIwMjI1TDEwNC4xMTIgNy41MzM4MkgxMDguNzczTDEwMy44ODEgMS4yMzA0NEg5Ny45OTgzTDkzLjEwNjkgNy41MzM4MlpNMCA2OS43MjI2SDcuNzk0NUw5LjcwNTgzIDY0Ljk0NjVIMjAuMDIxN0wyMS45NjkyIDY5LjcyMjZIMjkuOTE3M0wxOC41MzA2IDQyLjc4NzVIMTEuMzg2N0wwIDY5LjcyMjZaTTExLjg4MTUgNTkuMTc2M0wxNC44OTk5IDUxLjU3MzlMMTcuODc5OSA1OS4xNzYzSDExLjg4MTVaTTQ0LjQzMzEgNzAuMjU4MUM0OS4yODYxIDcwLjI1ODEgNTMuMjIxNyA2OC40NjE5IDU2LjA0ODEgNjYuMTMyNlY1NC4wOTc1SDQzLjc0NjNWNTkuNTIySDQ5LjAxOTVWNjIuNzY4NkM0Ny45MTI0IDYzLjQ5MzggNDYuNTM2NSA2My44NzU2IDQ0Ljc0MDQgNjMuODc1NkM0MC40OTk3IDYzLjg3NTYgMzcuNDgxNCA2MC43ODA0IDM3LjQ4MTQgNTYuNDYyOVY1Ni4zODYxQzM3LjQ4MTQgNTIuMjk2OCA0MC40NjEzIDQ5LjA1MDMgNDQuMzIwMiA0OS4wNTAzQzQ2Ljk1NjggNDkuMDUwMyA0OC44NjU4IDQ5Ljk2NzUgNTAuNzc3MiA1MS41NzE2TDU1LjEzMzEgNDYuMzM2OUM1Mi4zMDY3IDQzLjg5MjMgNDguOTgxMSA0Mi40Mzk2IDQ0LjI4MTggNDIuNDM5NkMzNS45OTAyIDQyLjQzOTYgMjkuODc2NiA0OC41NTMyIDI5Ljg3NjYgNTYuMzQ3N1Y1Ni40MjQ1QzI5Ljg3NjYgNjQuNTI0IDM2LjEwNTUgNzAuMjU1OCA0NC40MzMxIDcwLjI1NThWNzAuMjU4MVpNNzMuNjIzIDcwLjI1ODFDODEuODc2MSA3MC4yNTgxIDg4LjA2NDIgNjQuMDI5MiA4OC4wNjQyIDU2LjM1VjU2LjI3MzFDODguMDY0MiA0OC41OTM5IDgxLjk1MDcgNDIuNDQxOSA3My42OTc1IDQyLjQ0MTlDNjUuNDQ0NCA0Mi40NDE5IDU5LjI1NjIgNDguNjcwNyA1OS4yNTYyIDU2LjM1VjU2LjQyNjhDNTkuMjU2MiA2NC4xMDYgNjUuMzY5OCA3MC4yNTgxIDczLjYyMyA3MC4yNTgxWk03My42OTk4IDYzLjU3MDZDNjkuNjQ4OSA2My41NzA2IDY2Ljg2MSA2MC4yMDg4IDY2Ljg2MSA1Ni4zNVY1Ni4yNzMxQzY2Ljg2MSA1Mi40MTQzIDY5LjU3NDMgNDkuMTI5MyA3My42MjMgNDkuMTI5M0M3Ny42NzE2IDQ5LjEyOTMgODAuNTAwMiA1Mi40OTExIDgwLjUwMDIgNTYuMzVWNTYuNDI2OEM4MC41MDAyIDYwLjI4NTYgNzcuNzg2OCA2My41NzA2IDczLjY5OTggNjMuNTcwNlpNOTEuOTIzMSA2OS43MjI2SDk5LjMzNThWNjEuNjIzMUgxMDIuNTgyTDEwNy45NzEgNjkuNzIyNkgxMTYuNTI5TDExMC4xNDkgNjAuNDAwOEMxMTMuNDcyIDU4Ljk4NjUgMTE1LjY1IDU2LjI3NTQgMTE1LjY1IDUyLjE4NjFWNTIuMTA5M0MxMTUuNjUgNDkuNDcyNyAxMTQuODQ4IDQ3LjQxIDExMy4yODIgNDUuODgwNUMxMTEuNDg2IDQ0LjA0NiAxMDguNjYgNDIuOTc3MyAxMDQuNTcxIDQyLjk3NzNIOTEuOTIzMVY2OS43MjI2Wk05OS4zMzU4IDU1LjgxNDVWNDkuMzk1OUgxMDQuMTg5QzEwNi42NzIgNDkuMzk1OSAxMDguMjAxIDUwLjQ2NjggMTA4LjIwMSA1Mi41Njc5VjUyLjY0NDdDMTA4LjIwMSA1NC41OTIyIDEwNi43NDggNTUuODE2OCAxMDQuMjI3IDU1LjgxNjhIOTkuMzM1OFY1NS44MTQ1Wk0xMTYuNzk1IDY5LjcyMjZIMTI0LjU5TDEyNi41MDEgNjQuOTQ2NUgxMzYuODE3TDEzOC43NjUgNjkuNzIyNkgxNDYuNzEzTDEzNS4zMjYgNDIuNzg3NUgxMjguMTgyTDExNi43OTUgNjkuNzIyNlpNMTI4LjY3OSA1OS4xNzYzTDEzMS42OTggNTEuNTczOUwxMzQuNjc4IDU5LjE3NjNIMTI4LjY3OVoiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8wXzYpIi8+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8wXzYiIHgxPSIwIiB5MT0iMzUuNjMwMiIgeDI9IjE5OS45OTUiIHkyPSIzNS42MzAyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNDNzIyOTAiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRTEyQTI2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Rolê Agora">
+  <h1 class="ob-h lg-h" id="lg-t">Bora pro rolê?</h1>
+  <form class="lg-form" id="lg-form" novalidate>
+    <div class="lg-campo"><label class="sr" for="lg-u">E-mail ou usuário</label><div class="ds-txt"><span class="nh-ic cinza" style="width:24px;height:24px" aria-hidden="true"><span style="inset:5.21% 11.08%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4LjY3OTkiIGhlaWdodD0iMjEuNSIgdmlld0JveD0iMCAwIDE4LjY3OTkgMjEuNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTkuMzM5ODQgMTEuNUM2LjE2OTg0IDExLjUgMy41ODk4NCA4LjkyIDMuNTg5ODQgNS43NUMzLjU4OTg0IDIuNTggNi4xNjk4NCAwIDkuMzM5ODQgMEMxMi41MDk4IDAgMTUuMDg5OCAyLjU4IDE1LjA4OTggNS43NUMxNS4wODk4IDguOTIgMTIuNTA5OCAxMS41IDkuMzM5ODQgMTEuNVpNOS4zMzk4NCAxLjVDNi45OTk4NCAxLjUgNS4wODk4NCAzLjQxIDUuMDg5ODQgNS43NUM1LjA4OTg0IDguMDkgNi45OTk4NCAxMCA5LjMzOTg0IDEwQzExLjY3OTggMTAgMTMuNTg5OCA4LjA5IDEzLjU4OTggNS43NUMxMy41ODk4IDMuNDEgMTEuNjc5OCAxLjUgOS4zMzk4NCAxLjVaIiBmaWxsPSIjNTI1MjUyIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE3LjkyOTkgMjEuNUMxNy41MTk5IDIxLjUgMTcuMTc5OSAyMS4xNiAxNy4xNzk5IDIwLjc1QzE3LjE3OTkgMTcuMyAxMy42NiAxNC41IDkuMzQwMDQgMTQuNUM1LjAxOTk5IDE0LjUgMS41IDE3LjMgMS41IDIwLjc1QzEuNSAyMS4xNiAxLjE2IDIxLjUgMC43NSAyMS41QzAuMzQgMjEuNSAwIDIxLjE2IDAgMjAuNzVDMCAxNi40OCA0LjE4OTk5IDEzIDkuMzQwMDQgMTNDMTQuNDkgMTMgMTguNjc5OSAxNi40OCAxOC42Nzk5IDIwLjc1QzE4LjY3OTkgMjEuMTYgMTguMzM5OSAyMS41IDE3LjkyOTkgMjEuNVoiIGZpbGw9IiM1MjUyNTIiLz4KPC9nPgo8L3N2Zz4K" alt=""></span></span><input id="lg-u" type="text" autocomplete="username" placeholder="E-mail ou usuário" aria-describedby="lg-u-e"></div><p class="lg-erro" id="lg-u-e" hidden></p></div>
+    <div class="lg-campo"><label class="sr" for="lg-s">Senha</label><div class="ds-txt"><span class="nh-ic cinza" style="width:24px;height:24px" aria-hidden="true"><span style="inset:5.21%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIxLjUiIGhlaWdodD0iMjEuNSIgdmlld0JveD0iMCAwIDIxLjUgMjEuNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE2Ljc1IDkuNUMxNi4zNCA5LjUgMTYgOS4xNiAxNiA4Ljc1VjYuNzVDMTYgMy42IDE1LjExIDEuNSAxMC43NSAxLjVDNi4zOSAxLjUgNS41IDMuNiA1LjUgNi43NVY4Ljc1QzUuNSA5LjE2IDUuMTYgOS41IDQuNzUgOS41QzQuMzQgOS41IDQgOS4xNiA0IDguNzVWNi43NUM0IDMuODUgNC43IDAgMTAuNzUgMEMxNi44IDAgMTcuNSAzLjg1IDE3LjUgNi43NVY4Ljc1QzE3LjUgOS4xNiAxNy4xNiA5LjUgMTYuNzUgOS41WiIgZmlsbD0iIzUyNTI1MiIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMC43NSAxOEM4Ljk2IDE4IDcuNSAxNi41NCA3LjUgMTQuNzVDNy41IDEyLjk2IDguOTYgMTEuNSAxMC43NSAxMS41QzEyLjU0IDExLjUgMTQgMTIuOTYgMTQgMTQuNzVDMTQgMTYuNTQgMTIuNTQgMTggMTAuNzUgMThaTTEwLjc1IDEzQzkuNzkgMTMgOSAxMy43OSA5IDE0Ljc1QzkgMTUuNzEgOS43OSAxNi41IDEwLjc1IDE2LjVDMTEuNzEgMTYuNSAxMi41IDE1LjcxIDEyLjUgMTQuNzVDMTIuNSAxMy43OSAxMS43MSAxMyAxMC43NSAxM1oiIGZpbGw9IiM1MjUyNTIiLz4KPHBhdGggaWQ9IlZlY3Rvcl8zIiBkPSJNMTUuNzUgMjEuNUg1Ljc1QzEuMzQgMjEuNSAwIDIwLjE2IDAgMTUuNzVWMTMuNzVDMCA5LjM0IDEuMzQgOCA1Ljc1IDhIMTUuNzVDMjAuMTYgOCAyMS41IDkuMzQgMjEuNSAxMy43NVYxNS43NUMyMS41IDIwLjE2IDIwLjE2IDIxLjUgMTUuNzUgMjEuNVpNNS43NSA5LjVDMi4xNyA5LjUgMS41IDEwLjE4IDEuNSAxMy43NVYxNS43NUMxLjUgMTkuMzIgMi4xNyAyMCA1Ljc1IDIwSDE1Ljc1QzE5LjMzIDIwIDIwIDE5LjMyIDIwIDE1Ljc1VjEzLjc1QzIwIDEwLjE4IDE5LjMzIDkuNSAxNS43NSA5LjVINS43NVoiIGZpbGw9IiM1MjUyNTIiLz4KPC9nPgo8L3N2Zz4K" alt=""></span></span><input id="lg-s" type="password" autocomplete="current-password" placeholder="Senha" aria-describedby="lg-s-e"><button type="button" class="lg-ver" id="lg-ver" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div><p class="lg-erro" id="lg-s-e" hidden></p></div>
+    <button type="button" class="lg-link lg-esq" id="lg-esq">Esqueci minha senha</button>
+    <button type="submit" class="btn primary lg block" id="lg-entrar">Entrar</button>
+  </form>
+  <p class="ob-ou"><span>ou</span></p>
+  <button type="button" class="lg-google" id="lg-google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Entrar com Google</span></button>
+  <p class="lg-pe">Não tem conta? <button type="button" class="lg-link" id="lg-criar">Criar conta</button></p>
+  <p class="lg-nota">Protótipo: nenhum dado sai do seu navegador.</p>
+</div></section>
 <section class="ob" id="ob" role="dialog" aria-modal="true" aria-labelledby="ob-t1" hidden>
   <div class="ob-step" data-step="1"><header class="ob-top"><span class="ob-esp"></span><div class="ob-prog" aria-label="Passo 1 de 2"><i class="on"></i><i></i></div><button type="button" class="ob-pular" id="ob-pular">Pular</button></header>
     <div class="ob-body"><h1 class="ob-h" id="ob-t1">Quais rolês você curte?</h1><p class="ob-sub">Escolha e a gente acha rolês pra você.</p>
+      <div class="ob-streams" role="group" aria-label="Conectar streaming"><button type="button" class="ob-stream" data-ob-stream="spotify"><span class="nh-ic" style="width:24px;height:24px" aria-hidden="true"><span style="inset:5.21% 5.21% 5.21% 5.25%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIxLjQ5IiBoZWlnaHQ9IjIxLjUiIHZpZXdCb3g9IjAgMCAyMS40OSAyMS41IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iR3JvdXAiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTAuNzQgMjEuNUM3Ljg3IDIxLjUgNS4xOCAyMC4zOCAzLjE1IDE4LjM1QzEuMTIgMTYuMzIgMCAxMy42MSAwIDEwLjc0QzAgNy44NyAxLjEyIDUuMTggMy4xNSAzLjE1QzUuMTggMS4xMiA3Ljg4IDAgMTAuNzUgMEMxMy42MiAwIDE2LjMxIDEuMTIgMTguMzQgMy4xNUMyMC4zNyA1LjE4IDIxLjQ5IDcuODkgMjEuNDkgMTAuNzZDMjEuNDkgMTMuNjMgMjAuMzcgMTYuMzIgMTguMzQgMTguMzVDMTYuMzEgMjAuMzggMTMuNjEgMjEuNSAxMC43NCAyMS41Wk0xMC43NCAxLjVDOC4yNyAxLjUgNS45NSAyLjQ2IDQuMiA0LjIxQzIuNDUgNS45NSAxLjQ5IDguMjcgMS40OSAxMC43NEMxLjQ5IDEzLjIxIDIuNDUgMTUuNTQgNC4yIDE3LjI5QzUuOTQgMTkuMDQgOC4yNTk5OSAyMCAxMC43MyAyMEMxMy4yIDIwIDE1LjUyIDE5LjA0IDE3LjI3IDE3LjI5QzE5LjAyIDE1LjU1IDE5Ljk4IDEzLjIzIDE5Ljk4IDEwLjc2QzE5Ljk4IDguMjkgMTkuMDIgNS45NiAxNy4yNyA0LjIxQzE1LjUzIDIuNDYgMTMuMjEgMS41IDEwLjc0IDEuNVoiIGZpbGw9IiM1MjUyNTIiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTcuMTM5NiA5LjU3MDJDMTYuOTk5NiA5LjU3MDIgMTYuODU5NiA5LjUzMDIgMTYuNzM5NiA5LjQ1MDJDMTQuMzI5NiA3LjkyMDIgOS4wMTk2MyA3LjA4MDIgNC45Njk2NCA4LjI5MDJDNC41Nzk2NCA4LjQxMDIgNC4xNTk2NCA4LjE4MDIgNC4wMzk2NCA3Ljc4MDJDMy45MTk2NCA3LjM4MDIgNC4xNDk2NCA2Ljk3MDIgNC41NDk2NCA2Ljg1MDJDOS4xMzk2MyA1LjQ5MDIgMTQuODc5NiA2LjQ4MDIgMTcuNTU5NiA4LjE5MDJDMTcuOTA5NiA4LjQxMDIgMTguMDA5NiA4Ljg4MDIgMTcuNzg5NiA5LjIzMDJDMTcuNjQ5NiA5LjQ1MDIgMTcuMzk5NiA5LjU4MDIgMTcuMTU5NiA5LjU4MDJMMTcuMTM5NiA5LjU3MDJaIiBmaWxsPSIjNTI1MjUyIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTE1Ljg4MDMgMTIuNzk5OUMxNS43NDAzIDEyLjc5OTkgMTUuNjAwMyAxMi43NTk5IDE1LjQ4MDMgMTIuNjc5OUMxMy4yNTAzIDExLjI0OTkgOS4xMTAzMyAxMC4zOTk5IDUuNDkwMzQgMTEuNTE5OUM1LjA5MDM0IDExLjY0OTkgNC42NzAzNCAxMS40MTk5IDQuNTUwMzQgMTEuMDI5OUM0LjQzMDM0IDEwLjYyOTkgNC42NTAzNCAxMC4yMDk5IDUuMDQwMzQgMTAuMDg5OUM5LjA5MDMzIDguODE5OSAxMy43NzAzIDkuNzk5OSAxNi4yOTAzIDExLjQwOTlDMTYuNjQwMyAxMS42Mjk5IDE2Ljc0MDMgMTIuMDk5OSAxNi41MjAzIDEyLjQ0OTlDMTYuMzgwMyAxMi42Njk5IDE2LjE0MDMgMTIuNzk5OSAxNS44OTAzIDEyLjc5OTlIMTUuODgwM1oiIGZpbGw9IiM1MjUyNTIiLz4KPHBhdGggaWQ9IlZlY3Rvcl80IiBkPSJNMTQuODAwMyAxNS41OTAyQzE0LjY3MDMgMTUuNTkwMiAxNC41NDAzIDE1LjU2MDIgMTQuNDEwMyAxNS40ODAyQzEyLjA1MDMgMTQuMDYwMiA5LjIwMDMzIDEzLjc1MDIgNS43MTAzIDE0LjU0MDJDNS4zMDAzIDE0LjYzMDIgNC45MDAzIDE0LjM4MDIgNC44MTAzIDEzLjk3MDJDNC43MjAzIDEzLjU3MDIgNC45NzAzIDEzLjE2MDIgNS4zODAzIDEzLjA3MDJDOS4yNzAzMyAxMi4xOTAyIDEyLjQ3MDMgMTIuNTYwMiAxNS4xODAzIDE0LjE5MDJDMTUuNTMwMyAxNC40MDAyIDE1LjY1MDMgMTQuODYwMiAxNS40NDAzIDE1LjIyMDJDMTUuMzAwMyAxNS40NTAyIDE1LjA1MDMgMTUuNTgwMiAxNC44MDAzIDE1LjU4MDJWMTUuNTkwMloiIGZpbGw9IiM1MjUyNTIiLz4KPC9nPgo8L3N2Zz4K" alt=""></span></span><span>Spotify</span></button><button type="button" class="ob-stream" data-ob-stream="deezer"><span class="ob-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Deezer</span></button><button type="button" class="ob-stream" data-ob-stream="ytmusic"><span class="nh-ic" style="width:24px;height:24px" aria-hidden="true"><span style="inset:12.75% 5.21%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIxLjUiIGhlaWdodD0iMTcuODgiIHZpZXdCb3g9IjAgMCAyMS41IDE3Ljg4IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iR3JvdXAiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTAuNzUgMTcuODhDMTAuMSAxNy44OCA0LjM0IDE3Ljg3IDIuNzIgMTcuMzZDMS42MSAxNy4wMSAwLjczIDE2LjAxIDAuNDQgMTQuNzRDMC4wMTAwMDAxIDEyLjg1IDAgOS4xMDAwNCAwIDguOTQwMDRDMCA4Ljc4MDA0IDUuOTYwNDZlLTA4IDUuMDIgMC40NCAzLjE0QzAuNzMgMS44OCAxLjYgMC44NyAyLjcyIDAuNTJDNC4zNCAwLjAwOTk5OTk5IDEwLjEgMCAxMC43NSAwQzExLjQgMCAxNy4xNiAwLjAwOTk5OTk5IDE4Ljc4IDAuNTJDMTkuODkgMC44NyAyMC43NyAxLjg3IDIxLjA2IDMuMTRDMjEuNDkgNS4wMyAyMS41IDguNzgwMDQgMjEuNSA4Ljk0MDA0QzIxLjUgOS4xMDAwNCAyMS41IDEyLjg2IDIxLjA2IDE0Ljc0QzIwLjc3IDE2IDE5LjkgMTcuMDEgMTguNzggMTcuMzZDMTcuMTcgMTcuODcgMTEuNCAxNy44OCAxMC43NSAxNy44OFpNMTAuNzUgMS41QzkuMDQgMS41IDQuMzUgMS41OCAzLjE2IDEuOTZDMi41NSAyLjE1IDIuMDcgMi43MyAxLjkgMy40OEMxLjUgNS4yIDEuNSA4LjkxMDA0IDEuNSA4Ljk0MDA0QzEuNSA4Ljk3MDA0IDEuNSAxMi42OCAxLjkgMTQuNEMyLjA3IDE1LjE0IDIuNTcgMTUuNzMgMy4xNiAxNS45MkM0LjM1IDE2LjI5IDkuMDQgMTYuMzggMTAuNzUgMTYuMzhDMTIuNDYgMTYuMzggMTcuMTUgMTYuMyAxOC4zMyAxNS45MkMxOC45NCAxNS43MyAxOS40MiAxNS4xNSAxOS41OSAxNC40QzE5Ljk5IDEyLjY4IDE5Ljk5IDguOTcwMDQgMTkuOTkgOC45NDAwNEMxOS45OSA4LjkxMDA0IDE5Ljk5IDUuMiAxOS41OSAzLjQ4QzE5LjQyIDIuNzQgMTguOTIgMi4xNSAxOC4zMyAxLjk2QzE3LjE0IDEuNTkgMTIuNDUgMS41IDEwLjc0IDEuNUgxMC43NVoiIGZpbGw9IiM1MjUyNTIiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNOC43NTAyIDEyLjY4OThDOC42MjAyMyAxMi42ODk4IDguNDkwMjMgMTIuNjU5OCA4LjM3MDIzIDEyLjU4OThDOC4xNDAyMyAxMi40NTk4IDcuOTkwMjMgMTIuMjA5OCA3Ljk5MDIzIDExLjkzOThWNS45Mzk4OEM3Ljk5MDIzIDUuNjY5ODggOC4xMzAyMyA1LjQxOTg4IDguMzcwMjMgNS4yODk4OEM4LjYwMDIzIDUuMTU5ODggOC44OTAyIDUuMTU5ODggOS4xMjAyIDUuMjg5ODhMMTQuMzIwMiA4LjI4OTg0QzE0LjU1MDIgOC40MTk4NCAxNC43MDAyIDguNjY5ODQgMTQuNzAwMiA4LjkzOTg0QzE0LjcwMDIgOS4yMDk4NCAxNC41NjAyIDkuNDU5ODQgMTQuMzIwMiA5LjU4OTg0TDkuMTIwMiAxMi41ODk4QzkuMDAwMiAxMi42NTk4IDguODcwMiAxMi42ODk4IDguNzQwMjMgMTIuNjg5OEg4Ljc1MDJaTTkuNTAwMiA3LjIzOTg0VjEwLjYzOThMMTIuNDUwMiA4LjkzOTg0TDkuNTAwMiA3LjIzOTg0WiIgZmlsbD0iIzUyNTI1MiIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></span></span><span>YouTube Music</span></button></div>
+      <p class="ob-ou"><span>ou escolha os gêneros</span></p>
       <label class="ob-busca ds-busca"><img class="ds-lupa" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uc2F4LXNlYXJjaCIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzBfMTcpIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTcuNjY2NjcgMTQuNUMzLjkgMTQuNSAwLjgzMzMzMyAxMS40MzMzIDAuODMzMzMzIDcuNjY2NjdDMC44MzMzMzMgMy45IDMuOSAwLjgzMzMzMyA3LjY2NjY3IDAuODMzMzMzQzExLjQzMzMgMC44MzMzMzMgMTQuNSAzLjkgMTQuNSA3LjY2NjY3QzE0LjUgMTEuNDMzMyAxMS40MzMzIDE0LjUgNy42NjY2NyAxNC41Wk03LjY2NjY3IDEuODMzMzNDNC40NDY2NyAxLjgzMzMzIDEuODMzMzMgNC40NTMzMyAxLjgzMzMzIDcuNjY2NjdDMS44MzMzMyAxMC44OCA0LjQ0NjY3IDEzLjUgNy42NjY2NyAxMy41QzEwLjg4NjcgMTMuNSAxMy41IDEwLjg4IDEzLjUgNy42NjY2N0MxMy41IDQuNDUzMzMgMTAuODg2NyAxLjgzMzMzIDcuNjY2NjcgMS44MzMzM1oiIGZpbGw9IiMxNzE3MTciLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTQuNjY2NiAxNS4xNjY2QzE0LjUzOTkgMTUuMTY2NiAxNC40MTMzIDE1LjExOTkgMTQuMzEzMyAxNS4wMTk5TDEyLjk3OTkgMTMuNjg2NkMxMi43ODY2IDEzLjQ5MzMgMTIuNzg2NiAxMy4xNzMzIDEyLjk3OTkgMTIuOTc5OUMxMy4xNzMzIDEyLjc4NjYgMTMuNDkzMyAxMi43ODY2IDEzLjY4NjYgMTIuOTc5OUwxNS4wMTk5IDE0LjMxMzNDMTUuMjEzMyAxNC41MDY2IDE1LjIxMzMgMTQuODI2NiAxNS4wMTk5IDE1LjAxOTlDMTQuOTE5OSAxNS4xMTk5IDE0Ljc5MzMgMTUuMTY2NiAxNC42NjY2IDE1LjE2NjZaIiBmaWxsPSIjNTI1MjUyIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMF8xNyI+CjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt=""><span class="sr">Buscar gênero</span><input type="search" id="ob-q" placeholder="Buscar gênero, ex.: samba, rock…" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="ob-qc" aria-label="Limpar busca" hidden><span class="ds-x" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExLjYwOTQiIGhlaWdodD0iMTEuNjA5NCIgdmlld0JveD0iMCAwIDExLjYwOTQgMTEuNjA5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTAuOTQyNzA3IDBMMCAwLjk0MjcwN0w0Ljg2MTk4IDUuODA0NjlMMCAxMC42NjY3TDAuOTQyNzA3IDExLjYwOTRMNS44MDQ2OSA2Ljc0NzRMMTAuNjY2NyAxMS42MDk0TDExLjYwOTQgMTAuNjY2N0w2Ljc0NzQgNS44MDQ2OUwxMS42MDk0IDAuOTQyNzA3TDEwLjY2NjcgMEw1LjgwNDY5IDQuODYxOThMMC45NDI3MDcgMFoiIGZpbGw9IiMxQTFBMUEiLz4KPC9nPgo8L3N2Zz4K" alt=""></span></button></label>
       <div class="ob-chips" id="ob-chips" role="group" aria-label="Gêneros"></div></div>
     <footer class="ob-foot"><button type="button" class="ob-cta" id="ob-next" disabled>Continuar<span class="ob-n" id="ob-n" hidden>0</span></button></footer></div>
@@ -2672,7 +2730,7 @@ function renderTop(b){
 function dataCurta(d){var dia=dayDiff(d)===0?'Hoje':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');return dia+(d.noTime?'':' • '+hora(d));}
 function tileHtml(e){
   return '<button type="button" class="tile" data-open="'+e.id+'">'+skImg(e)+'<div class="shade"></div>'+
-   (state.going[e.id]?'<span class="badge going b">Você vai</span>':e.aff!=null?'<span class="badge ok b">'+e.aff+'% sua cara</span>':'')+
+   (state.going[e.id]?'<span class="badge going b">Você vai</span>':e.aff!=null&&e.aff>=70?'<span class="badge ok b">Sua cara</span>':'')+ // selo só quando combina de verdade (70%+)
    (e.quente?'<span class="fogo-ic" title="'+lotaTxt(e)+'">'+fogo(16)+'</span>':'')+
    '<div class="t"><b>'+esc(e.name)+'</b><span class="desc-sm">'+dataCurta(e.date)+'</span><span class="desc-sm">'+dTxt(e)+'</span></div></button>';
 }
@@ -4598,8 +4656,8 @@ function fecharOnboarding(){
   if(typeof syncScreenLock==='function') syncScreenLock();
 }
 function obSalvarGosto(){
-  if(!obSel.length) return;var p={};obSel.forEach(function(g,i){p[g]=Math.max(.55,.95-i*.1);});
-  state.profile=p;state.source='manual';state.dismissed={};persist();
+  if(!obSel.length) return;var p={};obSel.forEach(function(g,i){p[g]=obFonte&&obFonte.w[g]!=null?obFonte.w[g]:Math.max(.55,.95-i*.1);});
+  state.profile=p;state.source=obFonte?obFonte.src:'manual';state.dismissed={};persist();
 }
 (function(){
   var ob=document.getElementById('ob');
@@ -4644,11 +4702,53 @@ function obSalvarGosto(){
     .observe(document.body||document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
   document.querySelectorAll('img').forEach(marca);
 })();
+/* ---------- Login: primeira tela depois da splash para quem não tem sessão neste aparelho (protótipo, nada sai do navegador) ---------- */
+function lgLogado(){if(/[?&](login|onboarding)=1/.test(location.search)) return false;try{return !!localStorage.getItem('radar-sessao');}catch(e){return false;}}
+function abrirLogin(){var lg=document.getElementById('lg');lg.hidden=false;document.documentElement.classList.add('lg-on');var mt=document.getElementById('meta-tema');if(mt) mt.content='#FFFFFF';}
+function depoisDoLogin(via){
+  try{localStorage.setItem('radar-sessao',JSON.stringify({via:via,em:Date.now()}));}catch(e){} // só marca a sessão: a senha nunca é guardada
+  var lg=document.getElementById('lg');lg.classList.add('sai');document.documentElement.classList.remove('lg-on');
+  setTimeout(function(){lg.hidden=true;lg.classList.remove('sai');document.getElementById('lg-s').value='';},320);
+  if(obPrecisa()) abrirOnboarding();else{skeleton(document.getElementById('nh'),1400);initLocation();if(typeof syncScreenLock==='function') syncScreenLock();}
+}
+(function(){
+  var u=document.getElementById('lg-u'),s=document.getElementById('lg-s');
+  function erro(inp,msg){var e=document.getElementById(inp.id+'-e');e.textContent=msg||'';e.hidden=!msg;inp.parentNode.classList.toggle('erro',!!msg);inp.setAttribute('aria-invalid',msg?'true':'false');}
+  [u,s].forEach(function(i){i.addEventListener('input',function(){erro(i,'');});});
+  document.getElementById('lg-form').addEventListener('submit',function(ev){ev.preventDefault();
+    var ok=true;if(!u.value.trim()){erro(u,'Preencha seu e-mail ou usuário.');ok=false;}if(!s.value){erro(s,'Preencha sua senha.');ok=false;}
+    if(!ok){(u.value.trim()?s:u).focus();return;}depoisDoLogin('senha');});
+  document.getElementById('lg-ver').onclick=function(){var v=s.type==='password';s.type=v?'text':'password';this.textContent=v?'Ocultar':'Mostrar';this.setAttribute('aria-pressed',String(v));this.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha');};
+  var g=document.getElementById('lg-google');
+  g.onclick=function(){if(g.getAttribute('aria-busy')==='true') return;g.setAttribute('aria-busy','true');g.querySelector('span').textContent='Conectando com o Google…';
+    setTimeout(function(){g.removeAttribute('aria-busy');g.querySelector('span').textContent='Entrar com Google';depoisDoLogin('google');},900);}; // simulação no protótipo
+  document.getElementById('lg-esq').onclick=function(){toast('No app de verdade, mandamos um link pro seu e-mail pra trocar a senha.');};
+  document.getElementById('lg-criar').onclick=function(){toast('Pra testar o protótipo, é só entrar com qualquer usuário e senha ou com o Google.');u.focus();};
+})();
+/* conectar streaming no onboarding: simulação que lê os gêneros mais ouvidos e já marca os chips */
+var OB_STREAM={spotify:{nome:'Spotify',w:SPOTIFY_MOCK.weights},deezer:{nome:'Deezer',w:{Samba:.93,Pagode:.86,MPB:.71,Sertanejo:.58}},ytmusic:{nome:'YouTube Music',w:{Funk:.9,'Hip Hop':.82,'Eletrônica':.7,Pop:.62}}},obFonte=null;
+function obConectar(k){
+  var s=OB_STREAM[k];if(!s) return;
+  openSheet('<h2 class="h3" id="sheet-title">Conectando ao '+s.nome+'</h2><p class="desc-lg muted">Lendo seus artistas e gêneros mais ouvidos...</p><div class="spin" role="progressbar" aria-label="Carregando"></div><p class="desc-sm muted">Simulação para o protótipo.</p>','Conectando ao '+s.nome);
+  setTimeout(function(){
+    var w=s.w,gs=Object.keys(w).sort(function(a,b){return w[b]-w[a];});
+    body.innerHTML='<p class="eyebrow">'+s.nome+' conectado</p><h2 class="h3" id="sheet-title">Seu gosto, em números</h2>'+
+      '<div class="bars">'+gs.map(function(g){return '<div class="bar"><span>'+esc(g)+'</span><i><b style="width:'+Math.round(w[g]*100)+'%"></b></i><span class="desc-sm muted">'+Math.round(w[g]*100)+'%</span></div>';}).join('')+'</div>'+
+      '<button type="button" class="btn primary lg block" id="ob-usar">Usar meu gosto</button>';
+    document.getElementById('ob-usar').onclick=function(){
+      obFonte={src:k,w:w};gs.forEach(function(g){if(obSel.indexOf(g)<0) obSel.push(g);});
+      OB_POP=null;closeSheet();renderObChips();
+      document.querySelectorAll('[data-ob-stream]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-ob-stream')===k));});
+      toast('Pronto! Marcamos os gêneros que você mais ouve no '+s.nome+'.');};
+    document.getElementById('ob-usar').focus();
+  },1300);
+}
+document.getElementById('ob').addEventListener('click',function(ev){var b=ev.target.closest('[data-ob-stream]');if(b) obConectar(b.getAttribute('data-ob-stream'));});
 /* skeleton fixo por um instante nos blocos que acabaram de abrir */
 function skeleton(el,ms){if(!el) return;el.classList.add('carregando');clearTimeout(el._skT);el._skT=setTimeout(function(){el.classList.remove('carregando');},ms||1000);}
-document.addEventListener('splash-saiu',function(){if(document.getElementById('ob').hidden) skeleton(document.getElementById('nh'),1400);});
+document.addEventListener('splash-saiu',function(){if(document.getElementById('ob').hidden&&document.getElementById('lg').hidden) skeleton(document.getElementById('nh'),1400);});
 if(!document.getElementById('splash')) skeleton(document.getElementById('nh'),1400);
-if(obPrecisa()) abrirOnboarding();else initLocation();renderBell();setTimeout(checarLembretes,2000);
+if(!lgLogado()) abrirLogin();else if(obPrecisa()) abrirOnboarding();else initLocation();renderBell();setTimeout(checarLembretes,2000);
 })();
 </script>
 </body></html>
