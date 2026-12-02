@@ -1,6 +1,6 @@
 {
  "coletado": "2026-12-02",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-02T11:07)",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-02T18:29)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -964,7 +964,9 @@
    "rf7f7a908": "Brasilidades",
    "r0afb8bb3": "Samba",
    "r3f93d94b": "Samba",
-   "r7ca6b3db": "Brasilidades"
+   "r7ca6b3db": "Brasilidades",
+   "r23b01f06": "Samba",
+   "r2ddc1d1e": "Samba"
   },
   "alphaville_bar_e_petiscaria": {
    "antigo6": "Pop Rock",
@@ -1161,7 +1163,8 @@
    "r475d0e10": "Pagode",
    "rfeabb076": "Sertanejo",
    "r444c3195": "Samba",
-   "r7ccccb98": "Samba"
+   "r7ccccb98": "Samba",
+   "r63cc2b8a": "Pagode"
   },
   "cult_bar": {
    "antigo48": "Rock",
@@ -1293,7 +1296,37 @@
    "2026-12-03",
    "20:00",
    "samba-e-suor",
-   2238
+   2311
+  ],
+  [
+   "r63cc2b8a",
+   "Grupo Batukada Nossa",
+   "bar_da_onca",
+   "Pagode",
+   "2026-12-04",
+   "20:00",
+   "grupo-batukada-nossa",
+   6261
+  ],
+  [
+   "r23b01f06",
+   "Soul do Samba",
+   "varanda_boa_vista",
+   "Samba",
+   "2026-12-05",
+   "12:00",
+   "soul-do-samba",
+   6592
+  ],
+  [
+   "r2ddc1d1e",
+   "Elly Guimaraes",
+   "varanda_boa_vista",
+   "Samba",
+   "2026-12-05",
+   "12:00",
+   "elly-guimaraes",
+   6448
   ],
   [
    "r95d5ea8b",
@@ -1313,7 +1346,7 @@
    "2026-12-05",
    "15:00",
    "samba-e-suor",
-   2238
+   2311
   ],
   [
    "r70f7be8b",
@@ -1343,7 +1376,7 @@
    "2026-12-05",
    "15:00",
    "caso-a-parte",
-   26204
+   26192
   ],
   [
    "r7e7399ff",
@@ -1353,7 +1386,7 @@
    "2026-12-05",
    "15:00",
    "elly-guimaraes",
-   6324
+   6448
   ],
   [
    "r944b32fd",
@@ -1363,7 +1396,7 @@
    "2026-12-05",
    "15:00",
    "soul-do-samba",
-   6546
+   6592
   ],
   [
    "ra2fe530b",
@@ -1383,7 +1416,7 @@
    "2026-12-05",
    "15:00",
    "gustavo-mattos",
-   2781
+   2775
   ],
   [
    "readdcf90",
@@ -1393,7 +1426,7 @@
    "2026-12-05",
    "15:00",
    "grupo-tedejota",
-   16467
+   16525
   ],
   [
    "rf0a659ad",
@@ -1413,7 +1446,7 @@
    "2026-12-05",
    "15:00",
    "denise-leal",
-   5918
+   6126
   ],
   [
    "r7187c6d2",
@@ -1463,7 +1496,7 @@
    "2026-12-12",
    "12:00",
    "elly-guimaraes",
-   6324
+   6448
   ],
   [
    "rbf595231",
@@ -1473,7 +1506,7 @@
    "2026-12-12",
    "12:00",
    "soul-do-samba",
-   6546
+   6592
   ],
   [
    "rf7f7a908",
@@ -1503,7 +1536,7 @@
    "2026-12-19",
    "12:00",
    "soul-do-samba",
-   6546
+   6592
   ],
   [
    "r3f93d94b",
@@ -1513,7 +1546,7 @@
    "2026-12-19",
    "12:00",
    "elly-guimaraes",
-   6324
+   6448
   ],
   [
    "r7ca6b3db",
