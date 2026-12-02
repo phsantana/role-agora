@@ -257,7 +257,7 @@ button.tchip:hover{background:var(--action-subtle)}
 .fopts .ok{width:24px;height:24px;flex:none;color:var(--action);visibility:hidden}
 .fopts button[aria-checked=true]{font-weight:600}
 .fopts button[aria-checked=true] .ok{visibility:visible}
-.ev .thumb.local img{border-radius:var(--r-xsm)}
+.ev .thumb.local img{border-radius:var(--r-lg)}
 .total{margin:var(--s-m) 0 0;font-size:12px;line-height:1.5;color:var(--text-2)}
 .total b{color:var(--text);font-weight:600}
 .total+.section{margin-top:var(--s-xsm)}
@@ -335,9 +335,9 @@ button.tchip:hover{background:var(--action-subtle)}
 .ev{display:flex;gap:var(--s-sm);width:100%;border:0;background:transparent;padding:0;text-align:left;border-radius:var(--r-xsm)}
 .ev:hover .ev-title{color:var(--brand-text)}
 .ev-list{display:flex;flex-direction:column;gap:var(--s-sm);margin-top:var(--s-sm)}
-.ev .thumb{position:relative;flex:none;width:88px;height:90px;border-radius:var(--r-xsm);overflow:hidden;background:var(--subtle)}
+.ev .thumb{position:relative;flex:none;width:96px;height:96px;border-radius:var(--r-lg);overflow:hidden;background:var(--subtle)}
 .ev .thumb img{width:100%;height:100%;object-fit:cover}
-.ev .thumb .badge{position:absolute;left:4px;bottom:4px}
+.ev .thumb .badge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);max-width:calc(100% - 8px);padding:4px 8px;overflow:hidden;text-overflow:ellipsis} /* selo em pill, centralizado na base do card (raio 28px) */
 /* Clima (INMET) */
 .clima-chip{position:absolute;z-index:6;top:calc(max(24px,env(safe-area-inset-top,0px)) + 61px);left:280px;display:inline-flex;align-items:center;gap:var(--s-2xsm);height:30px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;color:var(--text);box-shadow:0 2px 8px rgba(23,23,23,.08)}
 .clima-chip.risco{border-color:var(--live);color:var(--live)}
@@ -2652,7 +2652,7 @@ function evHtml(e,inAgenda){
   var going=state.going[e.id];
   // EventCard vertical do Figma: sobrancelha (gênero · compatibilidade), título, "Hoje • 22h30", "900 m • Bairro"
   var other=e.city&&e.city!==state.city.name;
-  return '<button type="button" class="ev" data-open="'+e.id+'"><span class="thumb">'+skImg(e)+''+(e.alerta?'<span class="badge risco">'+ic('alerta','#fff',12)+(e.arLivre?'Arriscado':e.clima.tempestade?'Tempestade':'Chuva')+'</span>':going&&!inAgenda?'<span class="badge going">Você vai</span>':'')+'</span>'+
+  return '<button type="button" class="ev" data-open="'+e.id+'"><span class="thumb">'+skImg(e)+''+(e.alerta?'<span class="badge risco">'+ic('alerta','#fff',12)+(e.arLivre?'Arriscado':e.clima.tempestade?'Temporal':'Chuva')+'</span>':going&&!inAgenda?'<span class="badge going">Você vai</span>':'')+'</span>'+
    '<span class="meta"><span class="l">'+ic('note','#A3A3A3')+'<span>'+e.genre+(e.aff!=null?' · '+e.aff+'% compatível':'')+'</span></span>'+
    '<span class="ev-title">'+esc(e.name)+'</span>'+
    '<span class="l">'+(e.quente?fogo(14)+'<span>'+quando(e.date)+' • <b class="lota-t">'+lotaTxt(e)+'</b></span>':ic('cal','#A3A3A3')+'<span>'+quando(e.date)+'</span>')+'</span>'+
