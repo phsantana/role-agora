@@ -1593,6 +1593,19 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .cp-hist{list-style:none;margin:16px 0 0;padding:0}
 .cp-hist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #F0F0F0}
 .cp-hist small{display:block;font-size:12px;color:var(--text-2)}
+.cp-vc{position:relative;flex:none;width:176px;display:grid;grid-template-columns:48px 1fr;column-gap:12px;row-gap:10px;align-items:center;padding:14px 16px 12px;border:1px solid #E6D9FF;border-radius:var(--r-lg);background:#fff;color:var(--text);text-align:left;font:inherit;cursor:pointer;scroll-snap-align:start}
+.cp-vc::before,.cp-vc::after{content:'';position:absolute;top:66%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:1px solid #E6D9FF;background:#fff}
+.cp-vc::before{left:-9px;clip-path:inset(0 0 0 50%)}
+.cp-vc::after{right:-9px;clip-path:inset(0 50% 0 0)}
+.cp-vc .ic{width:48px;height:48px;border-radius:16px;background:#F1E8FF;display:grid;place-items:center}
+.cp-vc .tx{display:flex;flex-direction:column;min-width:0}
+.cp-vc small{font:400 14px/1.3 var(--body);color:var(--text-2)}
+.cp-vc b{font:700 22px/1.2 var(--body);color:#6A1FE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-vc .min{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;border-top:1px dashed #E6D9FF;padding-top:8px;font:400 13px/1.5 var(--body);color:var(--text-2)}
+.cp-vc.trava .min{color:#6A1FE0;font-weight:600}
+.cp-vc.usado{opacity:.55}
+.cp-vc:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.cp-vcs{padding-left:24px;padding-right:24px;scroll-padding:0 24px;margin:0 -16px}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -4738,7 +4751,7 @@ function renderArtistPage(nome){
 }
 /* ---------- Página de cupons (modelo "clube": economia total, cupons de hoje com contador, 4 tipos de cupom) ----------
    Protótipo: os cupons são exemplos e valem só no dia de hoje; o que você usa fica guardado no aparelho. */
-var CP_VIP=[['Cupom VIP','R$ 20','Mínimo R$ 80'],['Cupom VIP','R$ 15','Sem mínimo'],['VIP','2 por 1','No chope'],['VIP','Entrada grátis','Em 1 rolê'],['Cupom VIP','R$ 10','Sem mínimo']];
+var CP_VIP=[['Cupom de','R$ 20','Mínimo R$ 80'],['Cupom de','R$ 15','Sem mínimo'],['Chope','2 por 1','No chope'],['Entrada','Grátis','Em 1 rolê'],['Cupom de','R$ 10','Sem mínimo']];
 var CP_MISSAO={agenda:['Missão','R$ 5','Salve um rolê na agenda'],lugar:['Missão','R$ 5','Salve um lugar favorito'],cupom:['Missão','1 drink','Pegue um cupom']};
 var CP_COR={lugar:'#D10A87',vip:'#7B2FF7',missao:'#FF7A2F',mgm:'#1E810D'};
 function cpHoje(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -4784,6 +4797,12 @@ function cpQuadros(lista,usados){ // quadradinhos estilo "clube": cheio = dispon
     if(c.trava) return '<button type="button" class="cp-q trava" data-cp="'+c.id+'" aria-label="Cupom bloqueado: '+esc(c.missao)+'">'+cpTicket(cor,true)+'<span class="cad">'+CP_CADEADO+'</span></button>';
     return '<button type="button" class="cp-q'+(usado?' usado':'')+'" data-cp="'+c.id+'" aria-label="'+esc(c.r+' '+c.v)+(usado?', já usado hoje':'')+'">'+cpTicket(cor,usado)+'</button>';}).join('')+'</div>';
 }
+var CP_DIAMANTE='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11l4 5.2L12 20.5 2.5 9.2z" fill="#7B2FF7"/><path d="M2.5 9.2h19M9 4 7.4 9.2 12 20.5M15 4l1.6 5.2L12 20.5" fill="none" stroke="#C9A8FF" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+function cpVipCards(lista,usados){ // cupons VIP no formato de tíquete (diamante roxo); sem assinatura: "Exclusivo VIP" com cadeado
+  return '<div class="cp-rail cp-vcs">'+lista.map(function(c){var usado=!!usados.ids[c.id];
+    return '<button type="button" class="cp-vc'+(c.trava?' trava':'')+(usado?' usado':'')+'" data-cp="'+c.id+'" aria-label="Cupom VIP: '+esc(c.r+' '+c.v)+(c.trava?', exclusivo para assinantes':usado?', já usado hoje':', '+esc(c.min))+'"><span class="ic">'+CP_DIAMANTE+'</span><span class="tx"><small>'+esc(c.r)+'</small><b>'+esc(c.v)+'</b></span>'+
+      '<span class="min">'+(c.trava?CP_CADEADO+'Exclusivo VIP':usado?'Usado hoje':esc(c.min))+'</span></button>';}).join('')+'</div>';
+}
 function cpResta(lista,usados){var tot=lista.filter(function(c){return !c.trava;}).length,rest=lista.filter(function(c){return !c.trava&&!usados.ids[c.id];}).length;return {tot:tot,rest:rest};}
 function renderCupons(){
   cpDiaVisto=cpHoje();
@@ -4799,8 +4818,8 @@ function renderCupons(){
     sec('cp-t-lugar','Dos lugares',plural(L.lugar.length,'lugar perto de você','lugares perto de você'),'<span class="cp-relogio" role="timer" aria-label="Os cupons de hoje acabam à meia-noite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time id="cp-relogio">--:--:--</time></span>',
       '<div class="cp-rail">'+L.lugar.map(function(c){var usado=!!U.ids[c.id];return '<button type="button" class="cp-card'+(usado?' usado':'')+'" data-cp="'+c.id+'"><img src="'+(vfoto(c.k)||ph(c.onde,generoDoLocal(c.k)))+'" alt=""><span class="tx"><small>'+esc(c.r)+'</small><b>'+esc(c.v)+'</b><span class="min">'+esc(c.min)+'</span><span class="onde">'+esc(c.onde)+'</span></span>'+(usado?'<span class="cp-tag">Usado</span>':'')+'</button>';}).join('')+'</div>')+
     sec('cp-t-vip','Da assinatura VIP',vip?'5 pra usar em qualquer lugar parceiro':'Exclusivos pra quem é VIP','',
-      cpQuadros(L.vip,U)+(vip?'<p class="cp-resta">Restam <b style="color:'+CP_COR.vip+'">'+rv.rest+' de '+rv.tot+'</b> cupons</p>':
-      '<div class="cp-cta vip"><span class="ic">'+cpTicket('#7B2FF7',false)+'</span><div class="tx"><b>Seja VIP</b><span>5 cupons exclusivos todo dia, em qualquer lugar parceiro</span></div><button type="button" class="cp-btn" id="cp-assinar">Quero ser VIP</button></div>'))+
+      cpVipCards(L.vip,U)+(vip?'<p class="cp-resta">Restam <b style="color:'+CP_COR.vip+'">'+rv.rest+' de '+rv.tot+'</b> cupons</p>':
+      '<div class="cp-cta vip"><span class="ic">'+CP_DIAMANTE.replace('width="26" height="26"','width="40" height="40"')+'</span><div class="tx"><b>Seja VIP</b><span>5 cupons exclusivos todo dia, em qualquer lugar parceiro</span></div><button type="button" class="cp-btn" id="cp-assinar">Quero ser VIP</button></div>'))+
     sec('cp-t-missao','De missões','Cumpra missões e ganhe cupons','',
       cpQuadros(L.missao,U)+'<ul class="cp-miss">'+L.missao.map(function(c){return '<li class="'+(c.trava?'':'ok')+'"><span class="b" aria-hidden="true">'+(c.trava?'':'✓')+'</span><span>'+esc(c.missao)+'</span><b>'+esc(c.v)+'</b></li>';}).join('')+'</ul>'+
       '<p class="cp-resta">'+(rm.tot?'Restam <b style="color:'+CP_COR.missao+'">'+rm.rest+' de '+rm.tot+'</b> cupons liberados':'Nenhum cupom liberado ainda')+'</p>')+
