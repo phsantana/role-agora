@@ -1441,6 +1441,8 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .vs-semana li.hoje{color:var(--text);font-weight:600}
 /* páginas do rolê e do local: sem rolagem para o lado (o fundo desfocado da capa é ampliado e passava da tela) */
 .evs .fundo-box{position:absolute;left:0;right:0;top:0;height:440px;overflow:hidden;pointer-events:none}
+.evs .vs-end span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* endereço: no máximo 2 linhas */
+#vs-ag-lista .ev .meta .l:last-child{display:none} /* agenda do local: sem a linha de distância e bairro (é sempre o mesmo lugar) */
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -4537,8 +4539,7 @@ function renderVenuePage(k){
       (tags.length?'<div class="evh-tags">'+tags.map(function(x){return '<span class="evh-tag">'+esc(x)+'</span>';}).join('')+'</div>':'')+
       (a?'<p class="evh-cmp">'+ic('heart','#E64AAF',20)+'<span>'+a.pct+'% compatível com você</span></p>':'')+
     '</div></div><div class="corpo">'+
-    '<div class="quando"><div><div class="tx"><p class="h5">'+(prox?String(prox.date.getDate()).padStart(2,'0')+'/'+String(prox.date.getMonth()+1).padStart(2,'0'):'—')+'</p><p class="desc-sm soft">'+(prox?'Próximo rolê':'Sem rolê')+'</p></div>'+ic('cal','#171717',24)+'</div>'+
-      '<div><div class="tx"><p class="h5">'+esc(dTxt(lv))+'</p><p class="desc-sm soft">'+andar+'</p></div>'+ic(lv.dist<=1.5?'walk':'car','#171717',24)+'</div></div>'+
+    
     (hor?'<button type="button" class="vs-hor" id="vs-hor" aria-label="Horários: '+esc(hor.hoje)+'. '+esc(hor.st)+'. Ver a semana"><span class="tx"><b>Horários</b><span>'+esc(hor.hoje)+'</span></span><span class="st'+(hor.aberto?' ok':'')+'">'+esc(hor.st)+'</span>'+
       '<svg class="ch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':'')+
     (cupons.length?'<section class="vs-sec" aria-labelledby="vs-cp-t"><h3 class="h6" id="vs-cp-t">Cupons disponíveis</h3><div class="nh-rail vs-rail vs-cps">'+cupons.map(function(c,i){
