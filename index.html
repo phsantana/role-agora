@@ -1354,6 +1354,23 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .evh-tag{padding:4px 12px;border-radius:var(--r-pill);background:var(--e-subtle);font:400 14px/1.5 var(--body);color:var(--e-text-2)}
 .evs .evh-cmp{display:flex;align-items:center;gap:8px;margin:4px 0 0;font:400 14px/1.5 var(--body);color:var(--e-text)}
 .evs .evh+.corpo{margin-top:32px}
+/* página do rolê no tema claro (padrão do app) */
+.screen.evs{--e-page:#FFFFFF;--e-surface:#FFFFFF;--e-subtle:#F5F5F5;--e-text:#171717;--e-text-2:#525252}
+.evs .photo.fundo{opacity:.28}
+.evs .photo.fundo::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#FFFFFF 90%)}
+.evs .glass:hover{background:#E5E5E5}
+.evs .glass:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.evs .quando>div,.evs .motivo,.evs .lugar{border-color:#E5E5E5;border-radius:var(--r-lg)}
+.evs .lugar:hover{background:#FAFAFA}
+.evs .lugar .go{background:var(--action-subtle)}
+.evs .lugar:hover .go{background:#FCE4F3}
+.evs .lugar>img{border-color:#E5E5E5}
+.evs .vid{border-radius:var(--r-lg)}
+.evs .vlink{text-decoration-color:rgba(23,23,23,.35)}
+.evs .clima-linha{color:var(--e-text-2)}
+.evs .evh-capa{box-shadow:0 12px 32px rgba(23,23,23,.18)}
+.evs .evh-olho{color:#1E810D}
+.evs .evh-olho span{background:linear-gradient(180deg,transparent 62%,rgba(36,153,15,.22) 62%)}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -1369,8 +1386,6 @@ img.sk{object-position:-9999px 0}
 .screen.carregando :is(h1,h2,h3,p):not(.screen-bar *) *{color:transparent!important;visibility:hidden}
 .screen.carregando :is(.photo,.vid){background:#EDEDED linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%) no-repeat!important;background-size:200% 100%!important;animation:sk-brilho 1.2s ease-in-out infinite}
 .screen.carregando .vid>*{visibility:hidden}
-/* página escura do rolê: skeleton escuro */
-.screen.evs.carregando :is(h1,h2,h3,p):not(.screen-bar *),.screen.evs.carregando img:not(.nh-ic img),.screen.evs.carregando :is(.photo,.vid){background-color:#262626!important;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 100%)!important}
 @media (prefers-reduced-motion:reduce){.screen.carregando :is(.photo,.vid){animation:none}}
 @media (prefers-reduced-motion:reduce){.sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{animation:none}}
 /* ---------- Boas-vindas (antes do login): carrossel automático de benefícios sobre fotos de rolê, tema escuro ---------- */
@@ -4239,14 +4254,14 @@ function renderEvScreen(e){
       '<div class="evh-tags">'+tags.map(function(x){return '<span class="evh-tag">'+esc(x)+'</span>';}).join('')+'</div>'+
       (e.aff!=null?'<p class="evh-cmp">'+ic('heart','#E64AAF',20)+'<span>'+e.aff+'% compatível com você</span></p>':'')+
     '</div></div><div class="corpo">'+
-    '<div class="quando"><div><div class="tx"><p class="h5">'+(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'))+'</p><p class="desc-sm soft">'+capt(dia)+'</p></div>'+ic('cal','#fff',24)+'</div>'+
-      '<div><div class="tx"><p class="h5">'+(d.noTime?'A confirmar':hora(d))+'</p><p class="desc-sm soft">'+quandoTxt+'</p></div>'+ic('clock','#fff',24)+'</div></div>'+
+    '<div class="quando"><div><div class="tx"><p class="h5">'+(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'))+'</p><p class="desc-sm soft">'+capt(dia)+'</p></div>'+ic('cal','#171717',24)+'</div>'+
+      '<div><div class="tx"><p class="h5">'+(d.noTime?'A confirmar':hora(d))+'</p><p class="desc-sm soft">'+quandoTxt+'</p></div>'+ic('clock','#171717',24)+'</div></div>'+
     (musical?'<div class="artista"><h3 class="h6">Ouça o trabalho</h3><div class="vids">'+vidsDo(e).map(function(src,i){return '<a class="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.name+(i===0?' ao vivo':i===1?' show':' clipe'))+'" target="_blank" rel="noopener" aria-label="Ver vídeos de '+esc(e.name)+' no YouTube" style="background-image:url(\''+src+'\')"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M16 12.5v15l12-7.5z" fill="#03030F"/></svg></a>';}).join('')+'</div></div>':'')+
     (mot.length?'<div class="motivos"><h3 class="h6">'+(e.aff!=null&&e.aff>=TOP_MIN?'Por que é a sua cara':'Por que ir')+'</h3><div class="row">'+mot.map(function(m){return '<div class="motivo">'+m[0]+'<p>'+m[1]+'</p></div>';}).join('')+'</div></div>':'')+
     (outros.length?'<div class="more"><h3 class="h6">Também no '+esc(e.venue)+'</h3>'+outros.map(function(x){return '<button type="button" class="mini" data-evs="'+x.id+'"><img src="'+x.img+'" alt=""><span><b>'+esc(x.name)+'</b><span class="desc-sm soft">'+capt(SEM[x.date.getDay()])+', '+x.date.getDate()+' '+MES[x.date.getMonth()]+(x.date.noTime?'':' • '+hora(x.date))+'</span></span></button>';}).join('')+'</div>':'')+
     (e.venueKey&&VENUES[e.venueKey]?'<button type="button" class="lugar" id="evs-lugar"><img src="'+(vimg||ph(e.venue,generoDoLocal(e.venueKey)))+'" alt=""><span class="tx"><span class="desc-lg soft">Sobre o lugar</span><span class="h6">'+esc(e.venue)+'</span></span><span class="go">'+ic('arrow','#D10A87',24)+'</span></button>':'')+
-    '</div><div class="bar"><a class="glass" href="'+site+'" target="_blank" rel="noopener" aria-label="Ver no site do Rolê Agora">'+ic('link','#fff',20)+'</a>'+
-      '<a class="glass" href="'+gcalLink(e)+'" target="_blank" rel="noopener" aria-label="Pôr no calendário">'+ic('cal','#fff',20)+'</a>'+
+    '</div><div class="bar"><a class="glass" href="'+site+'" target="_blank" rel="noopener" aria-label="Ver no site do Rolê Agora">'+ic('link','#171717',20)+'</a>'+
+      '<a class="glass" href="'+gcalLink(e)+'" target="_blank" rel="noopener" aria-label="Pôr no calendário">'+ic('cal','#171717',20)+'</a>'+
       (going?'<button type="button" class="btn success lg" id="sh-go">'+ic('check','#fff')+'Você vai!</button>':'<button type="button" class="btn primary lg" id="sh-go">'+ic('check','#fff')+'Bora</button>')+'</div></div>';
   document.getElementById('evs-back').onclick=closeEvent;
   var lg=document.getElementById('evs-lugar');if(lg) lg.onclick=function(){openVenuePage(e.venueKey);};
