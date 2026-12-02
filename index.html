@@ -1376,6 +1376,11 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .vs-bloco .vs-vibe{margin:0 0 4px}
 .evs .vs-fav.on{color:#E64AAF}.evs .vs-fav.on svg path{fill:currentColor}
 .evs .bar a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.evs .vs-ag{display:flex;flex-direction:column;gap:16px}
+.evs .vs-ag-chips{margin:0 calc(-1 * max(24px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(24px,env(safe-area-inset-left,0px)));padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+.evs .vs-ag-mes h4{margin:0;font:600 14px/1.5 var(--body);color:var(--e-text-2)}
+.evs .vs-ag-mes .ev-list{margin-top:12px}
+.evs .vs-ag-mes+.vs-ag-mes{margin-top:8px}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -4333,6 +4338,18 @@ function renderVenuePage(k){
   var olho=nota?'★ '+nota+(v.av?' • '+esc(String(v.av).replace(/[()]/g,''))+' avaliações':''):roles.length?(roles.length===1?'1 rolê na agenda':roles.length+' rolês na agenda'):'';
   var tags=[tipo].concat(gts).concat([v.arLivre?'Ao ar livre':null]).filter(Boolean).filter(function(x,i,xs){return xs.indexOf(x)===i;}).slice(0,5);
   var sub=[tipo,v.bairro||state.city.name,dTxt(lv)].filter(Boolean).map(esc);
+  // agenda do lugar: separada por mês, com filtro pelos gêneros que vão tocar aqui
+  var agConta={};roles.forEach(function(e){if(e.genre) agConta[e.genre]=(agConta[e.genre]||0)+1;});
+  var agGen=Object.keys(agConta).sort(function(x,y){return agConta[y]-agConta[x]||x.localeCompare(y);});
+  function agLista(gen){
+    var xs=roles.filter(function(e){return !gen||gen==='Todos'||e.genre===gen;}),h='',mk=null;
+    xs.forEach(function(e){var d=e.date,m=d.getFullYear()*12+d.getMonth();
+      if(m!==mk){if(mk!==null) h+='</div></div>';mk=m;h+='<div class="vs-ag-mes"><h4>'+capt(MES_LONGO[d.getMonth()])+(d.getFullYear()!==NOW.getFullYear()?' de '+d.getFullYear():'')+'</h4><div class="ev-list">';}
+      h+=evHtml(e);});
+    if(mk!==null) h+='</div></div>';
+    var el=document.getElementById('vs-ag-lista');if(!el) return;el.innerHTML=h;
+    el.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-open');closeVenuePage();openEvent(id);};});
+  }
   vsEl.innerHTML='<div class="photo fundo" style="background-image:url(\''+img+'\')" aria-hidden="true"></div><div class="in">'+
     '<div class="top"><button type="button" class="glass" id="vs-back" aria-label="Voltar"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>'+
       '<h2 class="sr">Lugar</h2><button type="button" class="glass" id="vs-share" aria-label="Compartilhar">'+ic('share',null,20)+'</button></div>'+
@@ -4347,7 +4364,9 @@ function renderVenuePage(k){
     '<div class="quando"><div><div class="tx"><p class="h5">'+(prox?String(prox.date.getDate()).padStart(2,'0')+'/'+String(prox.date.getMonth()+1).padStart(2,'0'):'Sem data')+'</p><p class="desc-sm soft">'+(prox?'Próximo rolê':'Nada na agenda')+'</p></div>'+ic('cal','#171717',24)+'</div>'+
       '<div><div class="tx"><p class="h5">'+esc(dTxt(lv))+'</p><p class="desc-sm soft">'+andar+'</p></div>'+ic(lv.dist<=1.5?'walk':'car','#171717',24)+'</div></div>'+
     '<div class="motivos"><h3 class="h6">Destaques</h3><div class="row">'+dest.map(function(d){return '<div class="motivo">'+d[0]+'<p>'+d[1]+'</p></div>';}).join('')+'</div></div>'+
-    (roles.length?'<div class="more"><h3 class="h6">Próximos rolês</h3>'+roles.map(function(x){return '<button type="button" class="mini" data-open="'+x.id+'"><img src="'+x.img+'" alt=""><span><b>'+esc(x.name)+'</b><span class="desc-sm soft">'+capt(SEM[x.date.getDay()])+', '+x.date.getDate()+' '+MES[x.date.getMonth()]+(x.date.noTime?'':' • '+hora(x.date))+'</span></span></button>';}).join('')+'</div>':'')+
+    (roles.length?'<section class="vs-ag" aria-labelledby="vs-ag-t"><h3 class="h6" id="vs-ag-t">Agenda</h3>'+
+      (agGen.length>1?'<div class="nh-chips vs-ag-chips" role="group" aria-label="Filtrar por gênero">'+['Todos'].concat(agGen).map(function(x,n){return '<button type="button" class="nh-chip" data-vs-gen="'+esc(x)+'" aria-pressed="'+(n===0)+'">'+esc(x)+'</button>';}).join('')+'</div>':'')+
+      '<div id="vs-ag-lista"></div></section>':'')+
     (pub?'<div class="vs-bloco"><h3 class="h6">Quem curte este lugar</h3>'+
       (a&&a.vibe!=null?'<p class="vs-vibe"><b>'+(a.vibe>=.6?'Tem a sua vibe':a.vibe>=.35?'Tem um pouco da sua vibe':'Público diferente do seu')+'</b> • '+Math.round(a.vibe*100)+'% parecido com você</p>':'')+
       '<ul class="vs-pub">'+TRIBOS.filter(function(t){return pub.mix[t]>=.05;}).sort(function(x,y){return pub.mix[y]-pub.mix[x];}).map(function(t){var pc=Math.round(pub.mix[t]*100);
@@ -4362,6 +4381,9 @@ function renderVenuePage(k){
   document.getElementById('vs-share').onclick=function(){var txt=v.name+' • '+(v.bairro||state.city.name)+', '+state.city.name;
     if(navigator.share){navigator.share({title:v.name,text:txt,url:site}).catch(function(){});return;}
     (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt+' — '+site):Promise.reject()).then(function(){toast('Copiamos o endereço do lugar pra você colar onde quiser.');},function(){toast(txt);});};
+  agLista('Todos');
+  vsEl.querySelectorAll('[data-vs-gen]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-vs-gen');
+    vsEl.querySelectorAll('[data-vs-gen]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});agLista(g);};});
   // rolê da lista: fecha a página do lugar e abre a do rolê
   vsEl.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-open');closeVenuePage();openEvent(id);};});
 }
