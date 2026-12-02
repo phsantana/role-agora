@@ -4348,7 +4348,7 @@ function renderEvScreen(e){
       '<div><div class="tx"><p class="h5">'+(d.noTime?'A confirmar':hora(d))+'</p><p class="desc-sm soft">'+quandoTxt+'</p></div>'+ic('clock','#171717',24)+'</div></div>'+
     (musical?'<div class="artista"><h3 class="h6">Ouça o trabalho</h3><div class="vids">'+vidsDo(e).map(function(src,i){return '<a class="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.name+(i===0?' ao vivo':i===1?' show':' clipe'))+'" target="_blank" rel="noopener" aria-label="Ver vídeos de '+esc(e.name)+' no YouTube" style="background-image:url(\''+src+'\')"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M16 12.5v15l12-7.5z" fill="#03030F"/></svg></a>';}).join('')+'</div></div>':'')+
     (mot.length?'<div class="motivos"><h3 class="h6">'+(e.aff!=null&&e.aff>=TOP_MIN?'Por que é a sua cara':'Por que ir')+'</h3><div class="row">'+mot.map(function(m){return '<div class="motivo">'+m[0]+'<p>'+m[1]+'</p></div>';}).join('')+'</div></div>':'')+
-    (outros.length?'<div class="more"><h3 class="h6">Também no '+esc(e.venue)+'</h3>'+outros.map(function(x){return '<button type="button" class="mini" data-evs="'+x.id+'"><img src="'+x.img+'" alt=""><span><b>'+esc(x.name)+'</b><span class="desc-sm soft">'+capt(SEM[x.date.getDay()])+', '+x.date.getDate()+' '+MES[x.date.getMonth()]+(x.date.noTime?'':' • '+hora(x.date))+'</span></span></button>';}).join('')+'</div>':'')+
+    (outros.length?'<section class="vs-ag" aria-labelledby="evs-ag-t"><h3 class="h6" id="evs-ag-t">Também no '+esc(e.venue)+'</h3><div id="evs-ag-lista"></div></section>':'')+
     (e.venueKey&&VENUES[e.venueKey]?'<button type="button" class="lugar" id="evs-lugar"><img src="'+(vimg||ph(e.venue,generoDoLocal(e.venueKey)))+'" alt=""><span class="tx"><span class="desc-lg soft">Sobre o lugar</span><span class="h6">'+esc(e.venue)+'</span></span><span class="go">'+ic('arrow','#D10A87',24)+'</span></button>':'')+
     '</div><div class="bar"><a class="glass" href="'+site+'" target="_blank" rel="noopener" aria-label="Ver no site do Rolê Agora">'+ic('link','#171717',20)+'</a>'+
       '<a class="glass" href="'+gcalLink(e)+'" target="_blank" rel="noopener" aria-label="Pôr no calendário">'+ic('cal','#171717',20)+'</a>'+
@@ -4363,6 +4363,8 @@ function renderEvScreen(e){
     (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt+' — '+site):Promise.reject()).then(function(){toast('Copiamos os detalhes do rolê pra você colar onde quiser.');},function(){toast(txt);});
   };
   evsEl.querySelectorAll('[data-evs]').forEach(function(b){b.onclick=function(){openEvent(b.getAttribute('data-evs'));};});
+  // "Também no lugar": mesmo componente da agenda da página do local (cards por mês, até 5 e "Mostrar tudo")
+  var agEl=document.getElementById('evs-ag-lista');if(agEl) listaPorMes(agEl,outros,function(id){openEvent(id);});
 }
 /* ---------- Página do estabelecimento (aberta pela página do evento) ---------- */
 var FAV_LOCAIS={};try{FAV_LOCAIS=JSON.parse(localStorage.getItem('radar-fav-locais')||'{}')||{};}catch(e){}
@@ -4459,6 +4461,18 @@ function abrirCupomLocal(k,nome,cs,i){var c=cs[i],cod='RADAR'+(10+hash(k+i)%90),
     '<div class="cupom-code" aria-label="Código do cupom">'+cod+'</div><button type="button" class="btn primary lg block" id="cupom-copiar">Copiar código</button><p class="prot-note">Exemplo gerado para o protótipo: o cupom não vale de verdade.</p>',c[0]+' '+c[1]);
   document.getElementById('cupom-copiar').onclick=function(){var ok=function(){try{localStorage.setItem('radar-cupom-pego','1');}catch(e){}toast('Código '+cod+' copiado.');};try{navigator.clipboard.writeText(cod).then(ok,ok);}catch(e){ok();}};
 }
+// lista de rolês separada por mês, com até 5 e o botão "Mostrar tudo" (agenda do local e "Também no lugar" do rolê)
+function listaPorMes(el,todos,abrir,tudo){
+  var MAX=5,xs=tudo?todos:todos.slice(0,MAX),h='',mk=null;
+  xs.forEach(function(e){var d=e.date,m=d.getFullYear()*12+d.getMonth();
+    if(m!==mk){if(mk!==null) h+='</div></div>';mk=m;h+='<div class="vs-ag-mes"><h4>'+capt(MES_LONGO[d.getMonth()])+(d.getFullYear()!==NOW.getFullYear()?' de '+d.getFullYear():'')+'</h4><div class="ev-list">';}
+    h+=evHtml(e);});
+  if(mk!==null) h+='</div></div>';
+  if(!tudo&&todos.length>MAX) h+='<button type="button" class="btn secondary block vs-ag-tudo">Mostrar tudo ('+todos.length+' rolês)</button>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();abrir(b.getAttribute('data-open'));};});
+  var bt=el.querySelector('.vs-ag-tudo');if(bt) bt.onclick=function(){listaPorMes(el,todos,abrir,true);var n=el.querySelectorAll('.ev')[MAX];if(n) n.focus({preventScroll:true});};
+}
 function pData(d,h){var a=d.split('-'),b=(h||'20:00').split(':');return new Date(+a[0],+a[1]-1,+a[2],+b[0],+b[1]);}
 function renderVenuePage(k){
   var v=VENUES[k],g=generoDoLocal(k),mus=g&&!NAO_MUSICAL[g],lv={lat:v.lat,lng:v.lng,dist:km(ME,v),approx:!!v.approx};
@@ -4506,18 +4520,9 @@ function renderVenuePage(k){
   // agenda do lugar: separada por mês, com filtro pelos gêneros que vão tocar aqui
   var agConta={};roles.forEach(function(e){if(e.genre) agConta[e.genre]=(agConta[e.genre]||0)+1;});
   var agGen=Object.keys(agConta).sort(function(x,y){return agConta[y]-agConta[x]||x.localeCompare(y);});
-  var agTudo=false,agSel='Todos',AG_MAX=5; // começa com até 5 rolês; "Mostrar tudo" abre o resto
-  function agLista(gen){
-    if(gen!==agSel){agSel=gen;agTudo=false;}
-    var todos=roles.filter(function(e){return !gen||gen==='Todos'||e.genre===gen;}),xs=agTudo?todos:todos.slice(0,AG_MAX),h='',mk=null;
-    xs.forEach(function(e){var d=e.date,m=d.getFullYear()*12+d.getMonth();
-      if(m!==mk){if(mk!==null) h+='</div></div>';mk=m;h+='<div class="vs-ag-mes"><h4>'+capt(MES_LONGO[d.getMonth()])+(d.getFullYear()!==NOW.getFullYear()?' de '+d.getFullYear():'')+'</h4><div class="ev-list">';}
-      h+=evHtml(e);});
-    if(mk!==null) h+='</div></div>';
-    if(!agTudo&&todos.length>AG_MAX) h+='<button type="button" class="btn secondary block vs-ag-tudo" id="vs-ag-tudo">Mostrar tudo ('+todos.length+' rolês)</button>';
-    var el=document.getElementById('vs-ag-lista');if(!el) return;el.innerHTML=h;
-    var bt=document.getElementById('vs-ag-tudo');if(bt) bt.onclick=function(){agTudo=true;agLista(agSel);var n=el.querySelectorAll('.ev')[AG_MAX];if(n) n.focus({preventScroll:true});};
-    el.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-open');closeVenuePage();openEvent(id);};});
+  function agLista(gen){ // mesmo componente do "Também no lugar" da página do rolê
+    var el=document.getElementById('vs-ag-lista');if(!el) return;
+    listaPorMes(el,roles.filter(function(e){return !gen||gen==='Todos'||e.genre===gen;}),function(id){closeVenuePage();openEvent(id);});
   }
   vsEl.innerHTML='<div class="photo fundo" style="background-image:url(\''+img+'\')" aria-hidden="true"></div><div class="in">'+
     '<div class="top"><button type="button" class="glass" id="vs-back" aria-label="Voltar"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>'+
