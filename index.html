@@ -3298,7 +3298,7 @@ function syncScreenLock(){var h=document.documentElement,mt=document.getElementB
   document.getElementById('nav-home').toggleAttribute('aria-current',homeOpen);if(homeOpen) document.getElementById('nav-home').setAttribute('aria-current','page');
   document.getElementById('nav-radar').toggleAttribute('aria-current',!homeOpen);if(!homeOpen) document.getElementById('nav-radar').setAttribute('aria-current','page');}
 /* ---------- Home: aba da navbar ---------- */
-var abrirBuscaCidade=function(){},aoEscolherCidade=function(){},homeOpen=false,homeEl=document.getElementById('home');
+var abrirBusca=function(){},abrirBuscaCidade=function(){},aoEscolherCidade=function(){},homeOpen=false,homeEl=document.getElementById('home');
 function openHome(){
   if(sheet.classList.contains('open')) closeSheet();
   if(evsOpen) closeEvent();if(agOpen) closeAgenda();
@@ -3463,6 +3463,12 @@ function renderHhExtra(){
     b=ev.target.closest('[data-bs-gen]');if(b){bdq.value=b.getAttribute('data-bs-gen');document.getElementById('bdqc').hidden=false;syncDesc();useSearch(bdHost);bdq.focus();bdq.dispatchEvent(new Event('input'));}
   });
   abrirBuscaCidade=function(){abrir(true);};
+  abrirBusca=function(){abrir();};
+  /* qualquer campo ou lupa de busca do app leva pra tela Pesquisar (a barra do radar vira um atalho pra ela) */
+  var qr=document.getElementById('q');qr.readOnly=true;qr.setAttribute('aria-haspopup','dialog');qr.setAttribute('aria-label','Buscar rolês');
+  var vaiPraBusca=function(ev){if(ev.target!==qr) return;ev.stopPropagation();ev.preventDefault();qr.blur();if(!bd.classList.contains('open')) abrir();};
+  ['focus','click','pointerdown','mousedown','touchstart'].forEach(function(n){window.addEventListener(n,vaiPraBusca,{capture:true,passive:false});});
+  qr.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();abrir();}},true);
   // escolheu uma cidade na busca: pela troca de cidade do topo (bdCidade), volta pra Home; digitando na busca da Home, vai pro Radar já na cidade
   aoEscolherCidade=function(){if(!bd.classList.contains('open')) return;var praHome=bdCidade;bdCidade=false;fechar(true);if(!praHome) document.getElementById('nav-radar').click();};
   document.getElementById('bd-x').onclick=function(){fechar(false);};
