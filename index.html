@@ -1646,6 +1646,9 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .pr-info li{display:flex;gap:12px;align-items:flex-start;font:400 14px/1.5 var(--body);color:var(--text-2)}
 .pr-info li .ico{flex:none;margin-top:2px}
 .pr-info b{display:block;font-weight:600;color:var(--text)}
+.evs .evh-tit{display:flex;align-items:center;gap:12px}
+.evs .evh-tit .h1{flex:1;min-width:0}
+.evs .evh-tit .vs-seguir{flex:none;padding:0 16px}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -4761,7 +4764,7 @@ function renderArtistPage(nome){
       '<h2 class="sr">Artista</h2><button type="button" class="glass" id="ar-share" aria-label="Compartilhar">'+ic('share',null,20)+'</button></div>'+
     '<div class="evh"><div class="evh-capa"><img src="'+A.img+'" alt=""></div><div class="evh-tx">'+
       (olho?'<p class="evh-olho"><span>'+olho+'</span></p>':'')+
-      '<h1 class="h1" id="ar-title">'+esc(nome)+'</h1>'+
+      '<div class="evh-tit"><h1 class="h1" id="ar-title">'+esc(nome)+'</h1>'+segueBtn(nome)+'</div>'+
       '<p class="evh-sub">'+sub.join('<span class="soft"> • </span>')+'</p>'+
       '<p class="evh-desc">'+bio+'</p>'+
       (tags.length?'<div class="evh-tags">'+tags.map(function(x){return '<span class="evh-tag">'+esc(x)+'</span>';}).join('')+'</div>':'')+
@@ -4780,13 +4783,13 @@ function renderArtistPage(nome){
       return '<button type="button" class="tile" data-artista="'+esc(c.nome)+'"><img src="'+c.img+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(c.nome)+'</b><span class="desc-sm">'+esc(c.genero||'')+'</span></div></button>';}).join('')+'</div></section>':'')+
     '</div><div class="bar"><a class="glass" href="'+insta+'" target="_blank" rel="noopener" aria-label="Ver '+esc(nome)+' no Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#171717" stroke="none"/></svg></a>'+
       (P.sp?'<a class="glass" href="'+esc(P.sp)+'" target="_blank" rel="noopener" aria-label="Ouvir no Spotify">'+ic('note','#171717',20)+'</a>':'')+
-      '<button type="button" class="btn '+(on?'secondary':'primary')+' lg" id="ar-seguir" aria-pressed="'+on+'">'+(on?ic('check','#D10A87')+'Seguindo':'Seguir')+'</button></div></div>';
+      (A.fut[0]?'<button type="button" class="btn primary lg" id="ar-prox">'+ic('cal','#fff')+'Ver próximo show</button>':'<a class="btn primary lg" href="'+insta+'" target="_blank" rel="noopener">Ver no Instagram</a>')+'</div></div>';
   document.getElementById('ar-back').onclick=closeArtistPage;
   document.getElementById('ar-share').onclick=function(){var site='https://www.roleagora.com.br/city/'+(state.city.slug||'presidente-prudente-sp'),txt=nome+(A.fut[0]?' • próximo show '+quandoCompleto(A.fut[0].date)+' no '+A.fut[0].venue:'');
     if(navigator.share){navigator.share({title:nome,text:txt,url:site}).catch(function(){});return;}
     (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt+' — '+site):Promise.reject()).then(function(){toast('Copiamos os detalhes do artista pra você colar onde quiser.');},function(){toast(txt);});};
-  document.getElementById('ar-seguir').onclick=function(){var k=segueChave(nome);if(SEGUINDO[k]) delete SEGUINDO[k];else SEGUINDO[k]=1;try{localStorage.setItem('radar-seguindo',JSON.stringify(SEGUINDO));}catch(e){}
-    toast(SEGUINDO[k]?'Agora você segue '+nome+'.':'Você deixou de seguir '+nome+'.');renderArtistPage(nome);};
+  var px=document.getElementById('ar-prox');if(px) px.onclick=function(){closeArtistPage();if(vsOpen) closeVenuePage();openEvent(A.fut[0].id);};
+  ligaSeguir(arEl);
   var ag=document.getElementById('ar-ag-lista');if(ag) listaPorMes(ag,A.fut,function(id){closeArtistPage();if(vsOpen) closeVenuePage();openEvent(id);},false,arShowCard);
   arEl.querySelectorAll('[data-ar-local]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-ar-local');closeArtistPage();openVenuePage(k);};});
   arEl.querySelectorAll('[data-artista]').forEach(function(b){b.onclick=function(){openArtistPage(b.getAttribute('data-artista'));};});
@@ -5000,7 +5003,7 @@ function renderVenuePage(k){
       '<h2 class="sr">Lugar</h2><button type="button" class="glass" id="vs-share" aria-label="Compartilhar">'+ic('share',null,20)+'</button></div>'+
     '<div class="evh"><div class="evh-capa"><img src="'+img+'" alt=""></div>'+(midias.length?'<div class="vs-gal" id="vs-gal" role="list" aria-label="Fotos do lugar"></div>':'')+'<div class="evh-tx">'+
       (olho?'<p class="evh-olho"><span>'+olho+'</span></p>':'')+
-      '<h1 class="h1" id="vs-title">'+esc(v.name)+'</h1>'+
+      '<div class="evh-tit"><h1 class="h1" id="vs-title">'+esc(v.name)+'</h1>'+segueBtn(v.name)+'</div>'+
       '<p class="evh-sub">'+sub.join('<span class="soft"> • </span>')+'</p>'+
       '<p class="evh-desc">'+esc(sobre)+'</p>'+
       (tags.length?'<div class="evh-tags">'+tags.map(function(x){return '<span class="evh-tag">'+esc(x)+'</span>';}).join('')+'</div>':'')+
