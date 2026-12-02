@@ -1339,7 +1339,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 /* ---------- Página do rolê: hero "capa + ficha" (capa centralizada; destaque, título, lugar, descrição, etiquetas) ---------- */
 .evs .photo.fundo{height:420px;filter:blur(40px) saturate(1.2);opacity:.35;transform:scale(1.2)}
 .evs .photo.fundo::after{background:linear-gradient(180deg,rgba(3,3,15,0) 0%,var(--e-page) 90%)}
-.evs .top #evs-share,.evs .top #vs-share{grid-column:3}
+.evs .top #evs-share,.evs .top #vs-share,.evs .top #ar-share{grid-column:3}
 .evs .evh{display:flex;flex-direction:column;gap:24px;margin-top:16px}
 .evs .evh-capa{align-self:center;width:min(240px,64vw);aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--e-subtle);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .evs .evh-capa img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1443,6 +1443,10 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .fundo-box{position:absolute;left:0;right:0;top:0;height:440px;overflow:hidden;pointer-events:none}
 .evs .vs-end span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* endereço: no máximo 2 linhas */
 #vs-ag-lista .ev .meta .l:last-child{display:none} /* agenda do local: sem a linha de distância e bairro (é sempre o mesmo lugar) */
+.evs .vs-art-abre{display:flex;align-items:center;gap:var(--s-sm);flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.evs .vs-art-abre .meta{align-self:stretch}
+.evs .vs-art-abre:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:var(--r-lg)}
+.evs .vs-rail button.tile{border:0;padding:0}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -1757,6 +1761,7 @@ html.ob-on{overflow:hidden}
 <section class="screen" id="agenda" role="dialog" aria-modal="true" aria-labelledby="ag-title" aria-hidden="true"><div class="screen-in"><header class="screen-bar"><button type="button" class="back" id="ag-back" aria-label="Voltar"><svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><div class="ag-tt"><h2 class="h5" id="ag-title">Agenda</h2><p class="desc-sm muted" id="ag-sub"></p></div><button type="button" class="fbtn ag-modo-btn" id="ag-modo-btn" aria-haspopup="dialog" aria-expanded="false"></button></header><div id="ag-body"></div></div></section>
 <section class="screen evs" id="evs" role="dialog" aria-modal="true" aria-labelledby="evs-title" aria-hidden="true"></section>
 <section class="screen vs evs" id="vs" role="dialog" aria-modal="true" aria-labelledby="vs-title" aria-hidden="true"></section>
+<section class="screen ar evs" id="ar" role="dialog" aria-modal="true" aria-labelledby="ar-title" aria-hidden="true"></section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="handle"></div><button class="close" id="sheet-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div id="sheet-body"></div></div>
 <nav class="navbar" id="navbar" aria-label="Menu principal">
@@ -1980,7 +1985,7 @@ function affinity(ev,profile){
 // cores das capas geradas (rolê sem foto do artista no site): precisa existir antes de montar os rolês
 var PALETTE=[['#D10A87','#46042F'],['#411C62','#150920'],['#E11410','#4A0705'],['#218A85','#104441'],['#1E810D','#0C3205'],['#F4890A','#512D03']];
 var events=E.map(function(r){var v=VENUES[r[2]];var p=(r[5]||'23:59').split(':');var d=r[4].split('-');var dt=new Date(+d[0],+d[1]-1,+d[2],+p[0],+p[1]);if(!r[5]) dt.noTime=true;var dist=km(ME,v);
-  return {id:r[0],name:r[1],venueKey:r[2],venue:v.name,bairro:v.bairro,genre:r[3],date:dt,img:IMG[r[6]]||ph(r[1],r[3]),dist:dist,lat:v.lat,lng:v.lng,fans:r[7]||0};});
+  return {id:r[0],name:r[1],venueKey:r[2],venue:v.name,bairro:v.bairro,genre:r[3],date:dt,img:IMG[r[6]]||ph(r[1],r[3]),dist:dist,lat:v.lat,lng:v.lng,fans:r[7]||0,art:r[6]||null};});
 var PRUDENTE={venues:VENUES,all:events,now:NOW};
 events=events.filter(function(e){return +e.date+3*36e5>NOW&&e.dist<=RADIUS_KM;}); // some depois que acaba (~3h)
 PRUDENTE.events=events;
@@ -3501,7 +3506,8 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&sheet.cla
 // Detalhe do rolê: tela própria que entra da direita (como a agenda)
 var evsEl=document.getElementById('evs'),evsOpen=false,evsLastFocus=null,evsId=null;
 var vsEl=document.getElementById('vs'),vsOpen=false,vsLastFocus=null,vsKey=null;
-function syncScreenLock(){var h=document.documentElement,mt=document.getElementById('meta-tema');if(mt) mt.content=homeOpen&&!agOpen&&!evsOpen&&!vsOpen?'#D10A87':'#FFFFFF';h.classList.toggle('screen-open',agOpen||evsOpen||vsOpen||homeOpen);h.classList.toggle('home-on',homeOpen&&!agOpen&&!evsOpen&&!vsOpen);
+var arEl=document.getElementById('ar'),arOpen=false,arLastFocus=null,arNome=null;
+function syncScreenLock(){var h=document.documentElement,mt=document.getElementById('meta-tema');if(mt) mt.content=homeOpen&&!agOpen&&!evsOpen&&!vsOpen&&!arOpen?'#D10A87':'#FFFFFF';h.classList.toggle('screen-open',agOpen||evsOpen||vsOpen||arOpen||homeOpen);h.classList.toggle('home-on',homeOpen&&!agOpen&&!evsOpen&&!vsOpen&&!arOpen);
   document.getElementById('nav-home').toggleAttribute('aria-current',homeOpen);if(homeOpen) document.getElementById('nav-home').setAttribute('aria-current','page');
   document.getElementById('nav-radar').toggleAttribute('aria-current',!homeOpen);if(!homeOpen) document.getElementById('nav-radar').setAttribute('aria-current','page');}
 /* ---------- Home: aba da navbar ---------- */
@@ -4158,7 +4164,7 @@ function nhMissoes(){
   setInterval(function(){
     var n=r.children.length,c=r.children[0];
     if(!homeOpen||n<2||!c||document.hidden||Date.now()-pvParado<5000||document.getElementById('nh').classList.contains('carregando')) return;
-    if(document.documentElement.classList.contains('locked')||evsOpen||vsOpen||agOpen) return;
+    if(document.documentElement.classList.contains('locked')||evsOpen||vsOpen||arOpen||agOpen) return;
     var passo=c.offsetWidth+8,i=Math.round(r.scrollLeft/passo),prox=i+1>=n?0:i+1;
     r.scrollTo({left:prox*passo,behavior:reduceMotion?'auto':'smooth'});
   },3000);
@@ -4353,12 +4359,14 @@ function renderEvScreen(e){
     (musical?'<div class="artista"><h3 class="h6">Ouça o trabalho</h3><div class="vids">'+vidsDo(e).map(function(src,i){return '<a class="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.name+(i===0?' ao vivo':i===1?' show':' clipe'))+'" target="_blank" rel="noopener" aria-label="Ver vídeos de '+esc(e.name)+' no YouTube" style="background-image:url(\''+src+'\')"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M16 12.5v15l12-7.5z" fill="#03030F"/></svg></a>';}).join('')+'</div></div>':'')+
     (mot.length?'<div class="motivos"><h3 class="h6">'+(e.aff!=null&&e.aff>=TOP_MIN?'Por que é a sua cara':'Por que ir')+'</h3><div class="row">'+mot.map(function(m){return '<div class="motivo">'+m[0]+'<p>'+m[1]+'</p></div>';}).join('')+'</div></div>':'')+
     (outros.length?'<section class="vs-ag" aria-labelledby="evs-ag-t"><h3 class="h6" id="evs-ag-t">Também no '+esc(e.venue)+'</h3><div id="evs-ag-lista"></div></section>':'')+
+    (musical?'<button type="button" class="lugar" id="evs-artista"><img src="'+e.img+'" alt=""><span class="tx"><span class="desc-lg soft">Sobre o artista</span><span class="h6">'+esc(e.name)+'</span></span><span class="go">'+ic('arrow','#D10A87',24)+'</span></button>':'')+
     (e.venueKey&&VENUES[e.venueKey]?'<button type="button" class="lugar" id="evs-lugar"><img src="'+(vimg||ph(e.venue,generoDoLocal(e.venueKey)))+'" alt=""><span class="tx"><span class="desc-lg soft">Sobre o lugar</span><span class="h6">'+esc(e.venue)+'</span></span><span class="go">'+ic('arrow','#D10A87',24)+'</span></button>':'')+
     '</div><div class="bar"><a class="glass" href="'+site+'" target="_blank" rel="noopener" aria-label="Ver no site do Rolê Agora">'+ic('link','#171717',20)+'</a>'+
       '<a class="glass" href="'+gcalLink(e)+'" target="_blank" rel="noopener" aria-label="Pôr no calendário">'+ic('cal','#171717',20)+'</a>'+
       (going?'<button type="button" class="btn success lg" id="sh-go">'+ic('check','#fff')+'Você vai!</button>':'<button type="button" class="btn primary lg" id="sh-go">'+ic('check','#fff')+'Bora</button>')+'</div></div>';
   document.getElementById('evs-back').onclick=closeEvent;
   var lg=document.getElementById('evs-lugar');if(lg) lg.onclick=function(){openVenuePage(e.venueKey);};
+  var ab=document.getElementById('evs-artista');if(ab) ab.onclick=function(){openArtistPage(e.name);};
   var vn=document.getElementById('evs-venue');if(vn) vn.onclick=function(){openVenuePage(e.venueKey);};
   document.getElementById('sh-go').onclick=function(){if(state.going[e.id]){delete state.going[e.id];persist();toast('Pode deixar, tiramos da sua agenda.');}else{addToAgenda(e);}render();renderEvScreen(e);};
   document.getElementById('evs-share').onclick=function(){
@@ -4423,7 +4431,7 @@ function abrirGaleria(ms,i,nome){
 // "Ver no mapa": fecha as páginas e leva ao radar centrado no local, no modo Locais
 function verNoMapa(k){
   var v=VENUES[k];if(!v) return;
-  if(vsOpen) closeVenuePage();if(typeof evsOpen!=='undefined'&&evsOpen) closeEvent();closeHome();
+  if(arOpen) closeArtistPage();if(vsOpen) closeVenuePage();if(typeof evsOpen!=='undefined'&&evsOpen) closeEvent();closeHome();
   state.modo='locais';try{localStorage.setItem('radar-modo','locais');}catch(e){}moreOpen={};
   goRegion(v.lat,v.lng,.6,v.name);
 }
@@ -4466,16 +4474,115 @@ function abrirCupomLocal(k,nome,cs,i){var c=cs[i],cod='RADAR'+(10+hash(k+i)%90),
   document.getElementById('cupom-copiar').onclick=function(){var ok=function(){try{localStorage.setItem('radar-cupom-pego','1');}catch(e){}toast('Código '+cod+' copiado.');};try{navigator.clipboard.writeText(cod).then(ok,ok);}catch(e){ok();}};
 }
 // lista de rolês separada por mês, com até 5 e o botão "Mostrar tudo" (agenda do local e "Também no lugar" do rolê)
-function listaPorMes(el,todos,abrir,tudo){
+function listaPorMes(el,todos,abrir,tudo,card){
   var MAX=5,xs=tudo?todos:todos.slice(0,MAX),h='',mk=null;
   xs.forEach(function(e){var d=e.date,m=d.getFullYear()*12+d.getMonth();
     if(m!==mk){if(mk!==null) h+='</div></div>';mk=m;h+='<div class="vs-ag-mes"><h4>'+capt(MES_LONGO[d.getMonth()])+(d.getFullYear()!==NOW.getFullYear()?' de '+d.getFullYear():'')+'</h4><div class="ev-list">';}
-    h+=evHtml(e);});
+    h+=(card||evHtml)(e);});
   if(mk!==null) h+='</div></div>';
   if(!tudo&&todos.length>MAX) h+='<button type="button" class="btn secondary block vs-ag-tudo">Mostrar tudo ('+todos.length+' rolês)</button>';
   el.innerHTML=h;
   el.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();abrir(b.getAttribute('data-open'));};});
-  var bt=el.querySelector('.vs-ag-tudo');if(bt) bt.onclick=function(){listaPorMes(el,todos,abrir,true);var n=el.querySelectorAll('.ev')[MAX];if(n) n.focus({preventScroll:true});};
+  var bt=el.querySelector('.vs-ag-tudo');if(bt) bt.onclick=function(){listaPorMes(el,todos,abrir,true,card);var n=el.querySelectorAll('.ev')[MAX];if(n) n.focus({preventScroll:true});};
+}
+/* ---------- Página do artista: mesmo template da página do local ("capa + ficha"), com o conteúdo do artista ----------
+   Dados: os rolês da agenda (próximos shows), o histórico dos locais (VPASS: shows dos últimos 30 dias e quem mais tocou em cada lugar)
+   e, quando houver, o perfil do Supabase (VART: bio e Instagram). */
+var VART={"ari":{"ig":"luccasari_"},"berta-tofanelli":{"ig":"bertaluciato"},"caso-a-parte":{"ig":"grupocasoaparteoficial"},"chico-malakian":{"ig":"chicomalakian"},"denise-leal":{"ig":"deniseleal.dl"},"elly-guimaraes":{"ig":"ellyguimaraescantora"},"felipe-corazza":{"ig":"felipecorazzacantor"},"grupo-tedejota":{"ig":"grupotedejota_tdj"},"gustavo-mattos":{"ig":"gustavomattoscantor"},"linkin-park-cover-america":{"ig":"linkinparkcoveramerica"},"nos-somos-do-interior":{"ig":"nos_somos_do_interior"},"robson-reis":{"ig":"robsonreiscantor"},"samba-e-suor":{"ig":"sambaesuorprudente"},"soul-do-samba":{"ig":"souldosambapp"},"tropa-do-rafa":{"ig":"tropadorafaa"}}
+;
+function openArtistPage(nome){
+  if(!nome) return;
+  if(sheet.classList.contains('open')) closeSheet();
+  if(!arOpen) arLastFocus=document.activeElement;
+  arNome=nome;renderArtistPage(nome);skeleton(arEl,800);arEl.scrollTop=0;
+  if(!arOpen){arOpen=true;arEl.classList.add('open');arEl.setAttribute('aria-hidden','false');syncScreenLock();}
+  setTimeout(function(){var b=document.getElementById('ar-back');if(b) b.focus({preventScroll:true});},50);
+}
+function closeArtistPage(){
+  arOpen=false;arEl.classList.remove('open');arEl.setAttribute('aria-hidden','true');syncScreenLock();
+  if(arLastFocus&&arLastFocus.focus&&document.contains(arLastFocus)) arLastFocus.focus({preventScroll:true});
+}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&arOpen&&!sheet.classList.contains('open')){ev.stopImmediatePropagation();closeArtistPage();}},true);
+function artistaDados(nome){
+  var k=norm(nome),fut=events.filter(function(e){return norm(e.name)===k&&!jaPassou(e);}).sort(function(a,b){return a.date-b.date;});
+  var pas=[],loc={},g=null,foto=null;
+  if(!state.city.live) Object.keys(VPASS).forEach(function(vk){var hp=VPASS[vk];
+    hp.r.forEach(function(r){if(norm(r[3])!==k) return;var d=pData(r[1],r[2]);if(d<NOW&&NOW-d<=30*864e5) pas.push({vk:vk,d:d,g:r[4],f:r[5]});g=g||r[4];foto=foto||r[5];});
+    hp.a.forEach(function(a){if(norm(a[0])!==k) return;loc[vk]=(loc[vk]||0)+a[1];g=g||a[2];foto=foto||a[3];});});
+  pas.sort(function(a,b){return b.d-a.d;});
+  var locs=Object.keys(loc).filter(function(vk){return VENUES[vk];}).map(function(vk){return {k:vk,n:loc[vk]};}).sort(function(a,b){return b.n-a.n;});
+  var e0=fut[0],genero=(e0&&e0.genre)||g||'',img=(e0&&e0.img)||(foto&&PIMGS[foto])||ph(nome,genero);
+  var fas=fut.reduce(function(m,e){return Math.max(m,e.fans||0);},0),aff=fut.reduce(function(m,e){return e.aff!=null&&e.aff>(m==null?-1:m)?e.aff:m;},null);
+  var perfil=(e0&&e0.art&&VART[e0.art])||null;
+  return {nome:nome,k:k,fut:fut,pas:pas,locs:locs,genero:genero,img:img,fas:fas,aff:aff,perfil:perfil,shows:locs.reduce(function(s,l){return s+l.n;},0)};
+}
+function artistasParecidos(A){
+  var vistos={},cands=[];vistos[A.k]=1;
+  function add(nome,genero,img,futuro){var k=norm(nome);if(vistos[k]||!nome) return;vistos[k]=1;
+    var s=genero&&genero===A.genero?2:(typeof grupoDe==='function'&&genero&&A.genero&&grupoDe(genero)&&grupoDe(genero)===grupoDe(A.genero)?1:0);
+    if(s) cands.push({nome:nome,genero:genero,img:img,s:s+(futuro?.5:0)});}
+  events.forEach(function(e){if(!jaPassou(e)&&!NAO_MUSICAL[e.genre]) add(e.name,e.genre,e.img,true);});
+  if(!state.city.live) Object.keys(VPASS).forEach(function(vk){VPASS[vk].a.forEach(function(a){add(a[0],a[2],a[3]&&PIMGS[a[3]]||ph(a[0],a[2]),false);});});
+  return cands.sort(function(a,b){return b.s-a.s||a.nome.localeCompare(b.nome);}).slice(0,8);
+}
+function arShowCard(e){ // show do artista: o título é o lugar (o artista é sempre o mesmo)
+  var going=state.going[e.id];
+  return '<button type="button" class="ev" data-open="'+e.id+'"><span class="thumb"><img src="'+(vfoto(e.venueKey)||ph(e.venue,e.genre))+'" alt="">'+(going?'<span class="badge going">Você vai</span>':'')+'</span>'+
+    '<span class="meta"><span class="l">'+ic('note','#A3A3A3')+'<span>'+esc(e.genre)+(e.aff!=null?' · '+e.aff+'% compatível':'')+'</span></span>'+
+    '<span class="ev-title">'+esc(e.venue)+'</span>'+
+    '<span class="l">'+(e.quente?fogo(14)+'<span>'+quando(e.date)+' • <b class="lota-t">'+lotaTxt(e)+'</b></span>':ic('cal','#A3A3A3')+'<span>'+quando(e.date)+'</span>')+'</span>'+
+    '<span class="l">'+ic('pin','#A3A3A3')+'<span>'+dTxt(e)+' • '+esc(e.bairro||'')+'</span></span></span></button>';
+}
+function renderArtistPage(nome){
+  var A=artistaDados(nome),P=A.perfil||{},on=!!SEGUINDO[segueChave(nome)],cidade=state.city.name;
+  var musical=!NAO_MUSICAL[A.genero],gr=typeof grupoDe==='function'?grupoDe(A.genero):null;
+  var olho=A.fas>=10?milhar(A.fas)+' fãs':P.seg?milhar(P.seg)+' seguidores':'';
+  var top=A.locs[0]&&VENUES[A.locs[0].k];
+  var bio=P.bio||(esc(nome)+(musical&&A.genero?' toca '+esc(A.genero.toLowerCase()):'')+'.'+(A.shows?' Fez '+(A.shows===1?'1 show':A.shows+' shows')+' em '+esc(cidade)+' nos últimos 12 meses'+(top?', a maioria no '+esc(top.name):'')+'.':'')+
+    (A.fut.length?' '+(A.fut.length===1?'Tem 1 show':'Tem '+A.fut.length+' shows')+' na agenda.':' Sem show na agenda por enquanto.'));
+  var tags=[A.genero,gr&&NH_GG[gr]&&NH_GG[gr][2]!==A.genero?NH_GG[gr][2]:null].filter(Boolean);
+  var sub=[A.genero,A.fut.length?(A.fut.length===1?'1 show marcado':A.fut.length+' shows marcados'):'Sem show marcado'].filter(Boolean).map(esc);
+  var dest=[];
+  if(A.fas>=10) dest.push([ic('heart','#171717',28),milhar(A.fas)+' fãs no Rolê Agora']);
+  if(A.shows) dest.push([ic('note',null,28),(A.shows===1?'1 show':A.shows+' shows')+' em 12 meses']);
+  if(top) dest.push([ic('pin','#171717',28),'Toca mais no '+esc(top.name)]);
+  if(A.fut[0]) dest.push([ic('cal','#171717',28),'Próximo: '+quando(A.fut[0].date)]);
+  var parec=artistasParecidos(A);
+  var insta=P.ig?'https://www.instagram.com/'+encodeURIComponent(P.ig)+'/':'https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(nome);
+  arEl.innerHTML='<div class="fundo-box" aria-hidden="true"><div class="photo fundo" style="background-image:url(\''+A.img+'\')"></div></div><div class="in">'+
+    '<div class="top"><button type="button" class="glass" id="ar-back" aria-label="Voltar"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>'+
+      '<h2 class="sr">Artista</h2><button type="button" class="glass" id="ar-share" aria-label="Compartilhar">'+ic('share',null,20)+'</button></div>'+
+    '<div class="evh"><div class="evh-capa"><img src="'+A.img+'" alt=""></div><div class="evh-tx">'+
+      (olho?'<p class="evh-olho"><span>'+olho+'</span></p>':'')+
+      '<h1 class="h1" id="ar-title">'+esc(nome)+'</h1>'+
+      '<p class="evh-sub">'+sub.join('<span class="soft"> • </span>')+'</p>'+
+      '<p class="evh-desc">'+bio+'</p>'+
+      (tags.length?'<div class="evh-tags">'+tags.map(function(x){return '<span class="evh-tag">'+esc(x)+'</span>';}).join('')+'</div>':'')+
+      (A.aff!=null?'<p class="evh-cmp">'+ic('heart','#E64AAF',20)+'<span>'+A.aff+'% compatível com você</span></p>':'')+
+    '</div></div><div class="corpo">'+
+    (dest.length?'<div class="motivos"><h3 class="h6">Destaques</h3><div class="row">'+dest.map(function(d){return '<div class="motivo">'+d[0]+'<p>'+d[1]+'</p></div>';}).join('')+'</div></div>':'')+
+    (A.fut.length?'<section class="vs-ag" aria-labelledby="ar-ag-t"><h3 class="h6" id="ar-ag-t">Próximos shows</h3><div id="ar-ag-lista"></div></section>':'')+
+    (musical?'<div class="artista"><h3 class="h6">Ouça o trabalho</h3><div class="vids">'+vidsDo({name:nome}).map(function(src,i){return '<a class="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(nome+(i===0?' ao vivo':i===1?' show':' clipe'))+'" target="_blank" rel="noopener" aria-label="Ver vídeos de '+esc(nome)+' no YouTube" style="background-image:url(\''+src+'\')"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M16 12.5v15l12-7.5z" fill="#03030F"/></svg></a>';}).join('')+'</div></div>':'')+
+    (A.pas.length?'<section class="vs-sec" aria-labelledby="ar-ps-t"><h3 class="h6" id="ar-ps-t">Rolou nos últimos 30 dias</h3><div class="nh-rail vs-rail">'+A.pas.map(function(r){var w=VENUES[r.vk];
+      return '<button type="button" class="tile" data-ar-local="'+r.vk+'"><img src="'+(vfoto(r.vk)||ph(w.name,r.g))+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(w.name)+'</b><span class="desc-sm">'+capt(SEM[r.d.getDay()])+', '+r.d.getDate()+' '+MES[r.d.getMonth()]+'</span><span class="desc-sm">'+esc(w.bairro||'')+'</span></div></button>';}).join('')+'</div></section>':'')+
+    (A.locs.length?'<section class="vs-sec" aria-labelledby="ar-lc-t"><h3 class="h6" id="ar-lc-t">Onde mais tocou</h3><ol class="ev-list vs-art">'+A.locs.slice(0,5).map(function(l,n){var w=VENUES[l.k];
+      return '<li class="ev"><button type="button" class="vs-art-abre" data-ar-local="'+l.k+'"><span class="thumb"><img src="'+(vfoto(l.k)||ph(w.name,generoDoLocal(l.k)))+'" alt=""><span class="badge going">'+(n+1)+'º</span></span>'+
+        '<span class="meta"><span class="l">'+ic('pin','#A3A3A3')+'<span>'+esc(w.bairro||cidade)+'</span></span><span class="ev-title">'+esc(w.name)+'</span>'+
+        '<span class="l">'+ic('cal','#A3A3A3')+'<span>'+(l.n===1?'1 show':l.n+' shows')+' em 12 meses</span></span></span></button></li>';}).join('')+'</ol></section>':'')+
+    (parec.length?'<section class="vs-sec" aria-labelledby="ar-pa-t"><h3 class="h6" id="ar-pa-t">Artistas parecidos</h3><div class="nh-rail vs-rail">'+parec.map(function(c){
+      return '<button type="button" class="tile" data-artista="'+esc(c.nome)+'"><img src="'+c.img+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(c.nome)+'</b><span class="desc-sm">'+esc(c.genero||'')+'</span></div></button>';}).join('')+'</div></section>':'')+
+    '</div><div class="bar"><a class="glass" href="'+insta+'" target="_blank" rel="noopener" aria-label="Ver '+esc(nome)+' no Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#171717" stroke="none"/></svg></a>'+
+      (P.sp?'<a class="glass" href="'+esc(P.sp)+'" target="_blank" rel="noopener" aria-label="Ouvir no Spotify">'+ic('note','#171717',20)+'</a>':'')+
+      '<button type="button" class="btn '+(on?'secondary':'primary')+' lg" id="ar-seguir" aria-pressed="'+on+'">'+(on?ic('check','#D10A87')+'Seguindo':'Seguir')+'</button></div></div>';
+  document.getElementById('ar-back').onclick=closeArtistPage;
+  document.getElementById('ar-share').onclick=function(){var site='https://www.roleagora.com.br/city/'+(state.city.slug||'presidente-prudente-sp'),txt=nome+(A.fut[0]?' • próximo show '+quandoCompleto(A.fut[0].date)+' no '+A.fut[0].venue:'');
+    if(navigator.share){navigator.share({title:nome,text:txt,url:site}).catch(function(){});return;}
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt+' — '+site):Promise.reject()).then(function(){toast('Copiamos os detalhes do artista pra você colar onde quiser.');},function(){toast(txt);});};
+  document.getElementById('ar-seguir').onclick=function(){var k=segueChave(nome);if(SEGUINDO[k]) delete SEGUINDO[k];else SEGUINDO[k]=1;try{localStorage.setItem('radar-seguindo',JSON.stringify(SEGUINDO));}catch(e){}
+    toast(SEGUINDO[k]?'Agora você segue '+nome+'.':'Você deixou de seguir '+nome+'.');renderArtistPage(nome);};
+  var ag=document.getElementById('ar-ag-lista');if(ag) listaPorMes(ag,A.fut,function(id){closeArtistPage();if(vsOpen) closeVenuePage();openEvent(id);},false,arShowCard);
+  arEl.querySelectorAll('[data-ar-local]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-ar-local');closeArtistPage();openVenuePage(k);};});
+  arEl.querySelectorAll('[data-artista]').forEach(function(b){b.onclick=function(){openArtistPage(b.getAttribute('data-artista'));};});
 }
 function pData(d,h){var a=d.split('-'),b=(h||'20:00').split(':');return new Date(+a[0],+a[1]-1,+a[2],+b[0],+b[1]);}
 function renderVenuePage(k){
@@ -4552,13 +4659,13 @@ function renderVenuePage(k){
       (agGen.length>1?'<div class="nh-chips vs-ag-chips" role="group" aria-label="Filtrar por gênero">'+['Todos'].concat(agGen).map(function(x,n){return '<button type="button" class="nh-chip" data-vs-gen="'+esc(x)+'" aria-pressed="'+(n===0)+'">'+esc(x)+'</button>';}).join('')+'</div>':'')+
       '<div id="vs-ag-lista"></div></section>':'')+
     (passados.length?'<section class="vs-sec" aria-labelledby="vs-ps-t"><h3 class="h6" id="vs-ps-t">Rolou nos últimos 30 dias</h3><div class="nh-rail vs-rail">'+passados.map(function(r){var d=pData(r[1],r[2]);
-      return '<div class="tile" role="group" aria-label="'+esc(r[3])+'"><img src="'+(PIMGS[r[5]]||ph(r[3],r[4]))+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(r[3])+'</b><span class="desc-sm">'+capt(SEM[d.getDay()])+', '+d.getDate()+' '+MES[d.getMonth()]+'</span><span class="desc-sm">'+esc(r[4]||'')+'</span></div></div>';}).join('')+'</div></section>':'')+
+      return '<button type="button" class="tile" data-artista="'+esc(r[3])+'"><img src="'+(PIMGS[r[5]]||ph(r[3],r[4]))+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(r[3])+'</b><span class="desc-sm">'+capt(SEM[d.getDay()])+', '+d.getDate()+' '+MES[d.getMonth()]+'</span><span class="desc-sm">'+esc(r[4]||'')+'</span></div></button>';}).join('')+'</div></section>':'')+
     (artistas.length?'<section class="vs-sec" aria-labelledby="vs-ar-t"><h3 class="h6" id="vs-ar-t">Quem mais tocou aqui</h3><ol class="ev-list vs-art">'+artistas.map(function(a,n){ // mesmo card da listagem de rolês (EventCard): capa 96 px com selo, sobrancelha, título e linhas
-      return '<li class="ev"><span class="thumb"><img src="'+(PIMGS[a[3]]||ph(a[0],a[2]))+'" alt=""><span class="badge going">'+(n+1)+'º</span></span>'+
+      return '<li class="ev"><button type="button" class="vs-art-abre" data-artista="'+esc(a[0])+'"><span class="thumb"><img src="'+(PIMGS[a[3]]||ph(a[0],a[2]))+'" alt=""><span class="badge going">'+(n+1)+'º</span></span>'+
         '<span class="meta"><span class="l">'+ic('note','#A3A3A3')+'<span>'+esc(a[2]||'Gênero a confirmar')+'</span></span>'+
         '<span class="ev-title">'+esc(a[0])+'</span>'+
         '<span class="l">'+ic('cal','#A3A3A3')+'<span>'+(a[1]===1?'1 show':a[1]+' shows')+' aqui</span></span>'+
-        '</span>'+segueBtn(a[0])+'</li>';}).join('')+'</ol></section>':'')+
+        '</span></button>'+segueBtn(a[0])+'</li>';}).join('')+'</ol></section>':'')+
     (parecidos.length?'<section class="vs-sec" aria-labelledby="vs-pa-t"><h3 class="h6" id="vs-pa-t">Locais parecidos</h3><div class="nh-rail vs-rail">'+parecidos.map(function(o){var w=VENUES[o.k],gg=generoDoLocal(o.k);
       return '<button type="button" class="tile" data-vs-local="'+o.k+'"><img src="'+(vfoto(o.k)||ph(w.name,gg))+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(w.name)+'</b><span class="desc-sm">'+esc(gg||w.tipo||'')+'</span><span class="desc-sm">'+dTxt({lat:w.lat,lng:w.lng,dist:km(ME,w),approx:!!w.approx})+'</span></div></button>';}).join('')+'</div></section>':'')+
     '</div><div class="bar"><a class="glass" href="'+site+'" target="_blank" rel="noopener" aria-label="Ver no site do Rolê Agora">'+ic('link','#171717',20)+'</a>'+
@@ -4574,6 +4681,7 @@ function renderVenuePage(k){
   var hb=document.getElementById('vs-hor');if(hb) hb.onclick=function(){abrirHorarios(v.name,VHOR[v.slug]);};
   vsEl.querySelectorAll('[data-vs-cp]').forEach(function(b){b.onclick=function(){abrirCupomLocal(k,v.name,cupons,+b.getAttribute('data-vs-cp'));};});
   ligaSeguir(vsEl);
+  vsEl.querySelectorAll('[data-artista]').forEach(function(b){b.onclick=function(){openArtistPage(b.getAttribute('data-artista'));};});
   VS_MAPA_C={lat:v.lat,lng:v.lng};setTimeout(nhMapa,0);
   document.getElementById('vs-mapa').onclick=function(){verNoMapa(k);};
   if(midias.length) vsGaleria(midias,v.name);
@@ -4655,7 +4763,7 @@ function cityItem(c){return {html:'<span class="ib">'+ic('pin','#D10A87')+'</spa
 function evItem(e){return {html:'<img class="th" src="'+e.img+'" alt=""><span class="st"><b>'+esc(e.name)+'</b><span class="ss">'+quando(e.date)+' • '+esc(e.venue)+(e.aff!=null?' • '+e.aff+'%':'')+'</span></span>',act:function(){openEvent(e.id);}};}
 function venueItem(k,a){var v=VENUES[k]||{name:a[0].venue},lv=a[0]||{bairro:v.bairro||'',lat:v.lat,lng:v.lng,dist:km(ME,v),approx:!!v.approx};
   return {html:'<span class="ib">'+ic('pin','#525252')+'</span><span class="st"><b>'+esc(v.name)+'</b><span class="ss">'+(a.length?a.length+(a.length>1?' rolês':' rolê'):'Sem rolê na agenda')+(lv.bairro?' • '+esc(lv.bairro):'')+' • '+dTxt(lv)+'</span></span>',act:function(){toMap();openVenue(k);}};}
-function artistItem(a){var e=a[0];return {html:'<img class="th av" src="'+e.img+'" alt=""><span class="st"><b>'+esc(e.name)+'</b><span class="ss">'+(a.length>1?a.length+' rolês • próximo '+quando(e.date):quando(e.date)+' • '+esc(e.venue))+'</span></span>',act:function(){if(a.length===1) openEvent(e.id);else applyQuery(e.name);}};}
+function artistItem(a){var e=a[0];return {html:'<img class="th av" src="'+e.img+'" alt=""><span class="st"><b>'+esc(e.name)+'</b><span class="ss">'+(a.length>1?a.length+' rolês • próximo '+quando(e.date):quando(e.date)+' • '+esc(e.venue))+'</span></span>',act:function(){openArtistPage(e.name);}};}
 function bairroItem(a){var nv={};a.forEach(function(e){nv[e.venueKey]=1;});var n=Object.keys(nv).length;
   return {html:'<span class="ib"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="st"><b>'+esc(a[0].bairro)+'</b><span class="ss">'+a.length+(a.length>1?' rolês':' rolê')+' em '+n+(n>1?' locais':' local')+' • '+dTxt(a[0])+'</span></span>',act:function(){goBairro(a);}};}
 // leva o mapa até o bairro e carrega os rolês de lá
