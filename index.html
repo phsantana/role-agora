@@ -1339,7 +1339,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 /* ---------- Página do rolê: hero "capa + ficha" (capa centralizada; destaque, título, lugar, descrição, etiquetas) ---------- */
 .evs .photo.fundo{height:420px;filter:blur(40px) saturate(1.2);opacity:.35;transform:scale(1.2)}
 .evs .photo.fundo::after{background:linear-gradient(180deg,rgba(3,3,15,0) 0%,var(--e-page) 90%)}
-.evs .top #evs-share{grid-column:3}
+.evs .top #evs-share,.evs .top #vs-share{grid-column:3}
 .evs .evh{display:flex;flex-direction:column;gap:24px;margin-top:16px}
 .evs .evh-capa{align-self:center;width:min(240px,64vw);aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--e-subtle);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .evs .evh-capa img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1371,6 +1371,11 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .evh-capa{box-shadow:0 12px 32px rgba(23,23,23,.18)}
 .evs .evh-olho{color:#1E810D}
 .evs .evh-olho span{background:linear-gradient(180deg,transparent 62%,rgba(36,153,15,.22) 62%)}
+/* página do lugar: mesmo template da página do rolê (a seção #vs também tem a classe .evs) */
+.evs .vs-bloco{display:flex;flex-direction:column;gap:var(--s-xsm)}
+.evs .vs-bloco .vs-vibe{margin:0 0 4px}
+.evs .vs-fav.on{color:#E64AAF}.evs .vs-fav.on svg path{fill:currentColor}
+.evs .bar a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -1684,7 +1689,7 @@ html.ob-on{overflow:hidden}
 </section>
 <section class="screen" id="agenda" role="dialog" aria-modal="true" aria-labelledby="ag-title" aria-hidden="true"><div class="screen-in"><header class="screen-bar"><button type="button" class="back" id="ag-back" aria-label="Voltar"><svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><div class="ag-tt"><h2 class="h5" id="ag-title">Agenda</h2><p class="desc-sm muted" id="ag-sub"></p></div><button type="button" class="fbtn ag-modo-btn" id="ag-modo-btn" aria-haspopup="dialog" aria-expanded="false"></button></header><div id="ag-body"></div></div></section>
 <section class="screen evs" id="evs" role="dialog" aria-modal="true" aria-labelledby="evs-title" aria-hidden="true"></section>
-<section class="screen vs" id="vs" role="dialog" aria-modal="true" aria-labelledby="vs-title" aria-hidden="true"></section>
+<section class="screen vs evs" id="vs" role="dialog" aria-modal="true" aria-labelledby="vs-title" aria-hidden="true"></section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="handle"></div><button class="close" id="sheet-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div id="sheet-body"></div></div>
 <nav class="navbar" id="navbar" aria-label="Menu principal">
@@ -4324,28 +4329,33 @@ function renderVenuePage(k){
   var rota='https://www.google.com/maps/dir/?api=1&destination='+v.lat+','+v.lng;
   var fav=!!FAV_LOCAIS[k];
   function proxTxt(d){var n=dayDiff(d),dia=n===0?'Hoje':n===1?'Amanhã':capt(SEM[d.getDay()])+', '+d.getDate()+'/'+(d.getMonth()+1);return dia+(d.noTime?'':' • '+hora(d));}
-  vsEl.innerHTML='<div class="vs-hero"><img src="'+img+'" alt=""><div class="vs-top">'+
-      '<button type="button" class="vs-glass" id="vs-back" aria-label="Voltar"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>'+
-      '<span class="vs-acts"><button type="button" class="vs-glass" id="vs-share" aria-label="Compartilhar">'+ic('share',null,20)+'</button>'+
-      '<button type="button" class="vs-glass vs-fav'+(fav?' on':'')+'" id="vs-fav" aria-pressed="'+fav+'" aria-label="Salvar lugar">'+ic('heart',null,20)+'</button></span></div></div>'+
-    '<div class="vs-body"><div class="vs-in">'+
-      '<h1 class="h3" id="vs-title">'+esc(v.name)+'</h1>'+
-      '<p class="vs-lin">'+ic('pin','#525252',16)+'<span>'+esc(v.bairro||state.city.name)+' • '+dTxt(lv)+'</span>'+(nota?'<span class="vs-sep" aria-hidden="true"></span>'+ic('star','#FFC21A',16)+'<span><b>'+nota+'</b>'+(v.av?' ('+v.av+')':'')+'</span>':'')+'</p>'+
-      '<p class="vs-dest">'+(a?'<b>'+a.pct+'% compatível</b> com o seu gosto':(tipo?'<b>'+esc(tipo)+'</b>'+(g?' • '+esc(g):''):g?'Toca mais <b>'+esc(g)+'</b>':''))+'</p>'+
-      '<hr class="vs-hr">'+
-      '<section aria-labelledby="vs-sobre"><h2 class="h6" id="vs-sobre">Sobre o lugar</h2><p class="body-sm muted vs-p">'+esc(sobre)+'</p></section>'+
-      (gts.length?'<div class="vs-gts" role="list" aria-label="O que toca">'+gts.map(function(x){return '<span class="chip static" role="listitem">'+esc(x)+'</span>';}).join('')+'</div>':'')+
-      '<hr class="vs-hr">'+
-      (pub?'<section aria-labelledby="vs-pub"><h2 class="h6" id="vs-pub">Quem curte este lugar</h2>'+
-        (a&&a.vibe!=null?'<p class="vs-vibe"><b>'+(a.vibe>=.6?'Tem a sua vibe':a.vibe>=.35?'Tem um pouco da sua vibe':'Público diferente do seu')+'</b> • '+Math.round(a.vibe*100)+'% parecido com você</p>':'')+
-        '<ul class="vs-pub">'+TRIBOS.filter(function(t){return pub.mix[t]>=.05;}).sort(function(x,y){return pub.mix[y]-pub.mix[x];}).map(function(t){var pc=Math.round(pub.mix[t]*100);
-          return '<li><span class="nm">'+TRIBO_NOME[t]+'<small>'+TRIBO_EX[t]+'</small></span><span class="br" aria-hidden="true"><i style="width:'+pc+'%"></i></span><span class="pc">'+pc+'%</span></li>';}).join('')+'</ul>'+
-        '<p class="desc-sm muted vs-fonte">'+(pub.real?'Pelas '+pub.pessoas+' pessoas que marcaram interesse nos rolês daqui.':'Estimativa pelos estilos que já tocaram aqui.')+'</p></section><hr class="vs-hr">':'')+
-      '<section aria-labelledby="vs-dest"><h2 class="h6" id="vs-dest">Destaques</h2><ul class="vs-icons">'+dest.map(function(d){return '<li>'+d[0]+'<span>'+d[1]+'</span></li>';}).join('')+'</ul></section>'+
-      (roles.length?'<hr class="vs-hr"><section aria-labelledby="vs-roles"><h2 class="h6" id="vs-roles">Próximos rolês</h2><div class="ev-list">'+roles.map(function(e){return evHtml(e);}).join('')+'</div></section>':'')+
-    '</div></div>'+
-    '<div class="vs-bar"><div class="tx">'+(prox?'<b>'+proxTxt(prox.date)+'</b><span class="desc-sm muted">Próximo rolê: '+esc(prox.name)+'</span>':'<b>Sem rolê marcado</b><span class="desc-sm muted">Por enquanto</span>')+'</div>'+
-      '<a class="btn primary lg" href="'+rota+'" target="_blank" rel="noopener">Como chegar</a></div>';
+  // mesmo template da página do rolê ("capa + ficha"): fundo desfocado, capa 4:5, destaque, título, sub, descrição, etiquetas, compatibilidade; corpo em cards; barra fixa embaixo
+  var olho=nota?'★ '+nota+(v.av?' • '+esc(String(v.av).replace(/[()]/g,''))+' avaliações':''):roles.length?(roles.length===1?'1 rolê na agenda':roles.length+' rolês na agenda'):'';
+  var tags=[tipo].concat(gts).concat([v.arLivre?'Ao ar livre':null]).filter(Boolean).filter(function(x,i,xs){return xs.indexOf(x)===i;}).slice(0,5);
+  var sub=[tipo,v.bairro||state.city.name,dTxt(lv)].filter(Boolean).map(esc);
+  vsEl.innerHTML='<div class="photo fundo" style="background-image:url(\''+img+'\')" aria-hidden="true"></div><div class="in">'+
+    '<div class="top"><button type="button" class="glass" id="vs-back" aria-label="Voltar"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>'+
+      '<h2 class="sr">Lugar</h2><button type="button" class="glass" id="vs-share" aria-label="Compartilhar">'+ic('share',null,20)+'</button></div>'+
+    '<div class="evh"><div class="evh-capa"><img src="'+img+'" alt=""></div><div class="evh-tx">'+
+      (olho?'<p class="evh-olho"><span>'+olho+'</span></p>':'')+
+      '<h1 class="h1" id="vs-title">'+esc(v.name)+'</h1>'+
+      '<p class="evh-sub">'+sub.join('<span class="soft"> • </span>')+'</p>'+
+      '<p class="evh-desc">'+esc(sobre)+'</p>'+
+      (tags.length?'<div class="evh-tags">'+tags.map(function(x){return '<span class="evh-tag">'+esc(x)+'</span>';}).join('')+'</div>':'')+
+      (a?'<p class="evh-cmp">'+ic('heart','#E64AAF',20)+'<span>'+a.pct+'% compatível com você</span></p>':'')+
+    '</div></div><div class="corpo">'+
+    '<div class="quando"><div><div class="tx"><p class="h5">'+(prox?String(prox.date.getDate()).padStart(2,'0')+'/'+String(prox.date.getMonth()+1).padStart(2,'0'):'Sem data')+'</p><p class="desc-sm soft">'+(prox?'Próximo rolê':'Nada na agenda')+'</p></div>'+ic('cal','#171717',24)+'</div>'+
+      '<div><div class="tx"><p class="h5">'+esc(dTxt(lv))+'</p><p class="desc-sm soft">'+andar+'</p></div>'+ic(lv.dist<=1.5?'walk':'car','#171717',24)+'</div></div>'+
+    '<div class="motivos"><h3 class="h6">Destaques</h3><div class="row">'+dest.map(function(d){return '<div class="motivo">'+d[0]+'<p>'+d[1]+'</p></div>';}).join('')+'</div></div>'+
+    (roles.length?'<div class="more"><h3 class="h6">Próximos rolês</h3>'+roles.map(function(x){return '<button type="button" class="mini" data-open="'+x.id+'"><img src="'+x.img+'" alt=""><span><b>'+esc(x.name)+'</b><span class="desc-sm soft">'+capt(SEM[x.date.getDay()])+', '+x.date.getDate()+' '+MES[x.date.getMonth()]+(x.date.noTime?'':' • '+hora(x.date))+'</span></span></button>';}).join('')+'</div>':'')+
+    (pub?'<div class="vs-bloco"><h3 class="h6">Quem curte este lugar</h3>'+
+      (a&&a.vibe!=null?'<p class="vs-vibe"><b>'+(a.vibe>=.6?'Tem a sua vibe':a.vibe>=.35?'Tem um pouco da sua vibe':'Público diferente do seu')+'</b> • '+Math.round(a.vibe*100)+'% parecido com você</p>':'')+
+      '<ul class="vs-pub">'+TRIBOS.filter(function(t){return pub.mix[t]>=.05;}).sort(function(x,y){return pub.mix[y]-pub.mix[x];}).map(function(t){var pc=Math.round(pub.mix[t]*100);
+        return '<li><span class="nm">'+TRIBO_NOME[t]+'<small>'+TRIBO_EX[t]+'</small></span><span class="br" aria-hidden="true"><i style="width:'+pc+'%"></i></span><span class="pc">'+pc+'%</span></li>';}).join('')+'</ul>'+
+      '<p class="desc-sm soft vs-fonte">'+(pub.real?'Pelas '+pub.pessoas+' pessoas que marcaram interesse nos rolês daqui.':'Estimativa pelos estilos que já tocaram aqui.')+'</p></div>':'')+
+    '</div><div class="bar"><a class="glass" href="'+site+'" target="_blank" rel="noopener" aria-label="Ver no site do Rolê Agora">'+ic('link','#171717',20)+'</a>'+
+      '<button type="button" class="glass vs-fav'+(fav?' on':'')+'" id="vs-fav" aria-pressed="'+fav+'" aria-label="Salvar lugar">'+ic('heart',null,20)+'</button>'+
+      '<a class="btn primary lg" href="'+rota+'" target="_blank" rel="noopener">'+ic('route','#fff')+'Como chegar</a></div></div>';
   document.getElementById('vs-back').onclick=closeVenuePage;
   document.getElementById('vs-fav').onclick=function(){if(FAV_LOCAIS[k]) delete FAV_LOCAIS[k];else FAV_LOCAIS[k]=1;try{localStorage.setItem('radar-fav-locais',JSON.stringify(FAV_LOCAIS));}catch(e){}
     var on=!!FAV_LOCAIS[k];this.classList.toggle('on',on);this.setAttribute('aria-pressed',String(on));toast(on?'Salvamos o '+v.name+' nos seus lugares.':'Tiramos o '+v.name+' dos seus lugares.');};
