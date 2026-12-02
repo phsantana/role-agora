@@ -1415,6 +1415,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .vs-art .meta{align-self:stretch}
 .evs .vs-seguir{flex:none;padding:0 14px}
 .evs .vs-art .thumb{width:80px;height:80px}
+.evs .vs-ag-tudo{width:100%;height:48px;margin-top:16px}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -4452,13 +4453,17 @@ function renderVenuePage(k){
   // agenda do lugar: separada por mês, com filtro pelos gêneros que vão tocar aqui
   var agConta={};roles.forEach(function(e){if(e.genre) agConta[e.genre]=(agConta[e.genre]||0)+1;});
   var agGen=Object.keys(agConta).sort(function(x,y){return agConta[y]-agConta[x]||x.localeCompare(y);});
+  var agTudo=false,agSel='Todos',AG_MAX=5; // começa com até 5 rolês; "Mostrar tudo" abre o resto
   function agLista(gen){
-    var xs=roles.filter(function(e){return !gen||gen==='Todos'||e.genre===gen;}),h='',mk=null;
+    if(gen!==agSel){agSel=gen;agTudo=false;}
+    var todos=roles.filter(function(e){return !gen||gen==='Todos'||e.genre===gen;}),xs=agTudo?todos:todos.slice(0,AG_MAX),h='',mk=null;
     xs.forEach(function(e){var d=e.date,m=d.getFullYear()*12+d.getMonth();
       if(m!==mk){if(mk!==null) h+='</div></div>';mk=m;h+='<div class="vs-ag-mes"><h4>'+capt(MES_LONGO[d.getMonth()])+(d.getFullYear()!==NOW.getFullYear()?' de '+d.getFullYear():'')+'</h4><div class="ev-list">';}
       h+=evHtml(e);});
     if(mk!==null) h+='</div></div>';
+    if(!agTudo&&todos.length>AG_MAX) h+='<button type="button" class="btn secondary block vs-ag-tudo" id="vs-ag-tudo">Mostrar tudo ('+todos.length+' rolês)</button>';
     var el=document.getElementById('vs-ag-lista');if(!el) return;el.innerHTML=h;
+    var bt=document.getElementById('vs-ag-tudo');if(bt) bt.onclick=function(){agTudo=true;agLista(agSel);var n=el.querySelectorAll('.ev')[AG_MAX];if(n) n.focus({preventScroll:true});};
     el.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-open');closeVenuePage();openEvent(id);};});
   }
   vsEl.innerHTML='<div class="photo fundo" style="background-image:url(\''+img+'\')" aria-hidden="true"></div><div class="in">'+
