@@ -1250,6 +1250,18 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .carregando .nh-rail .tile>img{object-position:-9999px 0}
 .carregando .nh-rail .tile{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite;pointer-events:none}
 .carregando .nh-rail .tile>:not(img){visibility:hidden}
+/* "Rolês que você pode gostar": colunas com dois itens da lista do radar */
+.nh-grid{gap:16px}
+.nh-grid .nh-col{width:296px;gap:16px}
+.nh-grid .ev{cursor:pointer;transition:transform .12s ease}
+.nh-grid .ev:active{transform:scale(.98)}
+.carregando .nh-grid .ev .thumb img{object-position:-9999px 0}
+.carregando .nh-grid .ev .thumb,.carregando .nh-grid .ev :is(.ev-title,.l>span){background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite;color:transparent!important;border-radius:8px}
+.carregando .nh-grid .ev .thumb{border-radius:var(--r-lg)}
+.carregando .nh-grid .ev :is(svg,.badge,.ico,img:not(.thumb img)){visibility:hidden}
+.carregando .nh-grid .ev{pointer-events:none}
+.carregando .nh-grid .ev .l>:not(:last-child){visibility:hidden}
+.carregando .nh-grid .ev .l>span *{color:transparent!important}
 .nh-vazio{margin:0;font:400 14px/1.5 var(--body);color:var(--text-2)}
 .nh-stat,.nh-cat,.nh-pv,.nh-li,.nh-card,.nh-chip,.nh-bell,.nh-go{transition:transform .12s ease}
 .nh-stat:active,.nh-cat:active,.nh-pv:active,.nh-li:active,.nh-card:active,.nh-chip:active,.nh-bell:active,.nh-go:active{transform:scale(.96)}
@@ -3760,7 +3772,7 @@ function renderNhGostar(base){
   var gs=nhGeneros(base);if(gs.indexOf(nhGen)<0) nhGen=gs[0]||null;
   document.getElementById('nh-chips').innerHTML=gs.map(function(g){return '<button type="button" class="nh-chip" data-nh-gen="'+esc(g)+'" aria-pressed="'+(g===nhGen)+'">'+esc(g)+'</button>';}).join('');
   var l=nhUnico(base.filter(function(e){return e.genre===nhGen;}).sort(state.profile?byTop:byList)).slice(0,8),cols='';
-  for(var i=0;i<l.length;i+=2) cols+='<div class="nh-col">'+nhLi(l[i])+(l[i+1]?nhLi(l[i+1]):'')+'</div>';
+  for(var i=0;i<l.length;i+=2) cols+='<div class="nh-col">'+evHtml(l[i])+(l[i+1]?evHtml(l[i+1]):'')+'</div>'; // o mesmo item da lista do radar
   var g=document.getElementById('nh-grid');g.innerHTML=cols||'<p class="nh-vazio">Nenhum rolê desse gênero agora.</p>';g.scrollLeft=0;nhGdots(Math.ceil(l.length/2),0);
   document.getElementById('nh-gostar').hidden=!gs.length;
 }
@@ -3826,7 +3838,7 @@ function nhMissoes(){
     if(t.closest('#nh-ms')) nhMissoes();
   });
   var g=document.getElementById('nh-grid'),tg;
-  g.addEventListener('scroll',function(){clearTimeout(tg);tg=setTimeout(function(){var c=g.querySelector('.nh-col');if(!c) return;var n=g.querySelectorAll('.nh-col').length,i=g.scrollLeft+g.clientWidth>=g.scrollWidth-4?n-1:Math.round(g.scrollLeft/(c.offsetWidth+24));nhGdots(n,i);},60);},{passive:true});
+  g.addEventListener('scroll',function(){clearTimeout(tg);tg=setTimeout(function(){var c=g.querySelector('.nh-col');if(!c) return;var n=g.querySelectorAll('.nh-col').length,i=g.scrollLeft+g.clientWidth>=g.scrollWidth-4?n-1:Math.round(g.scrollLeft/(c.offsetWidth+16));nhGdots(n,i);},60);},{passive:true});
   var r=document.getElementById('nh-pvr'),tm;
   r.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){var c=r.children[0];if(!c) return;var i=Math.round(r.scrollLeft/(c.offsetWidth+8));if(i!==nhPvIdx){nhPvIdx=i;nhDots(r.children.length,i);}},60);},{passive:true});
 })();
