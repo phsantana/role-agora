@@ -1649,6 +1649,16 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .evh-tit{display:flex;align-items:center;gap:12px}
 .evs .evh-tit .h1{flex:1;min-width:0}
 .evs .evh-tit .vs-seguir{flex:none;padding:0 16px}
+/* ---------- Radar: header igual ao das outras telas (voltar • cidade • busca); a barra de busca e o chip da cidade saíram ---------- */
+.map .search,.map .city{display:none}
+.rd-hd{position:absolute;z-index:7;top:0;left:0;right:0;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));background:#fff;box-shadow:0 1px 0 #EDEDED,0 4px 12px rgba(23,23,23,.04);cursor:default}
+.rd-cid{justify-self:center;display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;padding:8px 4px;border:0;border-radius:var(--r-pill);background:none;color:var(--text);cursor:pointer}
+.rd-cid:hover{background:var(--subtle)}
+.rd-cid:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.rd-cid .tela-titulo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-cid svg{flex:none}
+.map .clima-chip{top:calc(max(16px,env(safe-area-inset-top,0px)) + 72px);left:max(16px,env(safe-area-inset-left,0px))}
+.map .suggest{top:calc(max(16px,env(safe-area-inset-top,0px)) + 64px)}
 /* ---------- Skeleton loading: brilho que corre nos blocos enquanto carregam (fotos, mapa, pacote de fotos da cidade) ---------- */
 @keyframes sk-brilho{0%{background-position:150% 0}100%{background-position:-50% 0}}
 .sk,img.sk-load,.carregando :is(.nh-pv,.nh-li,.nh-card,.bs-ti,.bs-dq)>img,.screen.carregando img:not(.nh-ic img),.carregando :is(.nh-nm,.nh-meta>span:last-child,.nh-pv b,.nh-pv small,.bs-ti b,.bs-ti small,.bs-dq b,.bs-dq small,.nh-chip),.screen.carregando :is(h1,h2,h3,p):not(.screen-bar *),.carregando .nh-mapa{background-color:#EDEDED;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;animation:sk-brilho 1.2s ease-in-out infinite}
@@ -1853,6 +1863,7 @@ html.ob-on{overflow:hidden}
     <div class="radar" id="radar" aria-hidden="true"></div>
     <div id="pins"></div>
     <p class="attr" id="attr">© OpenStreetMap</p>
+    <div class="rd-hd"><button type="button" class="btn-voltar" id="rd-back" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="rd-cid" id="rd-cid" aria-label="Trocar cidade"><span class="tela-titulo" id="rd-cid-t">Radar</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="btn-voltar rd-busca" id="rd-busca" aria-label="Buscar rolês"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>
     <label class="search" for="q">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <span class="sr">Buscar</span>
@@ -2522,7 +2533,7 @@ function renderClimaChip(){
   if(!c){el.hidden=true;if(state.city.slug) loadClima();return;}
   el.hidden=false;el.classList.toggle('risco',c.tempestade);
   el.innerHTML=climaIc(c,c.tempestade?'#E11410':'#171717')+'<span>'+c.max+'°<span class="lbl"> • '+climaCurto(c)+'</span></span>';
-  var city=document.getElementById('city');el.style.left=(city.offsetLeft+city.offsetWidth+8)+'px'; // logo depois do chip da cidade
+  el.style.left=''; // o chip da cidade saiu do radar: o do tempo fica no canto, logo abaixo do header
   el.setAttribute('aria-label','Previsão do tempo em '+state.city.name+': '+c.resumo+', máxima de '+c.max+' graus. Ver previsão dos próximos dias');
 }
 function openClima(){
@@ -5222,7 +5233,7 @@ function locItem(){
 function showPopularRoles(){if(!q.value&&!showPopular) renderSuggest(popularSections());}
 // filtra o radar e as listas por um texto (ex.: um gênero escolhido nas sugestões)
 function applyQuery(v){q.value=v;qc.hidden=!v;lastQ=v;state.q=v;render();clearTimeout(qt);startScan();}
-function renderCityChip(){document.getElementById('city').innerHTML=ic('pin','#171717')+esc(state.city.name)+', '+state.city.uf+' <span>• Trocar</span>';}
+function renderCityChip(){document.getElementById('city').innerHTML=ic('pin','#171717')+esc(state.city.name)+', '+state.city.uf+' <span>• Trocar</span>';var rt=document.getElementById('rd-cid-t');if(rt){rt.textContent=state.city.name;document.getElementById('rd-cid').setAttribute('aria-label','Você está em '+state.city.name+'. Trocar cidade');}}
 function cityMsg(html){var el=document.getElementById('city-msg');el.innerHTML=html?'<div class="city-msg">'+html+'</div>':'';}
 function stopLoadingPill(){scan.on=false;scan.order=[];scan.shown=0;var el=document.getElementById('found');el.classList.add('hide');setTimeout(function(){if(el.classList.contains('hide')) el.hidden=true;},400);}
 function chooseCity(c){
@@ -5334,6 +5345,10 @@ var buscaRadar=searchHost(q,qc,sugEl,'Bar, rolê, gênero musical...',true),busc
 function useSearch(h){if(buscaAtiva===h) return;if(!sugEl.hidden){sugEl.hidden=true;sugEl.innerHTML='';}buscaAtiva=h;q=h.inp;qc=h.clr;sugEl=h.sug;sugList=[];sugIdx=-1;}
 function openCityPicker(){showPopular=true;q.placeholder='Digite uma cidade, ex.: São Paulo, SP';q.focus();renderSuggest([{title:'Trocar de cidade',items:POPULAR.map(cityItem)}],'',locItem());}
 document.getElementById('city').onclick=function(){useSearch(buscaRadar);openCityPicker();};
+// header do radar (mesmo padrão das outras telas): voltar pra Home, cidade no centro (troca a cidade) e busca à direita
+document.getElementById('rd-back').onclick=function(){openHome();};
+document.getElementById('rd-cid').onclick=function(){abrirBuscaCidade();};
+document.getElementById('rd-busca').onclick=function(){abrirBusca();};
 var qt=null,lastQ='';
 function anyHit(t){t=t.trim().toLowerCase();return events.some(function(e){return [e.name,e.venue,e.bairro,e.genre].join(' ').toLowerCase().indexOf(t)>=0;});}
 function clearSearch(){q.value='';state.q='';lastQ='';qc.hidden=true;renderSuggest([]);render();startScan();q.focus();}
