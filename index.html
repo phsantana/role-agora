@@ -1522,7 +1522,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.ob-plat[aria-busy=true] .ob-plat-ic{animation:none}}
 /* ---------- Página de cupons ---------- */
 .screen.cp{background:var(--surface);color:var(--text)}
-.cp-topo{background:#FCE7F2;padding:max(16px,env(safe-area-inset-top,0px)) 16px 72px;border-radius:0 0 40px 40px}
+.cp-topo{background:#FCE7F2;padding:max(16px,env(safe-area-inset-top,0px)) 16px 64px;border-radius:0 0 40px 40px}
 .cp-bar{max-width:430px;margin:0 auto;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px}
 .cp-back{width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--text);display:grid;place-items:center;cursor:pointer}
 .cp-title{margin:0;text-align:center;font:700 22px/1.3 var(--display);color:var(--text)}
@@ -1531,7 +1531,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .cp-in{max-width:430px;margin:-56px auto 0;padding:0 16px calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:32px}
 .cp-eco{position:relative;display:flex;align-items:center;gap:8px;width:100%;padding:20px;border:1px solid #F0F0F0;border-radius:var(--r-lg);background:#fff;box-shadow:0 8px 24px rgba(23,23,23,.08);text-align:left;font:inherit;color:inherit;cursor:pointer}
 .cp-eco .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.cp-eco .t{font:600 18px/1.4 var(--body)}
+.cp-eco .t.eyebrow{font-size:12px;line-height:1.5;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
 .cp-eco .v{display:flex;align-items:center;gap:6px;font:700 32px/1.2 var(--display)}
 .cp-eco .d{font:400 14px/1.5 var(--body);color:var(--text-2)}
 .cp-eco-il{flex:none;width:96px;height:96px;margin:-8px -4px -8px 0;filter:drop-shadow(0 6px 10px rgba(209,10,135,.25))}
@@ -1545,7 +1545,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .cp-sec{display:flex;flex-direction:column;gap:12px}
 .cp-sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cp-relogio{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r-pill);background:var(--live);color:#fff;font:700 14px/1.4 var(--body);font-variant-numeric:tabular-nums}
-.cp-h{margin:0;font:700 20px/1.3 var(--display)}
+.cp-h{margin:0;font:700 16px/1.3 var(--display);color:#171717}
 .cp-sub{margin:2px 0 0;font:400 14px/1.5 var(--body);color:var(--text-2)}
 .cp-quads{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .cp-q{position:relative;aspect-ratio:1/1;border:0;border-radius:18px;background:#F5F5F5;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
@@ -1576,9 +1576,9 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .cp-cta .tx>b{font:700 18px/1.3 var(--display)}
 .cp-cta .tx>span{font:400 14px/1.5 var(--body);color:var(--text-2)}
 .cp-cta .cod{font-weight:700;color:var(--text);letter-spacing:.04em}
-.cp-btn{grid-column:1/-1;height:48px;margin-top:12px;border:1.5px solid var(--action);border-radius:var(--r-pill);background:#fff;color:var(--action);font:600 16px/1.5 var(--body);cursor:pointer}
+.cp-btn{grid-column:1/-1;height:48px;margin-top:12px;border:1.5px solid var(--action);border-radius:var(--r-pill);background:transparent;color:var(--action);font:600 16px/1.5 var(--body);cursor:pointer}
 .cp-cta.vip{background:#F6F0FF;border-color:#E6D9FF}
-.cp-cta.vip .cp-btn{border-color:#7B2FF7;color:#6A1FE0;background:#fff}
+.cp-cta.vip .cp-btn{border-color:#7B2FF7;color:#6A1FE0;background:transparent}
 .cp-btn:hover{background:var(--action-subtle)}
 .cp-miss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .cp-miss li{display:flex;align-items:center;gap:10px;font:400 14px/1.5 var(--body);color:var(--text-2)}
@@ -4820,17 +4820,16 @@ function renderCupons(){
   function sec(id,titulo,sub,extra,corpo){return '<section class="cp-sec" aria-labelledby="'+id+'"><div class="cp-sec-h"><div><h2 class="cp-h" id="'+id+'">'+titulo+'</h2><p class="cp-sub">'+sub+'</p></div>'+(extra||'')+'</div>'+corpo+'</section>';}
   cpEl.innerHTML='<div class="cp-topo"><div class="cp-bar"><button type="button" class="cp-back btn-voltar" id="cp-back" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>'+
       '<h1 class="cp-title tela-titulo" id="cp-title">Cupons</h1><button type="button" class="cp-ajuda" id="cp-ajuda">Ajuda</button></div>'+
-      '<p class="cp-status">'+(vip?'<b>VIP ativo</b>':'<b>Sem assinatura</b>')+' · '+plural(disp,'cupom hoje','cupons hoje')+'</p></div>'+
+      '</div>'+
     '<div class="cp-in">'+
-    '<button type="button" class="cp-eco" id="cp-eco"><span class="tx"><span class="t">Economia total</span><span class="v">'+cpBRL(eco)+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="d">'+(eco?'Continue aproveitando os cupons':'Use um cupom e comece a economizar')+'</span></span><span class="cp-eco-il" aria-hidden="true">'+cpTicket('#D10A87',false).replace('width="32" height="32"','width="96" height="96"')+'</span></button>'+
+    '<button type="button" class="cp-eco" id="cp-eco"><span class="tx"><span class="t eyebrow">Economia total</span><span class="v">'+cpBRL(eco)+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="d">'+(eco?'Continue aproveitando os cupons':'Use um cupom e comece a economizar')+'</span></span><span class="cp-eco-il" aria-hidden="true">'+cpTicket('#D10A87',false).replace('width="32" height="32"','width="96" height="96"')+'</span></button>'+
     sec('cp-t-lugar','Dos lugares',plural(L.lugar.length,'lugar perto de você','lugares perto de você'),'<span class="cp-relogio" role="timer" aria-label="Os cupons de hoje acabam à meia-noite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time id="cp-relogio">--:--:--</time></span>',
       '<div class="cp-rail">'+L.lugar.map(function(c){var usado=!!U.ids[c.id];return '<button type="button" class="cp-card'+(usado?' usado':'')+'" data-cp="'+c.id+'"><img src="'+(vfoto(c.k)||ph(c.onde,generoDoLocal(c.k)))+'" alt=""><span class="tx"><small>'+esc(c.r)+'</small><b>'+esc(c.v)+'</b><span class="min">'+esc(c.min)+'</span><span class="onde">'+esc(c.onde)+'</span></span>'+(usado?'<span class="cp-tag">Usado</span>':'')+'</button>';}).join('')+'</div>')+
     sec('cp-t-vip','Da assinatura VIP',vip?'5 pra usar em qualquer lugar parceiro':'Exclusivos pra quem é VIP','',
       cpVipCards(L.vip,U)+(vip?'<p class="cp-resta">Restam <b style="color:'+CP_COR.vip+'">'+rv.rest+' de '+rv.tot+'</b> cupons</p>':
       '<div class="cp-cta vip"><span class="ic">'+CP_DIAMANTE.replace('width="26" height="26"','width="40" height="40"')+'</span><div class="tx"><b>Seja VIP</b><span>5 cupons exclusivos todo dia, em qualquer lugar parceiro</span></div><button type="button" class="cp-btn" id="cp-assinar">Quero ser VIP</button></div>'))+
     sec('cp-t-missao','De missões','Cumpra missões e ganhe cupons','',
-      cpQuadros(L.missao,U)+'<ul class="cp-miss">'+L.missao.map(function(c){return '<li class="'+(c.trava?'':'ok')+'"><span class="b" aria-hidden="true">'+(c.trava?'':'✓')+'</span><span>'+esc(c.missao)+'</span><b>'+esc(c.v)+'</b></li>';}).join('')+'</ul>'+
-      '<p class="cp-resta">'+(rm.tot?'Restam <b style="color:'+CP_COR.missao+'">'+rm.rest+' de '+rm.tot+'</b> cupons liberados':'Nenhum cupom liberado ainda')+'</p>')+
+      cpQuadros(L.missao,U)+'<ul class="cp-miss">'+L.missao.map(function(c){return '<li class="'+(c.trava?'':'ok')+'"><span class="b" aria-hidden="true">'+(c.trava?'':'✓')+'</span><span>'+esc(c.missao)+'</span><b>'+esc(c.v)+'</b></li>';}).join('')+'</ul>')+
     sec('cp-t-mgm','Por indicação','Ganhe R$ 10 por amigo que criar conta','',
       (ind?cpQuadros(L.mgm,U):'')+
       '<div class="cp-cta mgm"><span class="ic">'+cpTicket('#1E810D',false)+'</span><div class="tx"><b>Indique o Rolê Agora</b><span>Seu código: <b class="cod">'+cod+'</b> · '+(ind?plural(ind,'amigo entrou','amigos entraram'):'nenhum amigo entrou ainda')+'</span></div><button type="button" class="cp-btn" id="cp-indicar">Convidar amigos</button></div>')+
