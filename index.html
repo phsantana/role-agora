@@ -1385,10 +1385,8 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .vs-rail{margin:0 calc(-1 * max(24px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(24px,env(safe-area-inset-left,0px)));padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));scroll-padding:0 24px}
 .evs .vs-rail .tile{flex:none;width:136px;height:168px;cursor:default}
 .evs .vs-rail button.tile{cursor:pointer}
-.evs .vs-art{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.evs .vs-art .mini>span:last-child{min-width:0}
-.evs .vs-art .mini b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.evs .vs-pos{flex:none;width:20px;text-align:center;font:600 14px/1.5 var(--body);color:var(--e-text-2)}
+.evs .vs-art{list-style:none;margin:0;padding:0}
+.evs .vs-art .ev:hover .ev-title{color:inherit}
 .evs .vs-gal{display:flex;justify-content:center;gap:8px;margin-top:-12px;min-height:56px}
 .evs .vs-gq{position:relative;flex:none;width:56px;height:56px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--e-subtle);cursor:pointer;transition:transform .12s ease}
 .evs .vs-gq:active{transform:scale(.94)}
@@ -4445,8 +4443,12 @@ function renderVenuePage(k){
       '<div id="vs-ag-lista"></div></section>':'')+
     (passados.length?'<section class="vs-sec" aria-labelledby="vs-ps-t"><h3 class="h6" id="vs-ps-t">Rolou nos últimos 30 dias</h3><div class="nh-rail vs-rail">'+passados.map(function(r){var d=pData(r[1],r[2]);
       return '<div class="tile" role="group" aria-label="'+esc(r[3])+'"><img src="'+(PIMGS[r[5]]||ph(r[3],r[4]))+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(r[3])+'</b><span class="desc-sm">'+capt(SEM[d.getDay()])+', '+d.getDate()+' '+MES[d.getMonth()]+'</span><span class="desc-sm">'+esc(r[4]||'')+'</span></div></div>';}).join('')+'</div></section>':'')+
-    (artistas.length?'<section class="vs-sec" aria-labelledby="vs-ar-t"><h3 class="h6" id="vs-ar-t">Quem mais tocou aqui</h3><ol class="vs-art">'+artistas.map(function(a,n){
-      return '<li class="mini"><span class="vs-pos" aria-hidden="true">'+(n+1)+'</span><img src="'+(PIMGS[a[3]]||ph(a[0],a[2]))+'" alt=""><span><b>'+esc(a[0])+'</b><span class="desc-sm soft">'+(a[1]===1?'1 show':a[1]+' shows')+(a[2]?' • '+esc(a[2]):'')+'</span></span></li>';}).join('')+'</ol></section>':'')+
+    (artistas.length?'<section class="vs-sec" aria-labelledby="vs-ar-t"><h3 class="h6" id="vs-ar-t">Quem mais tocou aqui</h3><ol class="ev-list vs-art">'+artistas.map(function(a,n){ // mesmo card da listagem de rolês (EventCard): capa 96 px com selo, sobrancelha, título e linhas
+      return '<li class="ev"><span class="thumb"><img src="'+(PIMGS[a[3]]||ph(a[0],a[2]))+'" alt=""><span class="badge going">'+(n+1)+'º</span></span>'+
+        '<span class="meta"><span class="l">'+ic('note','#A3A3A3')+'<span>'+esc(a[2]||'Gênero a confirmar')+'</span></span>'+
+        '<span class="ev-title">'+esc(a[0])+'</span>'+
+        '<span class="l">'+ic('cal','#A3A3A3')+'<span>'+(a[1]===1?'1 show':a[1]+' shows')+' aqui em 12 meses</span></span>'+
+        '<span class="l">'+ic('pin','#A3A3A3')+'<span>'+esc(v.name)+'</span></span></span></li>';}).join('')+'</ol></section>':'')+
     (parecidos.length?'<section class="vs-sec" aria-labelledby="vs-pa-t"><h3 class="h6" id="vs-pa-t">Locais parecidos</h3><div class="nh-rail vs-rail">'+parecidos.map(function(o){var w=VENUES[o.k],gg=generoDoLocal(o.k);
       return '<button type="button" class="tile" data-vs-local="'+o.k+'"><img src="'+(vfoto(o.k)||ph(w.name,gg))+'" alt=""><div class="shade"></div><div class="t"><b>'+esc(w.name)+'</b><span class="desc-sm">'+esc(gg||w.tipo||'')+'</span><span class="desc-sm">'+dTxt({lat:w.lat,lng:w.lng,dist:km(ME,w),approx:!!w.approx})+'</span></div></button>';}).join('')+'</div></section>':'')+
     '</div><div class="bar"><a class="glass" href="'+site+'" target="_blank" rel="noopener" aria-label="Ver no site do Rolê Agora">'+ic('link','#171717',20)+'</a>'+
