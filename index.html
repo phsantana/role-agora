@@ -4068,6 +4068,17 @@ function nhMissoes(){
   var g=document.getElementById('nh-grid'),tg;
   g.addEventListener('scroll',function(){clearTimeout(tg);tg=setTimeout(function(){var c=g.querySelector('.nh-col');if(!c) return;var n=g.querySelectorAll('.nh-col').length,i=g.scrollLeft+g.clientWidth>=g.scrollWidth-4?n-1:Math.round(g.scrollLeft/(c.offsetWidth+16));nhGdots(n,i);},60);},{passive:true});
   var r=document.getElementById('nh-pvr'),tm;
+  /* "Para você" gira sozinho a cada 3 s (volta ao primeiro no fim); para enquanto a pessoa mexe nele e só roda com a Home à vista */
+  var pvParado=0;
+  ['touchstart','pointerdown','wheel','focusin'].forEach(function(n){r.addEventListener(n,function(){pvParado=Date.now();},{passive:true});});
+  r.addEventListener('mouseenter',function(){pvParado=Date.now()+6e5;});r.addEventListener('mouseleave',function(){pvParado=Date.now();});
+  setInterval(function(){
+    var n=r.children.length,c=r.children[0];
+    if(!homeOpen||n<2||!c||document.hidden||Date.now()-pvParado<5000||document.getElementById('nh').classList.contains('carregando')) return;
+    if(document.documentElement.classList.contains('locked')||evsOpen||vsOpen||agOpen) return;
+    var passo=c.offsetWidth+8,i=Math.round(r.scrollLeft/passo),prox=i+1>=n?0:i+1;
+    r.scrollTo({left:prox*passo,behavior:reduceMotion?'auto':'smooth'});
+  },3000);
   r.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){var c=r.children[0];if(!c) return;var i=Math.round(r.scrollLeft/(c.offsetWidth+8));if(i!==nhPvIdx){nhPvIdx=i;nhDots(r.children.length,i);}},60);},{passive:true});
 })();
 var homeTab='cara';
