@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-02",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-02T18:29)",
+ "coletado": "2026-12-03",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-03T13:16)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -111,10 +111,10 @@
    "foto": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/venues/337fca73-35bd-4ec1-a39f-5456abcc2c1e/1778774694007-98dpn1.webp",
    "slug": "ibiza-lounge-bar",
    "tipo": "Bar",
-   "genero": "Pagode",
+   "genero": "Eletrônica",
    "generosTop": [
-    "Pagode",
     "Eletrônica",
+    "Pagode",
     "Sertanejo"
    ],
    "areaExterna": true,
@@ -898,7 +898,11 @@
    "foto": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/venues/31a7d435-26ed-40e4-bb65-91b4a4037df6/1794670775471-1dzlav.webp",
    "tipo": "Clube",
    "avaliacoes": 758,
-   "nota": 4.7
+   "nota": 4.7,
+   "genero": "Evento Cultural",
+   "generosTop": [
+    "Evento Cultural"
+   ]
   },
   "toledo_prudente_centro_universitario": {
    "name": "Toledo Prudente - Centro Universitário",
@@ -912,6 +916,21 @@
     "Stand Up"
    ],
    "avaliacoes": 117,
+   "nota": 4.7
+  },
+  "o_exquina_bar": {
+   "name": "O Exquina Bar",
+   "bairro": "Vila Santa Helena",
+   "lat": -22.1212473,
+   "lng": -51.3974565,
+   "slug": "o-exquina-bar",
+   "foto": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/venues/31a7d435-26ed-40e4-bb65-91b4a4037df6/1790912239912-jj2022.webp",
+   "genero": "Sertanejo",
+   "generosTop": [
+    "Sertanejo",
+    "Country",
+    "MPB"
+   ],
    "nota": 4.7
   }
  },
@@ -990,7 +1009,8 @@
    "antigo11": "Rock",
    "r0d5aa017": "Rock",
    "r3e586b00": "Blues",
-   "r506fb753": "Rock"
+   "r506fb753": "Rock",
+   "r0bf2b0e9": "Rock"
   },
   "overdrive_music_bar": {
    "antigo8": "Rock",
@@ -1125,7 +1145,8 @@
    "r2f824b76": "Rock",
    "r4ae7f278": "MPB",
    "r68430631": "Eletrônica",
-   "rddade731": "Rock"
+   "rddade731": "Rock",
+   "ra043ee2e": "Eletrônica"
   },
   "bar_da_onca": {
    "antigo35": "Pagode",
@@ -1164,7 +1185,8 @@
    "rfeabb076": "Sertanejo",
    "r444c3195": "Samba",
    "r7ccccb98": "Samba",
-   "r63cc2b8a": "Pagode"
+   "r63cc2b8a": "Pagode",
+   "r64d870f2": "Sertanejo"
   },
   "cult_bar": {
    "antigo48": "Rock",
@@ -1174,7 +1196,9 @@
    "r81697eef": "Pop Rock",
    "r40f62d5d": "Rock",
    "ra96a717a": "Pop Rock",
-   "rfa132189": "Música regional brasileira"
+   "rfa132189": "Música regional brasileira",
+   "r2e6fde41": "Pop Rock",
+   "rf6296119": "Rock"
   },
   "quinta_aula": {
    "rb1ca2ffe": "Pop",
@@ -1184,7 +1208,9 @@
    "ra5cd4d71": "Eletrônica",
    "rf531f167": "Pop",
    "r7187c6d2": "Pop",
-   "re29bf5fb": "Eletrônica"
+   "re29bf5fb": "Eletrônica",
+   "r626fa2cb": "Pagode",
+   "rec0a6597": "Eletrônica"
   },
   "vo_laura_gourmet": {
    "r56e0e4a0": "Sertanejo",
@@ -1285,9 +1311,22 @@
   },
   "restaurante_estrela_gourmet": {
    "r08000ac8": "Sertanejo"
+  },
+  "cat_sesi_de_presidente_prudente": {
+   "r78312a91": "Evento Cultural"
   }
  },
  "rows": [
+  [
+   "r626fa2cb",
+   "Caso à Parte",
+   "quinta_aula",
+   "Pagode",
+   "2026-12-03",
+   "17:00",
+   "caso-a-parte",
+   26192
+  ],
   [
    "r7ccccb98",
    "Samba E Suor",
@@ -1307,6 +1346,16 @@
    "20:00",
    "grupo-batukada-nossa",
    6261
+  ],
+  [
+   "r0bf2b0e9",
+   "Banda Time Machine",
+   "valete_bar",
+   "Rock",
+   "2026-12-04",
+   "22:00",
+   "banda-time-machine",
+   0
   ],
   [
    "r23b01f06",
@@ -1347,6 +1396,16 @@
    "15:00",
    "samba-e-suor",
    2311
+  ],
+  [
+   "r64d870f2",
+   "Tofano",
+   "bar_da_onca",
+   "Sertanejo",
+   "2026-12-05",
+   "15:00",
+   "tofano",
+   6395
   ],
   [
    "r70f7be8b",
@@ -1449,6 +1508,56 @@
    6126
   ],
   [
+   "r78312a91",
+   "Bandinha Da Cotonete Maria",
+   "cat_sesi_de_presidente_prudente",
+   "Evento Cultural",
+   "2026-12-05",
+   "15:30",
+   "bandinha-da-cotonete-maria",
+   321
+  ],
+  [
+   "r2e6fde41",
+   "Gui Serinoli",
+   "cult_bar",
+   "Pop Rock",
+   "2026-12-05",
+   "17:00",
+   "gui-serinoli",
+   0
+  ],
+  [
+   "rf6296119",
+   "Caroline Lima",
+   "cult_bar",
+   "Rock",
+   "2026-12-05",
+   "17:00",
+   "caroline-lima",
+   0
+  ],
+  [
+   "r7f0b55f2",
+   "Karaokê — Karaokê",
+   "valete_bar",
+   "evento",
+   "2026-12-05",
+   "21:00",
+   "karaoke-karaoke",
+   0
+  ],
+  [
+   "ra043ee2e",
+   "Japa Nk",
+   "ibiza_lounge_bar",
+   "Eletrônica",
+   "2026-12-07",
+   "23:59",
+   "japa-nk",
+   1708204
+  ],
+  [
    "r7187c6d2",
    "Ari",
    "quinta_aula",
@@ -1457,6 +1566,16 @@
    "18:30",
    "ari",
    1272
+  ],
+  [
+   "rec0a6597",
+   "Gustavo Borges",
+   "quinta_aula",
+   "Eletrônica",
+   "2026-12-11",
+   "18:30",
+   "gustavo-borges",
+   6475
   ],
   [
    "r52ba18b6",
@@ -1707,6 +1826,9 @@
   "dj-abduzza": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/b356ed02-54f7-4a03-93ca-b9a7b62bf42f/1789046095678-okh5yc.webp",
   "samuel": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/7edc88be-21f3-44bd-935c-5f03818c3818/1792017166970-ihkhfs.webp",
   "fabio-henrique-e-samuel": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/cb8d57c9-714b-44bd-b32c-4cf4322309ba/1779198542812-526ru6.webp",
-  "pagode-do-kota": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/a855185f-4fe2-4e09-82d9-0b186fff6e42/1794638179202-0v4io7.webp"
+  "pagode-do-kota": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/a855185f-4fe2-4e09-82d9-0b186fff6e42/1794638179202-0v4io7.webp",
+  "bandinha-da-cotonete-maria": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/4a99ebc3-f432-4a5d-a364-2950e65ec1b8/1796275435374-gc60y1.webp",
+  "japa-nk": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/dc81b003-e465-43d0-af8e-2ea3e61139b4/1779314444984-yajhgl.webp",
+  "gustavo-borges": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/085a23ee-1d79-46f1-9011-869dfab39094/1796275365974-qr26r2.webp"
  }
 }
