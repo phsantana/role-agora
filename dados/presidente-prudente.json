@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-03",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-03T13:16)",
+ "coletado": "2026-12-04",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-04T13:34)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -1317,26 +1317,6 @@
   }
  },
  "rows": [
-  [
-   "r626fa2cb",
-   "Caso à Parte",
-   "quinta_aula",
-   "Pagode",
-   "2026-12-03",
-   "17:00",
-   "caso-a-parte",
-   26192
-  ],
-  [
-   "r7ccccb98",
-   "Samba E Suor",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-03",
-   "20:00",
-   "samba-e-suor",
-   2311
-  ],
   [
    "r63cc2b8a",
    "Grupo Batukada Nossa",
