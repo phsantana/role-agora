@@ -5691,7 +5691,7 @@ document.addEventListener('splash-saiu',function(){if(!document.getElementById('
   it.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX;},{passive:true});
   it.addEventListener('touchend',function(ev){if(x0==null) return;var dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){itMostra(itIdx+(dx<0?1:-1));itAuto();}},{passive:true});
   it.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight'){itMostra(itIdx+1);itAuto();}else if(ev.key==='ArrowLeft'){itMostra(itIdx-1);itAuto();}});
-  document.getElementById('it-comecar').onclick=function(){abrirLogin();fecharIntro();setTimeout(function(){document.getElementById('lg-u').focus({preventScroll:true});},380);};
+  document.getElementById('it-comecar').onclick=function(){abrirLogin();fecharIntro();};
   // sem conta: entra como visitante (sem login), segue pro onboarding no primeiro acesso
   document.getElementById('it-sem').onclick=function(){
     try{localStorage.setItem('radar-sessao',JSON.stringify({via:'visitante',em:Date.now()}));}catch(e){}
@@ -5737,7 +5737,7 @@ function depoisDoLogin(via){
   lg.querySelectorAll('.lg-social').forEach(function(b){b.onclick=function(){if(lg.querySelector('.lg-social[aria-busy=true]')) return;b.setAttribute('aria-busy','true');
     setTimeout(function(){b.removeAttribute('aria-busy');depoisDoLogin((cad?'cadastro-':'')+b.getAttribute('data-social'));},900);};}); // simulação no protótipo
   document.getElementById('lg-esq').onclick=function(){toast('No app de verdade, mandamos um link pro seu e-mail pra trocar a senha.');};
-  document.getElementById('lg-criar').onclick=function(){modo(!cad);};
+  document.getElementById('lg-criar').onclick=function(){if(cad){modo(false);return;}depoisDoLogin('cadastro');};
 })();
 /* conectar streaming no onboarding: simulação que lê os gêneros mais ouvidos e já marca os chips */
 var OB_STREAM={spotify:{nome:'Spotify',w:SPOTIFY_MOCK.weights},applemusic:{nome:'Apple Music',w:{MPB:.92,'Pop Rock':.8,Pop:.74,Samba:.6}},soundcloud:{nome:'SoundCloud',w:{'Eletrônica':.94,'Hip Hop':.85,Funk:.72,Rock:.55}},deezer:{nome:'Deezer',w:{Samba:.93,Pagode:.86,MPB:.71,Sertanejo:.58}},ytmusic:{nome:'YouTube Music',w:{Funk:.9,'Hip Hop':.82,'Eletrônica':.7,Pop:.62}}},obFonte=null;
@@ -5758,7 +5758,7 @@ document.getElementById('ob').addEventListener('click',function(ev){var b=ev.tar
 function skeleton(el,ms){if(!el) return;el.classList.add('carregando');clearTimeout(el._skT);el._skT=setTimeout(function(){el.classList.remove('carregando');},ms||1000);}
 document.addEventListener('splash-saiu',function(){if(document.getElementById('ob').hidden&&document.getElementById('lg').hidden&&document.getElementById('intro').hidden) skeleton(document.getElementById('nh'),1400);});
 if(!document.getElementById('splash')) skeleton(document.getElementById('nh'),1400);
-if(/[?&]cadastro=1/.test(location.search)){abrirLogin();document.getElementById('lg-criar').click();}else if(!lgLogado()) abrirIntro();else if(obPrecisa()) abrirOnboarding();else initLocation();
+if(/[?&]cadastro=1/.test(location.search)){abrirLogin();depoisDoLogin('cadastro');}else if(!lgLogado()) abrirIntro();else if(obPrecisa()) abrirOnboarding();else initLocation();
 // link direto pra página de um local: ?local=<chave> (ex.: ?local=valete_bar)
 (function(){var k=new URLSearchParams(location.search).get('local');if(k&&VENUES[k]&&lgLogado()&&!obPrecisa()) setTimeout(function(){openVenuePage(k);},300);})();renderBell();setTimeout(checarLembretes,2000);
 })();
