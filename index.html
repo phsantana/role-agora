@@ -5,7 +5,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
 /* Tema único (claro), como a tela do Figma. Tokens = coleção Semantic do Huszár DS, modo Light.
    Layout: coluna de app com até 430 px; mapa com radar no topo, conteúdo em sheet com raio 32 sobreposto. */
@@ -18,8 +18,8 @@
   --badge-neutral:#F5F5F5; --outside:#F5F5F5;
   --r-4xsm:4px; --r-3xsm:8px; --r-2xsm:12px; --r-xsm:16px; --r-m:24px; --r-lg:28px; --r-xlg:32px; --r-pill:1000px;
   --s-2xsm:4px; --s-xsm:8px; --s-sm:16px; --s-m:24px; --s-lg:32px; --s-xlg:40px;
-  --display:"Montserrat",ui-sans-serif,system-ui,sans-serif;
-  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --shadow:0 8px 24px rgba(23,23,23,.12);
 }
 *{box-sizing:border-box}
@@ -45,7 +45,7 @@ p,h1,h2,h3,h4{margin:0}
 .desc-lg{font-size:14px;line-height:1.5}
 .desc-sm{font-size:12px;line-height:1.5}
 .sb{font-weight:600}
-.eyebrow{font-size:12px;line-height:1.5;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.eyebrow{font-size:12px;line-height:1.5;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--text-2)}
 .muted{color:var(--text-2)}
 .ico{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
 .ico-24{width:24px;height:24px}
@@ -1608,7 +1608,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .cp-in{max-width:430px;margin:-56px auto 0;padding:0 16px calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:32px}
 .cp-eco{position:relative;display:flex;align-items:center;gap:8px;width:100%;padding:20px;border:1px solid #F0F0F0;border-radius:var(--r-lg);background:#fff;box-shadow:0 8px 24px rgba(23,23,23,.08);text-align:left;font:inherit;color:inherit;cursor:pointer}
 .cp-eco .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.cp-eco .t.eyebrow{font-size:12px;line-height:1.5;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.cp-eco .t.eyebrow{font-size:12px;line-height:1.5;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--text-2)}
 .cp-eco .v{display:flex;align-items:center;gap:6px;font:700 32px/1.2 var(--display)}
 .cp-eco .d{font:400 14px/1.5 var(--body);color:var(--text-2)}
 .cp-eco-il{flex:none;width:96px;height:96px;margin:-8px -4px -8px 0;filter:drop-shadow(0 6px 10px rgba(209,10,135,.25))}
@@ -1853,7 +1853,7 @@ html.ob-on{overflow:hidden}
 .ob-voltar{width:40px;height:40px;margin-left:-8px;border:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ob-voltar:hover{background:var(--subtle)}
 .ob-body{flex:1;padding:16px 16px calc(120px + env(safe-area-inset-bottom,0px))}
-.ob-h{margin:0;font:700 24px/1.3 var(--display);color:var(--text)}
+.ob-h{margin:0;font:700 22px/1.3 var(--display);color:var(--text)} /* Mobile/Título/H3 do DS */
 .ob-sub{margin:8px 0 0;font:400 14px/1.5 var(--body);color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ob-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .ob-chip{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:1px solid #F5F5F5;border-radius:1000px;background:#F5F5F5;color:var(--text);font:600 16px/1.5 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,transform .12s}
@@ -2248,7 +2248,7 @@ function cadastro(){try{return JSON.parse(localStorage.getItem('radar-cadastro')
 function primeiroNome(){var n=(cadastro().nome||'').trim().split(/\s+/)[0]||'';return n?n.charAt(0).toUpperCase()+n.slice(1):'';}
 function comNome(t){var n=primeiroNome();return n?t.replace(/^([^!.,]+)([!.])/,function(m,a,b){return a+', '+n+b;}):t;} // "Bora! ..." vira "Bora, Ana! ..."
 function avatarIniciais(nome){var p=nome.trim().split(/\s+/),ini=(p[0].charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();
-  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#FEF3FA"/><text x="40" y="40" dy=".36em" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="30" fill="#D10A87">'+ini.replace(/[<&>]/g,'')+'</text></svg>');}
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#FEF3FA"/><text x="40" y="40" dy=".36em" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="700" font-size="30" fill="#D10A87">'+ini.replace(/[<&>]/g,'')+'</text></svg>');}
 function aplicarNome(){var nome=(cadastro().nome||'').trim(),pn=primeiroNome();if(!nome) return;
   var a=document.getElementById('nh-ola');if(a) a.textContent='Olá, '+pn+'!';
   var b=document.getElementById('hh-nome');if(b) b.textContent=pn;
@@ -3902,7 +3902,7 @@ function ceuQuando(c,p){var d=c.d,dd=dayDiff(d),k=state.when&&state.when.k;
   var nome=dd===0?'Hoje':dd===1?'Amanhã':k==='fds'?'Fim de semana':capt(SEM_LONGO[d.getDay()]);
   return nome+' • '+ddmm(d)+' • '+CEU_P[p];}
 // frases pra outro dia (o "agora" das frases de hoje não serve)
-// REGRA: toda frase do título cabe em no máximo 2 linhas a 360 px de largura (coluna de ~170 px, Montserrat 700 20px).
+// REGRA: toda frase do título cabe em no máximo 2 linhas a 360 px de largura (coluna de ~170 px, Bricolage Grotesque 700 20px).
 var CEU_FRASE_DIA={tempestade:'Vai trovejar? Rolê coberto!',chuva:'Vai chover? Rolê coberto!',frio:'Vai esfriar. Bora no quentinho?',sol:'Tempo firme pro rolê. Bora?',nublado:'Sem chuva prevista. Bora?',sem:'Bora planejar o rolê?'};
 // frase do cartão: puxa pelo tempo primeiro, depois pela hora
 var CEU_FRASE={
@@ -5432,7 +5432,7 @@ function carregarFotos(seq,slug){
 var S='host:claude_browser';
 function text(r){var p=r&&r.payload;if(typeof p==='string') return p;if(p&&typeof p==='object'&&typeof p.text==='string') return p.text;return ((r&&r.content)||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('\n');}
 function ph(name,genre){var p=PALETTE[hash(genre||name)%PALETTE.length];var ini=name.replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join('')||'R';
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient></defs><rect width="320" height="320" fill="url(#g)"/><text x="160" y="196" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="112" fill="#FFFFFF" fill-opacity=".92" text-anchor="middle">'+ini.replace(/[<&]/g,'')+'</text></svg>';
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient></defs><rect width="320" height="320" fill="url(#g)"/><text x="160" y="196" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="700" font-size="112" fill="#FFFFFF" fill-opacity=".92" text-anchor="middle">'+ini.replace(/[<&]/g,'')+'</text></svg>';
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
 // capas: as fotos que já estão no app (Prudente) ou as já salvas neste aparelho; nas outras cidades, a arte com as iniciais
 var COVERS=null,COVER_CACHE={};
