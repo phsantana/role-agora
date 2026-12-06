@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-04",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-04T13:34)",
+ "coletado": "2026-12-06",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-06T03:12)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -473,10 +473,10 @@
    "slug": "magma-grill",
    "foto": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/venues/ba3cd5f8-6b2f-4d21-b2ac-1787fd93bba8/1778774729824-ju9erb.webp",
    "tipo": "Restaurante",
-   "genero": "Pop Rock",
+   "genero": "Sertanejo",
    "generosTop": [
-    "Pop Rock",
     "Sertanejo",
+    "Pop Rock",
     "Rock"
    ],
    "areaExterna": true,
@@ -834,7 +834,8 @@
    "genero": "Brasilidades",
    "generosTop": [
     "Brasilidades",
-    "Forró"
+    "Forró",
+    "Pop Rock"
    ],
    "nota": 4.4,
    "tipo": null
@@ -1002,7 +1003,8 @@
    "r6493ce0c": "Sertanejo",
    "r3e079c47": "Forró",
    "rfa29f8f3": "Sertanejo",
-   "re8ac9a2d": "Sertanejo"
+   "re8ac9a2d": "Sertanejo",
+   "rd3914fdd": "Sertanejo"
   },
   "valete_bar": {
    "antigo7": "Discotecagem",
@@ -1035,7 +1037,9 @@
    "rd8894593": "Pagode",
    "ra5d5dac1": "Samba",
    "re9077750": "Pagode",
-   "rf0cfa65c": "Samba"
+   "rf0cfa65c": "Samba",
+   "r8b3b5dca": "Pagode",
+   "rc704ed33": "Samba"
   },
   "seu_bastiao_pub": {
    "antigo12": "Eletrônica",
@@ -1146,7 +1150,9 @@
    "r4ae7f278": "MPB",
    "r68430631": "Eletrônica",
    "rddade731": "Rock",
-   "ra043ee2e": "Eletrônica"
+   "ra043ee2e": "Eletrônica",
+   "r4920cbd6": "Eletrônica",
+   "r6b4b34cb": "Eletrônica"
   },
   "bar_da_onca": {
    "antigo35": "Pagode",
@@ -1275,7 +1281,8 @@
    "r83573e25": "Brasilidades",
    "r2a38ec99": "Sertanejo",
    "r657cb132": "Samba",
-   "r96f86ae4": "Sertanejo"
+   "r96f86ae4": "Sertanejo",
+   "r21565974": "Sertanejo"
   },
   "o_beco_bar": {
    "r1bc80066": "Pop Rock",
@@ -1302,7 +1309,8 @@
    "r10ec85e3": "Sertanejo",
    "r7792cc2c": "Samba",
    "rdaea61fb": "Pagode",
-   "rbbc5bdd1": "Pagode"
+   "rbbc5bdd1": "Pagode",
+   "r85128b03": "Pagode"
   },
   "deck_bar": {
    "rafee94b7": "Pop Rock",
@@ -1318,214 +1326,54 @@
  },
  "rows": [
   [
-   "r63cc2b8a",
-   "Grupo Batukada Nossa",
-   "bar_da_onca",
+   "rd3914fdd",
+   "Germano E Guilherme",
+   "alphaville_bar_e_petiscaria",
+   "Sertanejo",
+   "2026-12-06",
+   "12:00",
+   "germano-e-guilherme",
+   926
+  ],
+  [
+   "r21565974",
+   "Reis e Fiori",
+   "choperia_colina_bancarios",
+   "Sertanejo",
+   "2026-12-06",
+   "12:30",
+   "reis-e-fiori",
+   13142
+  ],
+  [
+   "r85128b03",
+   "Pagode Do Kota",
+   "rooftop_bar",
    "Pagode",
-   "2026-12-04",
+   "2026-12-06",
+   "18:00",
+   "pagode-do-kota",
+   18060
+  ],
+  [
+   "r8b3b5dca",
+   "Grupo Batukada Nossa",
+   "villa_18_container_bar",
+   "Pagode",
+   "2026-12-06",
    "20:00",
    "grupo-batukada-nossa",
-   6261
+   6281
   ],
   [
-   "r0bf2b0e9",
-   "Banda Time Machine",
-   "valete_bar",
-   "Rock",
-   "2026-12-04",
-   "22:00",
-   "banda-time-machine",
-   0
-  ],
-  [
-   "r23b01f06",
+   "rc704ed33",
    "Soul do Samba",
-   "varanda_boa_vista",
+   "villa_18_container_bar",
    "Samba",
-   "2026-12-05",
-   "12:00",
+   "2026-12-06",
+   "20:00",
    "soul-do-samba",
-   6592
-  ],
-  [
-   "r2ddc1d1e",
-   "Elly Guimaraes",
-   "varanda_boa_vista",
-   "Samba",
-   "2026-12-05",
-   "12:00",
-   "elly-guimaraes",
-   6448
-  ],
-  [
-   "r95d5ea8b",
-   "Berta Tofanelli",
-   "varanda_boa_vista",
-   "Brasilidades",
-   "2026-12-05",
-   "12:00",
-   "berta-tofanelli",
-   2330
-  ],
-  [
-   "r5217ffbb",
-   "Samba E Suor",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-05",
-   "15:00",
-   "samba-e-suor",
-   2311
-  ],
-  [
-   "r64d870f2",
-   "Tofano",
-   "bar_da_onca",
-   "Sertanejo",
-   "2026-12-05",
-   "15:00",
-   "tofano",
-   6395
-  ],
-  [
-   "r70f7be8b",
-   "Kota",
-   "bar_da_onca",
-   "Pagode",
-   "2026-12-05",
-   "15:00",
-   "kota",
-   453112
-  ],
-  [
-   "r73d43592",
-   "Felipe Corazza",
-   "bar_da_onca",
-   "Sertanejo",
-   "2026-12-05",
-   "15:00",
-   "felipe-corazza",
-   9058
-  ],
-  [
-   "r78df2e47",
-   "Caso à Parte",
-   "bar_da_onca",
-   "Pagode",
-   "2026-12-05",
-   "15:00",
-   "caso-a-parte",
-   26192
-  ],
-  [
-   "r7e7399ff",
-   "Elly Guimaraes",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-05",
-   "15:00",
-   "elly-guimaraes",
-   6448
-  ],
-  [
-   "r944b32fd",
-   "Soul do Samba",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-05",
-   "15:00",
-   "soul-do-samba",
-   6592
-  ],
-  [
-   "ra2fe530b",
-   "Tropa do Rafa",
-   "bar_da_onca",
-   "Pagode",
-   "2026-12-05",
-   "15:00",
-   "tropa-do-rafa",
-   2720
-  ],
-  [
-   "rab6e2a48",
-   "Gustavo Mattos",
-   "bar_da_onca",
-   "Sertanejo",
-   "2026-12-05",
-   "15:00",
-   "gustavo-mattos",
-   2775
-  ],
-  [
-   "readdcf90",
-   "Grupo TeDeJota",
-   "bar_da_onca",
-   "Pagode",
-   "2026-12-05",
-   "15:00",
-   "grupo-tedejota",
-   16525
-  ],
-  [
-   "rf0a659ad",
-   "Nós Somos Do Interior",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-05",
-   "15:00",
-   "nos-somos-do-interior",
-   0
-  ],
-  [
-   "rfc885c16",
-   "Denise Leal",
-   "bar_da_onca",
-   "Sertanejo",
-   "2026-12-05",
-   "15:00",
-   "denise-leal",
-   6126
-  ],
-  [
-   "r78312a91",
-   "Bandinha Da Cotonete Maria",
-   "cat_sesi_de_presidente_prudente",
-   "Evento Cultural",
-   "2026-12-05",
-   "15:30",
-   "bandinha-da-cotonete-maria",
-   321
-  ],
-  [
-   "r2e6fde41",
-   "Gui Serinoli",
-   "cult_bar",
-   "Pop Rock",
-   "2026-12-05",
-   "17:00",
-   "gui-serinoli",
-   0
-  ],
-  [
-   "rf6296119",
-   "Caroline Lima",
-   "cult_bar",
-   "Rock",
-   "2026-12-05",
-   "17:00",
-   "caroline-lima",
-   0
-  ],
-  [
-   "r7f0b55f2",
-   "Karaokê — Karaokê",
-   "valete_bar",
-   "evento",
-   "2026-12-05",
-   "21:00",
-   "karaoke-karaoke",
-   0
+   6593
   ],
   [
    "ra043ee2e",
@@ -1533,9 +1381,29 @@
    "ibiza_lounge_bar",
    "Eletrônica",
    "2026-12-07",
-   "23:59",
+   "21:00",
    "japa-nk",
-   1708204
+   1708130
+  ],
+  [
+   "r4920cbd6",
+   "Rogick",
+   "ibiza_lounge_bar",
+   "Eletrônica",
+   "2026-12-07",
+   "22:00",
+   "rogick",
+   12825
+  ],
+  [
+   "r6b4b34cb",
+   "Maysa Napoleao",
+   "ibiza_lounge_bar",
+   "Eletrônica",
+   "2026-12-07",
+   "22:00",
+   "maysa-napoleao",
+   15421
   ],
   [
    "r7187c6d2",
@@ -1595,7 +1463,7 @@
    "2026-12-12",
    "12:00",
    "elly-guimaraes",
-   6448
+   6461
   ],
   [
    "rbf595231",
@@ -1605,7 +1473,7 @@
    "2026-12-12",
    "12:00",
    "soul-do-samba",
-   6592
+   6593
   ],
   [
    "rf7f7a908",
@@ -1635,7 +1503,7 @@
    "2026-12-19",
    "12:00",
    "soul-do-samba",
-   6592
+   6593
   ],
   [
    "r3f93d94b",
@@ -1645,7 +1513,7 @@
    "2026-12-19",
    "12:00",
    "elly-guimaraes",
-   6448
+   6461
   ],
   [
    "r7ca6b3db",
@@ -1809,6 +1677,8 @@
   "pagode-do-kota": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/a855185f-4fe2-4e09-82d9-0b186fff6e42/1794638179202-0v4io7.webp",
   "bandinha-da-cotonete-maria": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/4a99ebc3-f432-4a5d-a364-2950e65ec1b8/1796275435374-gc60y1.webp",
   "japa-nk": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/dc81b003-e465-43d0-af8e-2ea3e61139b4/1779314444984-yajhgl.webp",
-  "gustavo-borges": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/085a23ee-1d79-46f1-9011-869dfab39094/1796275365974-qr26r2.webp"
+  "gustavo-borges": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/085a23ee-1d79-46f1-9011-869dfab39094/1796275365974-qr26r2.webp",
+  "reis-e-fiori": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/eb25c0b9-7ebb-4348-a1d9-4c00a7d246ae/1779154864315-7veeng.webp",
+  "rogick": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/f8eadba3-62a8-478f-92af-6bb6d0316cfd/1796535389247-9rf9j6.webp"
  }
 }
