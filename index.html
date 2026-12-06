@@ -466,6 +466,12 @@ button.tchip:hover{background:var(--action-subtle)}
 .nav-i[aria-current="page"]{background:var(--action);font-weight:700}
 .nav-i .n{position:absolute;top:-8px;right:-12px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:var(--r-pill);border:2px solid var(--text);background:var(--action);color:var(--inverse);font-size:11px;font-weight:700;line-height:16px;text-align:center}
 .nav-i.bump .ic{animation:bump .4s ease}
+/* radar entrando: mesma curva e duração das telas (.screen) */
+.navbar{view-transition-name:navbar}
+html.vt-on .screen,html.vt-on .screen.home{transition:none!important}
+html.vt-on::view-transition-old(root){animation:none}
+html.vt-on::view-transition-new(root){animation:vt-entra .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-entra{from{transform:translateX(100%)}to{transform:none}}
 /* navbar presente em todas as telas, menos evento, artista e estabelecimento (que têm a própria barra de ações) */
 .navbar{z-index:20}
 html.detalhe-on .navbar{visibility:hidden;opacity:0;pointer-events:none}
@@ -3724,7 +3730,7 @@ function openAvisos(){
 }
 document.getElementById('bell').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();openAvisos();});
 document.getElementById('nav-agenda').onclick=openAgenda;
-document.getElementById('nav-radar').onclick=function(){var estava=homeOpen;if(agOpen) closeAgenda();closeHome();window.scrollTo({top:0,behavior:estava?'auto':'smooth'});};
+document.getElementById('nav-radar').onclick=function(){var estava=homeOpen||agOpen||cpOpen;if(!estava){window.scrollTo({top:0,behavior:'smooth'});return;}comSlide(function(){if(agOpen) closeAgenda();if(cpOpen) closeCupons();closeHome();window.scrollTo({top:0});});};
 [].forEach.call(document.querySelectorAll('[data-nav]'),function(b){b.onclick=function(){if(b.dataset.nav==='Cupom'){openCupons();return;}toast(b.dataset.nav+' fica fora deste protótipo. Aqui é só o Radar.');};});
 
 /* ---------- Agenda automática ----------
@@ -3904,7 +3910,10 @@ function openHome(){
   if(evsOpen) closeEvent();if(agOpen) closeAgenda();
   renderHome();homeOpen=true;homeEl.scrollTop=0;homeEl.classList.add('open');homeEl.setAttribute('aria-hidden','false');syncScreenLock();
 }
-function closeHome(){if(!homeOpen) return;homeOpen=false;homeEl.classList.remove('open');homeEl.setAttribute('aria-hidden','true');syncScreenLock();}
+// voltar pro radar: ele entra deslizando da borda, como as outras telas (View Transitions; sem suporte, troca direto)
+function comSlide(fn){var h=document.documentElement;if(!document.startViewTransition||reduceMotion||h.classList.contains('vt-on')){fn();return;}
+  h.classList.add('vt-on');try{var t=document.startViewTransition(fn);t.finished.then(null,function(){}).then(function(){h.classList.remove('vt-on');});}catch(e){h.classList.remove('vt-on');fn();}}
+function closeHome(){if(!homeOpen) return;homeOpen=false;comSlide(function(){homeEl.classList.remove('open');homeEl.setAttribute('aria-hidden','true');syncScreenLock();});}
 
 /* ---------- Home Céu (variante): o cartão da busca muda com a hora e o tempo ---------- */
 var CEU_FORCADO=null; // prévia do protótipo: {p:'manha'|'tarde'|'noite', t:'sol'|'chuva'|'frio'|'tempestade'}
