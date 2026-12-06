@@ -5700,13 +5700,14 @@ document.addEventListener('splash-saiu',function(){if(!document.getElementById('
   document.getElementById('lg-voltar').onclick=function(){abrirIntro();var lg=document.getElementById('lg');lg.hidden=true;document.documentElement.classList.remove('lg-on');};
 })();
 /* ---------- Login: primeira tela depois da splash para quem não tem sessão neste aparelho (protótipo, nada sai do navegador) ---------- */
-function lgLogado(){if(/[?&](login|onboarding)=1/.test(location.search)) return false;try{return !!localStorage.getItem('radar-sessao');}catch(e){return false;}}
+function lgLogado(){if(/[?&](login|onboarding|cadastro)=1/.test(location.search)) return false;try{return !!localStorage.getItem('radar-sessao');}catch(e){return false;}}
 function abrirLogin(){var lg=document.getElementById('lg');lg.hidden=false;document.documentElement.classList.add('lg-on');var mt=document.getElementById('meta-tema');if(mt) mt.content='#FFF7F2';}
 function depoisDoLogin(via){
   try{localStorage.setItem('radar-sessao',JSON.stringify({via:via,em:Date.now()}));}catch(e){} // só marca a sessão: a senha nunca é guardada
   var lg=document.getElementById('lg');lg.classList.add('sai');document.documentElement.classList.remove('lg-on');
   setTimeout(function(){lg.hidden=true;lg.classList.remove('sai');document.getElementById('lg-s').value='';},320);
-  if(obPrecisa()) abrirOnboarding(/^cadastro/.test(via));else{skeleton(document.getElementById('nh'),1400);initLocation();if(typeof syncScreenLock==='function') syncScreenLock();}
+  var novo=/^cadastro/.test(via);obFim=false;
+  if(novo||obPrecisa()) abrirOnboarding(novo);else{skeleton(document.getElementById('nh'),1400);initLocation();if(typeof syncScreenLock==='function') syncScreenLock();}
 }
 (function(){
   var lg=document.getElementById('lg'),u=document.getElementById('lg-u'),s=document.getElementById('lg-s'),s2=document.getElementById('lg-s2'),tm=document.getElementById('lg-termos'),cad=false;
@@ -5757,7 +5758,7 @@ document.getElementById('ob').addEventListener('click',function(ev){var b=ev.tar
 function skeleton(el,ms){if(!el) return;el.classList.add('carregando');clearTimeout(el._skT);el._skT=setTimeout(function(){el.classList.remove('carregando');},ms||1000);}
 document.addEventListener('splash-saiu',function(){if(document.getElementById('ob').hidden&&document.getElementById('lg').hidden&&document.getElementById('intro').hidden) skeleton(document.getElementById('nh'),1400);});
 if(!document.getElementById('splash')) skeleton(document.getElementById('nh'),1400);
-if(!lgLogado()) abrirIntro();else if(obPrecisa()) abrirOnboarding();else initLocation();
+if(/[?&]cadastro=1/.test(location.search)){abrirLogin();document.getElementById('lg-criar').click();}else if(!lgLogado()) abrirIntro();else if(obPrecisa()) abrirOnboarding();else initLocation();
 // link direto pra página de um local: ?local=<chave> (ex.: ?local=valete_bar)
 (function(){var k=new URLSearchParams(location.search).get('local');if(k&&VENUES[k]&&lgLogado()&&!obPrecisa()) setTimeout(function(){openVenuePage(k);},300);})();renderBell();setTimeout(checarLembretes,2000);
 })();
