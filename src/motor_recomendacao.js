@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Motor de Recomendação Contextual e Híbrido do Rolê Agora (protótipo, roda no navegador)
+   --------------------------------------------------------------------------
+   Embutido no app pelo build_app.py (marcador MOTOR no app.template.html).
+   Não depende do DOM: recebe o rolê já "descrito" (descreverRole) e devolve números.
+
+   API:
+     Motor.perfil                       userProfile (explicitPreferences, implicitBehaviorWeights, currentContext)
+     Motor.contexto(base)               currentContext efetivo (simulado ou automático: relógio + INMET + sua posição)
+     Motor.calculateRoleScore(r,p,c,s)  0–100 + pilares + motivos; s = 'home' | 'radar'
+     Motor.trackUserInteraction(id,a)   'view_card' | 'open_details' | 'click_menu_or_promo' | 'convert_action'
+     Motor.destaquesCardapio(r,p,c)     1–2 itens do cardápio que combinam com o momento
+     Motor.vitrineAfiliados(r,c)        produtos "Prepare-se para esse rolê"
+   ========================================================================== */
+var Motor=(function(){
+  var CHAVE='radar-motor';
+  // ---------- 1. estado do usuário ----------
+  var VIBES=['rock','boteco','pagode','samba','eletronica','sertanejo','gastronomia','mpb','pop','funk'];
+  var GATILHOS=['double_drink','entrada_free','cupom_porcao','open_bar'];
+  function perfilVazio(){return {
+    explicitPreferences:{vibes:[],advantageTriggers:[],maxDistanceKm:10,budgetTier:'all'},
+    implicitBehaviorWeights:{},
+    // null = automático (relógio, previsão do INMET e sua localização); um valor = simulado pelo painel
+    currentContext:{weather:null,dayOfWeek:null,timeSlot:null,userLocation:null}
+  };}
+  var perfil=perfilVazio();
+  try{var salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');if(salvo){
+    perfil.explicitPreferences=Object.assign(perfil.explicitPreferences,salvo.explicitPreferences||{});
+    perfil.implicitBehaviorWeights=salvo.implicitBehaviorWeights||{};
+    perfil.currentContext=Object.assign(perfil.currentContext,salvo.currentContext||{});}}catch(e){}
+  function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(perfil));}catch(e){}}
+  // pesos implícitos começam herdando um peso leve das vibes escolhidas
+  function semearImplicito(){perfil.explicitPreferences.vibes.forEach(function(v){var k='vibe:'+v;if(perfil.implicitBehaviorWeights[k]==null) perfil.implicitBehaviorWeights[k]=1;});}
+
+  // ---------- vocabulário: gênero do site → vibe ----------
+  var VIBE_DO_GENERO={'Rock':'rock','Pop Rock':'rock','Metal':'rock','Metal Alternativo':'rock','Rock Alternativo':'rock','Punk':'rock','Indie':'rock','Blues':'rock',
+    'Pagode':'pagode','Samba':'samba','Choro':'samba','Samba Rock':'samba','Bloco de rua':'samba',
+    'Eletrônica':'eletronica','Discotecagem':'eletronica','Flashback':'eletronica','Dança':'eletronica',
+    'Funk':'funk','Hip Hop':'funk','Rap':'funk','Trap':'funk',
+    'Sertanejo':'sertanejo','Forró':'sertanejo','Arrocha':'sertanejo','Country':'sertanejo','Arraiá':'sertanejo',
+    'MPB':'mpb','Brasilidades':'mpb','Jazz':'mpb','Bossa Nova':'mpb','Voz e Violão':'mpb','Pop':'pop','Karaokê':'pop'};
+  function hashStr(s){var h=0;s=String(s||'');for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;return h;}
+  var clamp01=function(x){return Math.max(0,Math.min(1,x));};
+
+  // ---------- mocks do protótipo (no app de verdade viriam do backend) ----------
+  // promoção ativa de cada lugar (clube de vantagens), estável por lugar e por dia da semana
+  var PROMOS=[
+    {gatilho:'double_drink',bebida:'cerveja',txt:'Chope em dobro'},
+    {gatilho:'double_drink',bebida:'gin',txt:'Gin tônica em dobro'},
+    {gatilho:'entrada_free',bebida:null,txt:'Entrada grátis até 22h'},
+    {gatilho:'cupom_porcao',bebida:null,txt:'Cupom de porção'},
+    {gatilho:'open_bar',bebida:'drinks',txt:'Open bar até 0h'}];
+  function promoDoLugar(chave,tipo,dia){
+    var h=hashStr(chave+'|'+dia);if(h%5===0) return null; // 1 em 5 lugares sem promoção nesse dia
+    var t=String(tipo||'').toLowerCase(),lista=PROMOS;
+    if(/restaurante|padaria|sorvet|cafe/.test(t)) lista=[PROMOS[3],PROMOS[0]];
+    else if(/noturna|clube/.test(t)) lista=[PROMOS[2],PROMOS[4],PROMOS[1]];
+    return lista[(h>>>3)%lista.length];
+  }
+  // cardápio de cada tipo de lugar; tags casam com clima, horário e gosto
+  var CARDAPIO={
+    bar:[{n:'Balde 5 long necks',p:45,t:['cerveja','gelado','calor','happy_hour','grupo']},{n:'Chope 500 ml',p:14,t:['cerveja','gelado','calor','happy_hour']},
+      {n:'Caldo de feijão',p:18,t:['comida','quente','frio','chuva','noite']},{n:'Fritas com cheddar',p:32,t:['comida','grupo','madrugada','petisco']},
+      {n:'Caipirinha',p:20,t:['drinks','calor','happy_hour']},{n:'Combo drinks + porção',p:59,t:['combo','madrugada','grupo','drinks']},
+      {n:'Gin tônica',p:28,t:['gin','drinks','calor','noite']}],
+    restaurante:[{n:'Taça de vinho',p:26,t:['vinho','frio','chuva','noite']},{n:'Caldo verde',p:22,t:['comida','quente','frio','chuva']},
+      {n:'Chope 300 ml',p:11,t:['cerveja','gelado','calor','happy_hour']},{n:'Prato executivo',p:39,t:['comida','tarde','gastronomia']},
+      {n:'Picanha pra dois',p:119,t:['comida','grupo','noite','gastronomia']}],
+    balada:[{n:'Combo vodka',p:180,t:['combo','madrugada','grupo','drinks']},{n:'Gin tônica',p:32,t:['gin','drinks','noite']},
+      {n:'Água + energético',p:18,t:['madrugada','gelado']},{n:'Balde de cerveja',p:60,t:['cerveja','grupo','gelado','calor']}],
+    cafe:[{n:'Café e pão de queijo',p:16,t:['comida','tarde','quente','frio']},{n:'Chá gelado',p:12,t:['gelado','calor','tarde']},
+      {n:'Fatia de bolo',p:14,t:['comida','tarde']}]};
+  function tipoCardapio(tipo,genero){var t=String(tipo||'').toLowerCase();
+    if(/noturna|clube/.test(t)||VIBE_DO_GENERO[genero]==='eletronica') return 'balada';
+    if(/caf|padaria|sorvet/.test(t)) return 'cafe';
+    if(/restaurante|italian|grill/.test(t)) return 'restaurante';
+    return 'bar';}
+  // ticket médio estimado pelo tipo do lugar
+  function ticketDo(tipo,chave){var t=String(tipo||'').toLowerCase();
+    if(/noturna|clube/.test(t)) return '$$$';if(/restaurante|italian|grill/.test(t)) return hashStr(chave)%3===0?'$$$':'$$';
+    if(/bar|bares|padaria|sorvet|caf/.test(t)) return hashStr(chave)%4===0?'$$':'$';return '$$';}
+
+  // ---------- descrição normalizada de um rolê (o que o motor enxerga) ----------
+  // e: rolê do app; v: lugar (VENUES); extra: {agora, abertoAgora, lota}
+  function descreverRole(e,v,dia){v=v||{};
+    var genero=e.genre||'',vibe=VIBE_DO_GENERO[genero]||null,tipo=v.tipo||'',t=tipo.toLowerCase(),nome=String(e.venue||v.name||'');
+    var tags=[];if(genero) tags.push('genero:'+genero);if(vibe) tags.push('vibe:'+vibe);if(e.venueKey) tags.push('local:'+e.venueKey);
+    // boteco: nome de boteco/choperia, ou bar com samba, pagode, sertanejo ou MPB
+    var boteco=/boteco|buteco|choper|petisc/i.test(nome)||(/^bar|bares/i.test(t)&&/samba|pagode|sertanejo|mpb/.test(vibe||''));
+    if(boteco) tags.push('vibe:boteco');
+    var gastro=/restaurante|caf|padaria|grill|gourmet|costelaria|espetaria|italian/i.test(t+' '+nome);if(gastro) tags.push('vibe:gastronomia');
+    var balada=/noturna|clube|lounge|club/i.test(t+' '+nome)||vibe==='eletronica';if(balada) tags.push('tipo:balada');
+    var rooftop=/rooftop|terraço|varanda|parque|deck/i.test(nome),arLivre=!!(v.arLivre||rooftop);
+    var h=e.date&&!e.date.noTime?e.date.getHours():21;
+    var cardapio=tipoCardapio(tipo,genero);tags.push('cardapio:'+cardapio);
+    var promo=promoDoLugar(e.venueKey||nome,tipo,dia==null?(e.date?e.date.getDay():0):dia);if(promo) tags.push('promo:'+promo.gatilho);
+    return {id:e.id,nome:e.name,genero:genero,vibe:vibe,tags:tags,tipo:tipo,lugar:nome,dist:e.dist==null?3:e.dist,data:e.date,hora:h,
+      diurno:h>=10&&h<17,arLivre:arLivre,coberto:!arLivre,rooftop:rooftop,balada:balada,boteco:boteco,gastro:gastro,
+      grande:(e.fans||0)>=100000||/festival/i.test(e.name||''),fans:e.fans||0,trending:!!e.quente||(e.lota||0)>=.62,
+      ticket:ticketDo(tipo,e.venueKey||nome),promo:promo,cardapio:cardapio,aff:e.aff==null?null:e.aff};
+  }
+
+  // ---------- currentContext: simulado (painel) ou automático ----------
+  var DIAS=['sun','mon','tue','wed','thu','fri','sat'];
+  function faixa(h){return h>=17&&h<20?'happy_hour':h>=20?'night':h<5?'late_night':'afternoon';}
+  // base: {agora:Date, clima:{max,min,chuva}|null, local:{lat,lng}}
+  function contexto(base){var c=perfil.currentContext,ag=base.agora||new Date(),cl=base.clima;
+    var auto=!cl?'sunny':cl.chuva?'rainy':cl.max>=31?'hot':cl.max<=20?'cold':'sunny';
+    return {weather:c.weather||auto,dayOfWeek:c.dayOfWeek||DIAS[ag.getDay()],timeSlot:c.timeSlot||faixa(ag.getHours()),
+      userLocation:c.userLocation||base.local||null,simulado:!!(c.weather||c.dayOfWeek||c.timeSlot)};}
+
+  // ---------- 2. motor de pontuação ----------
+  var PESOS={home:{afinidade:.35,contexto:.25,espacial:.25,vantagem:.15},radar:{afinidade:.20,contexto:.30,espacial:.35,vantagem:.15}};
+  var NIVEL={'$':1,'$$':2,'$$$':3};
+  function sig(x){return 1/(1+Math.exp(-x));}
+  // 1) afinidade: tags x pesos implícitos (peso maior) + vibes explícitas (peso menor) + compatibilidade musical já calculada no app
+  function pilarAfinidade(r,p,mot){var w=p.implicitBehaviorWeights,soma=0,n=0,maior=null;
+    r.tags.forEach(function(t){var x=w[t];if(x){soma+=x;n++;if(!maior||x>w[maior]) maior=t;}});
+    var imp=n?sig(soma/3-.5):.35; // sem histórico: neutro-baixo
+    var vib=p.explicitPreferences.vibes,exp=vib.length?(r.tags.some(function(t){return t.indexOf('vibe:')===0&&vib.indexOf(t.slice(5))>=0;})?1:.15):.4;
+    var partes=[[imp,.5],[exp,.3]];if(r.aff!=null) partes.push([r.aff/100,.2]);
+    // cold start (sem gosto nem histórico): a popularidade do rolê entra no lugar da afinidade
+    var frio=!Object.keys(w).length&&!vib.length&&r.aff==null;if(frio) partes=[[clamp01(Math.log10(r.fans+1)/5),.6],[.4,.4]];
+    var tot=0,pt=0;partes.forEach(function(q){tot+=q[0]*q[1];pt+=q[1];});var s=tot/pt;
+    // orçamento: penaliza lugar mais caro que o escolhido ou que o padrão clicado
+    var bt=p.explicitPreferences.budgetTier,clicado=null,mx=0;['$','$$','$$$'].forEach(function(k){var x=w['ticket:'+k]||0;if(x>mx){mx=x;clicado=k;}});
+    var ref=bt&&bt!=='all'?bt:clicado;if(ref&&NIVEL[r.ticket]>NIVEL[ref]){s*=Math.pow(.6,NIVEL[r.ticket]-NIVEL[ref]);mot.push([-.2,'Um pouco acima do seu orçamento']);}
+    if(maior&&w[maior]>=3) mot.push([w[maior]/10,maior.indexOf('local:')===0?'Você curte esse lugar':maior.indexOf('vibe:')===0?'Bate com o que você mais abre ('+maior.slice(5)+')':'Bate com o que você mais abre ('+maior.split(':')[1]+')']);
+    else if(exp===1) mot.push([.3,'Da vibe que você escolheu']);
+    return clamp01(s);}
+  // 2) contexto: clima e horário/dia
+  function pilarContexto(r,c,mot){var m=1;
+    if(c.weather==='rainy'||c.weather==='cold'){if(r.coberto) m*=1.4;else m*=.3;
+      if(r.coberto) mot.push([.4,c.weather==='rainy'?'Lugar coberto, bom pra dia de chuva':'Lugar fechado, bom pra noite fria']);else mot.push([-.5,'Ao ar livre com '+(c.weather==='rainy'?'chuva':'frio')]);}
+    else{if(r.arLivre){m*=1.3;mot.push([.3,c.weather==='hot'?'Área externa pra dia quente':'Área externa com tempo bom']);}if(r.diurno) m*=1.15;if(r.cardapio==='bar'&&c.weather==='hot') m*=1.1;}
+    var fds=c.dayOfWeek==='fri'||c.dayOfWeek==='sat';
+    if(c.timeSlot==='happy_hour'){if(r.cardapio==='bar'||r.boteco){m*=1.35;mot.push([.35,'Clima de happy hour']);}if(r.promo&&/double_drink|cupom_porcao/.test(r.promo.gatilho)) m*=1.15;if(r.balada) m*=.7;}
+    else if(c.timeSlot==='night'||c.timeSlot==='late_night'){if(r.balada||r.fans>=20000){m*=fds?1.45:1.15;mot.push([.35,fds?'Noite de '+(c.dayOfWeek==='fri'?'sexta':'sábado')+' pede balada ou show':'Bom pra noite']);}
+      if(c.timeSlot==='late_night'&&!r.balada) m*=.75;if(r.gastro&&!r.balada) m*=.85;}
+    else if(c.timeSlot==='afternoon'){if(r.diurno||r.gastro) m*=1.3;if(r.balada) m*=.6;}
+    return clamp01(.55*m);}
+  // 3) fricção espacial (decaimento exponencial) + urgência
+  function pilarEspacial(r,p,agora,sup,mot){var lam=r.grande?.06:(r.cardapio==='bar'||r.boteco?.5:.3),d=r.dist;
+    var dec=Math.exp(-lam*d),max=p.explicitPreferences.maxDistanceKm||10;if(d>max&&!r.grande) dec*=.3;
+    var urg=0;if(r.data){var min=(r.data-agora)/6e4;urg=min<=0&&min>-180?1:min<=120?.9:min<=720?.45:min<=4320?.2:.05;}
+    if(urg>=.9) mot.push([sup==='radar'?.6:.4,urg===1?'Rolando agora':'Começa em menos de 2h']);
+    if(d<=1.2) mot.push([.25,'Dá pra ir a pé']);else if(r.grande&&d>4) mot.push([.1,'Vale o deslocamento: evento grande']);
+    var wu=sup==='radar'?.45:.3;return clamp01((1-wu)*dec+wu*urg);}
+  // 4) vantagem do clube + prova social
+  function pilarVantagem(r,p,mot){var w=p.implicitBehaviorWeights,s=.25,pr=r.promo;
+    if(pr){var quer=p.explicitPreferences.advantageTriggers.indexOf(pr.gatilho)>=0||(w['promo:'+pr.gatilho]||0)>=3;
+      // não destaca promo de bebida que a pessoa não consome (ex.: gin pra quem só clica em cerveja/gastronomia)
+      var outra=pr.bebida&&['cerveja','gin','drinks'].some(function(b){return b!==pr.bebida&&(w['bebida:'+b]||0)>=3;})&&!(w['bebida:'+pr.bebida]>0);
+      s=quer?1:outra?.15:.55;if(quer) mot.push([.45,pr.txt+' (vantagem que você curte)']);}
+    if(r.trending){s=Math.min(1,s+.35);mot.push([.2,'Bombando: muita gente de olho']);}
+    return clamp01(s);}
+  function calculateRoleScore(r,p,c,sup,agora){sup=sup==='radar'?'radar':'home';p=p||perfil;var mot=[],W=PESOS[sup];
+    var pil={afinidade:pilarAfinidade(r,p,mot),contexto:pilarContexto(r,c,mot),espacial:pilarEspacial(r,p,agora||new Date(),sup,mot),vantagem:pilarVantagem(r,p,mot)};
+    var s=0;for(var k in W) s+=W[k]*pil[k]; // média ponderada normalizada (os pesos somam 1)
+    return {score:Math.round(100*clamp01(s)),pilares:pil,motivos:mot.filter(function(m){return m[0]>0;}).sort(function(a,b){return b[0]-a[0];}).slice(0,3).map(function(m){return m[1];}),alertas:mot.filter(function(m){return m[0]<0;}).map(function(m){return m[1];})};}
+
+  // ---------- 3. aprendizado implícito ----------
+  var DELTA={view_card:.5,open_details:3,click_menu_or_promo:5,convert_action:10};
+  var aoMudar=null,timer=null;
+  function trackUserInteraction(r,acao,extra){var d=DELTA[acao];if(!d||!r) return 0;var w=perfil.implicitBehaviorWeights;
+    var tags=r.tags.filter(function(t){return t.indexOf('promo:')!==0&&t.indexOf('cardapio:')!==0;}).concat(['ticket:'+r.ticket]);
+    if(acao==='click_menu_or_promo'&&extra) tags=tags.concat(extra); // ex.: ['promo:double_drink','bebida:cerveja']
+    tags.forEach(function(t){var peso=t.indexOf('local:')===0?.6:t.indexOf('ticket:')===0?.4:1;w[t]=Math.round(((w[t]||0)+d*peso)*10)/10;});
+    salvar();
+    if(d>=3&&aoMudar){clearTimeout(timer);timer=setTimeout(aoMudar,350);} // reordena com calma as próximas recomendações
+    return d;}
+  function topPesos(n){var w=perfil.implicitBehaviorWeights;return Object.keys(w).filter(function(k){return w[k]>0&&k.indexOf('ticket:')!==0;}).sort(function(a,b){return w[b]-w[a];}).slice(0,n||8).map(function(k){return [k,w[k]];});}
+
+  // ---------- 4a. destaque de cardápio ----------
+  function destaquesCardapio(r,p,c){p=p||perfil;var w=p.implicitBehaviorWeights,itens=CARDAPIO[r.cardapio]||CARDAPIO.bar;
+    var quer={};
+    if(c.weather==='hot'||c.weather==='sunny'){quer.gelado=2;quer.calor=c.weather==='hot'?2.5:1.5;}
+    if(c.weather==='cold'||c.weather==='rainy'){quer.quente=2.5;quer.frio=2;quer.chuva=c.weather==='rainy'?2:0;quer.vinho=1.5;}
+    if(c.timeSlot==='happy_hour'){quer.happy_hour=2.5;quer.cerveja=1;}
+    if(c.timeSlot==='late_night'){quer.madrugada=2.5;quer.combo=2;}
+    if(c.timeSlot==='night') quer.noite=1.5;if(c.timeSlot==='afternoon') quer.tarde=2;
+    if(p.explicitPreferences.vibes.indexOf('gastronomia')>=0||(w['vibe:gastronomia']||0)>=3){quer.comida=(quer.comida||0)+1.5;quer.gastronomia=1.5;}
+    ['cerveja','gin','drinks','vinho'].forEach(function(b){if((w['bebida:'+b]||0)>=3) quer[b]=(quer[b]||0)+1.5;});
+    var lista=itens.map(function(it){var s=0;it.t.forEach(function(t){s+=quer[t]||0;});return {item:it,s:s};}).sort(function(a,b){return b.s-a.s;});
+    return lista.filter(function(x,i){return i===0||x.s>=lista[0].s*.6;}).slice(0,2).map(function(x){var it=x.item,por=it.t.filter(function(t){return quer[t];})[0];
+      return {nome:it.n,preco:it.p,tags:it.t,porque:{calor:'pra dia quente',gelado:'bem gelado',happy_hour:'perfeito pro happy hour',quente:'pra esquentar',frio:'pra noite fria',chuva:'pra dia de chuva',vinho:'pra noite fria',madrugada:'pra madrugada',combo:'pra dividir',noite:'pra noite',tarde:'pra tarde',comida:'do jeito que você curte',gastronomia:'do jeito que você curte',cerveja:'que você curte',gin:'que você curte',drinks:'que você curte'}[por]||'destaque da casa'};});}
+
+  // ---------- 4b. vitrine de afiliados "Prepare-se para esse rolê" ----------
+  var AFILIADOS={
+    festival:[{n:'Capa de chuva',p:39,t:['chuva']},{n:'Pochete antifurto',p:59,t:[]},{n:'Power bank',p:99,t:[]},{n:'Protetor solar',p:45,t:['sol','dia']}],
+    balada:[{n:'Protetor auricular',p:89,t:[]},{n:'Shoulder bag',p:79,t:[]},{n:'Power bank',p:79,t:[]}],
+    bar:[{n:'Copo térmico',p:69,t:['calor']},{n:'Cooler 12 latas',p:129,t:['calor']},{n:'Guarda-chuva',p:49,t:['chuva']}],
+    sertanejo:[{n:'Chapéu country',p:89,t:[]},{n:'Bota texana',p:249,t:[]},{n:'Cinto country',p:69,t:[]}]};
+  // festival só quando é festival ou evento grande ao ar livre; show grande em lugar fechado vai pra balada/show
+  function categoriaPreRole(r){if(/festival/i.test(r.nome||'')||(r.arLivre&&(r.grande||r.fans>=20000))) return 'festival';if(r.vibe==='sertanejo') return 'sertanejo';
+    if(r.balada||r.grande||(r.hora>=21&&r.fans>=20000)) return 'balada';return 'bar';}
+  var TITULO_CAT={festival:'Festival / ao ar livre',balada:'Balada / show noturno',bar:'Esquenta / bar',sertanejo:'Sertanejo / rodeio'};
+  function vitrineAfiliados(r,c){var cat=categoriaPreRole(r),it=AFILIADOS[cat].slice();
+    var temChuva=c.weather==='rainy',sol=(c.weather==='sunny'||c.weather==='hot')&&r.diurno;
+    it.sort(function(a,b){var sa=(temChuva&&a.t.indexOf('chuva')>=0?2:0)+(sol&&a.t.indexOf('sol')>=0?2:0)+(c.weather==='hot'&&a.t.indexOf('calor')>=0?1:0)-(!temChuva&&a.t.indexOf('chuva')>=0?3:0)-(!sol&&a.t.indexOf('sol')>=0?3:0),
+      sb=(temChuva&&b.t.indexOf('chuva')>=0?2:0)+(sol&&b.t.indexOf('sol')>=0?2:0)+(c.weather==='hot'&&b.t.indexOf('calor')>=0?1:0)-(!temChuva&&b.t.indexOf('chuva')>=0?3:0)-(!sol&&b.t.indexOf('sol')>=0?3:0);return sb-sa;});
+    return {categoria:cat,titulo:TITULO_CAT[cat],itens:it.slice(0,3)};}
+
+  // ---------- preferências explícitas ----------
+  function setVibes(v){perfil.explicitPreferences.vibes=v.filter(function(x){return VIBES.indexOf(x)>=0;});semearImplicito();salvar();}
+  function setPref(k,v){perfil.explicitPreferences[k]=v;salvar();}
+  function setContexto(k,v){perfil.currentContext[k]=v||null;salvar();}
+  function zerar(){perfil.implicitBehaviorWeights={};salvar();}
+  return {perfil:perfil,VIBES:VIBES,GATILHOS:GATILHOS,descreverRole:descreverRole,contexto:contexto,calculateRoleScore:calculateRoleScore,
+    trackUserInteraction:trackUserInteraction,destaquesCardapio:destaquesCardapio,vitrineAfiliados:vitrineAfiliados,
+    setVibes:setVibes,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
+})();
