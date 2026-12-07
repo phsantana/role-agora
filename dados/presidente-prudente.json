@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-06",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-06T03:12)",
+ "coletado": "2026-12-07",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-07T18:31)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -603,8 +603,7 @@
    "genero": "Pop Rock",
    "generosTop": [
     "Pop Rock",
-    "Rock",
-    "MPB"
+    "Rock"
    ],
    "avaliacoes": 56,
    "nota": 4.2
@@ -1204,7 +1203,9 @@
    "ra96a717a": "Pop Rock",
    "rfa132189": "Música regional brasileira",
    "r2e6fde41": "Pop Rock",
-   "rf6296119": "Rock"
+   "rf6296119": "Rock",
+   "r917bc63d": "Pop Rock",
+   "r89d5cee2": "Pop"
   },
   "quinta_aula": {
    "rb1ca2ffe": "Pop",
@@ -1326,56 +1327,6 @@
  },
  "rows": [
   [
-   "rd3914fdd",
-   "Germano E Guilherme",
-   "alphaville_bar_e_petiscaria",
-   "Sertanejo",
-   "2026-12-06",
-   "12:00",
-   "germano-e-guilherme",
-   926
-  ],
-  [
-   "r21565974",
-   "Reis e Fiori",
-   "choperia_colina_bancarios",
-   "Sertanejo",
-   "2026-12-06",
-   "12:30",
-   "reis-e-fiori",
-   13142
-  ],
-  [
-   "r85128b03",
-   "Pagode Do Kota",
-   "rooftop_bar",
-   "Pagode",
-   "2026-12-06",
-   "18:00",
-   "pagode-do-kota",
-   18060
-  ],
-  [
-   "r8b3b5dca",
-   "Grupo Batukada Nossa",
-   "villa_18_container_bar",
-   "Pagode",
-   "2026-12-06",
-   "20:00",
-   "grupo-batukada-nossa",
-   6281
-  ],
-  [
-   "rc704ed33",
-   "Soul do Samba",
-   "villa_18_container_bar",
-   "Samba",
-   "2026-12-06",
-   "20:00",
-   "soul-do-samba",
-   6593
-  ],
-  [
    "ra043ee2e",
    "Japa Nk",
    "ibiza_lounge_bar",
@@ -1406,6 +1357,16 @@
    15421
   ],
   [
+   "r917bc63d",
+   "Gui Serinoli",
+   "cult_bar",
+   "Pop Rock",
+   "2026-12-10",
+   "20:00",
+   "gui-serinoli",
+   0
+  ],
+  [
    "r7187c6d2",
    "Ari",
    "quinta_aula",
@@ -1424,6 +1385,16 @@
    "18:30",
    "gustavo-borges",
    6475
+  ],
+  [
+   "r89d5cee2",
+   "Jussara Ayala",
+   "cult_bar",
+   "Pop",
+   "2026-12-11",
+   "20:00",
+   "jussara-ayala",
+   0
   ],
   [
    "r52ba18b6",
