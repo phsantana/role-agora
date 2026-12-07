@@ -20,13 +20,15 @@ var Motor=(function(){
   function perfilVazio(){return {
     explicitPreferences:{vibes:[],advantageTriggers:[],maxDistanceKm:10,budgetTier:'all'},
     implicitBehaviorWeights:{},
+    // exibições sem clique desde a última interação, por rolê, artista e lugar ('evento:id', 'artista:x', 'local:k')
+    exposicao:{},
     // null = automático (relógio, previsão do INMET e sua localização); um valor = simulado pelo painel
     currentContext:{weather:null,dayOfWeek:null,timeSlot:null,userLocation:null}
   };}
   var perfil=perfilVazio();
   try{var salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');if(salvo){
     perfil.explicitPreferences=Object.assign(perfil.explicitPreferences,salvo.explicitPreferences||{});
-    perfil.implicitBehaviorWeights=salvo.implicitBehaviorWeights||{};
+    perfil.implicitBehaviorWeights=salvo.implicitBehaviorWeights||{};perfil.exposicao=salvo.exposicao||{};
     perfil.currentContext=Object.assign(perfil.currentContext,salvo.currentContext||{});}}catch(e){}
   function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(perfil));}catch(e){}}
   // pesos implícitos começam herdando um peso leve das vibes escolhidas
@@ -39,6 +41,7 @@ var Motor=(function(){
     'Funk':'funk','Hip Hop':'funk','Rap':'funk','Trap':'funk',
     'Sertanejo':'sertanejo','Forró':'sertanejo','Arrocha':'sertanejo','Country':'sertanejo','Arraiá':'sertanejo',
     'MPB':'mpb','Brasilidades':'mpb','Jazz':'mpb','Bossa Nova':'mpb','Voz e Violão':'mpb','Pop':'pop','Karaokê':'pop'};
+  function chave(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
   function hashStr(s){var h=0;s=String(s||'');for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;return h;}
   var clamp01=function(x){return Math.max(0,Math.min(1,x));};
 
@@ -84,7 +87,8 @@ var Motor=(function(){
   // e: rolê do app; v: lugar (VENUES); extra: {agora, abertoAgora, lota}
   function descreverRole(e,v,dia){v=v||{};
     var genero=e.genre||'',vibe=VIBE_DO_GENERO[genero]||null,tipo=v.tipo||'',t=tipo.toLowerCase(),nome=String(e.venue||v.name||'');
-    var tags=[];if(genero) tags.push('genero:'+genero);if(vibe) tags.push('vibe:'+vibe);if(e.venueKey) tags.push('local:'+e.venueKey);
+    var artKey=e.artKey||chave(e.name);
+    var tags=[];if(genero) tags.push('genero:'+genero);if(vibe) tags.push('vibe:'+vibe);if(e.venueKey) tags.push('local:'+e.venueKey);if(artKey) tags.push('artista:'+artKey);
     // boteco: nome de boteco/choperia, ou bar com samba, pagode, sertanejo ou MPB
     var boteco=/boteco|buteco|choper|petisc/i.test(nome)||(/^bar|bares/i.test(t)&&/samba|pagode|sertanejo|mpb/.test(vibe||''));
     if(boteco) tags.push('vibe:boteco');
@@ -94,7 +98,7 @@ var Motor=(function(){
     var h=e.date&&!e.date.noTime?e.date.getHours():21;
     var cardapio=tipoCardapio(tipo,genero);tags.push('cardapio:'+cardapio);
     var promo=promoDoLugar(e.venueKey||nome,tipo,dia==null?(e.date?e.date.getDay():0):dia);if(promo) tags.push('promo:'+promo.gatilho);
-    return {id:e.id,nome:e.name,genero:genero,vibe:vibe,tags:tags,tipo:tipo,lugar:nome,dist:e.dist==null?3:e.dist,data:e.date,hora:h,
+    return {id:e.id,venueKey:e.venueKey||null,artKey:artKey,nome:e.name,genero:genero,vibe:vibe,tags:tags,tipo:tipo,lugar:nome,dist:e.dist==null?3:e.dist,data:e.date,hora:h,
       diurno:h>=10&&h<17,arLivre:arLivre,coberto:!arLivre,rooftop:rooftop,balada:balada,boteco:boteco,gastro:gastro,
       grande:(e.fans||0)>=100000||/festival/i.test(e.name||''),fans:e.fans||0,trending:!!e.quente||(e.lota||0)>=.62,
       ticket:ticketDo(tipo,e.venueKey||nome),promo:promo,cardapio:cardapio,aff:e.aff==null?null:e.aff};
@@ -156,8 +160,28 @@ var Motor=(function(){
     return clamp01(s);}
   function calculateRoleScore(r,p,c,sup,agora){sup=sup==='radar'?'radar':'home';p=p||perfil;var mot=[],W=PESOS[sup];
     var pil={afinidade:pilarAfinidade(r,p,mot),contexto:pilarContexto(r,c,mot),espacial:pilarEspacial(r,p,agora||new Date(),sup,mot),vantagem:pilarVantagem(r,p,mot)};
+    var forte=forteDe(r);if(forte){pil.afinidade=1;mot.push([2,MOTIVO_FORTE[forte]]);}
     var s=0;for(var k in W) s+=W[k]*pil[k]; // média ponderada normalizada (os pesos somam 1)
-    return {score:Math.round(100*clamp01(s)),pilares:pil,motivos:mot.filter(function(m){return m[0]>0;}).sort(function(a,b){return b[0]-a[0];}).slice(0,3).map(function(m){return m[1];}),alertas:mot.filter(function(m){return m[0]<0;}).map(function(m){return m[1];})};}
+    // relevância máxima: rolê da agenda, lugar/artista seguido ou de um rolê da agenda ficam sempre no topo (90 a 100)
+    // senão, fadiga: cada vez que o rolê, o artista ou o lugar aparece e você não clica, ele perde um pouco
+    var fad=forte?1:fadiga(r,p);s=forte?.9+.1*clamp01(s):clamp01(s)*fad;if(fad<.9) mot.push([-.1,'Você já viu algumas vezes e não abriu']);
+    return {score:Math.round(100*clamp01(s)),forte:forte,fadiga:Math.round(fad*100)/100,pilares:pil,motivos:mot.filter(function(m){return m[0]>0;}).sort(function(a,b){return b[0]-a[0];}).slice(0,3).map(function(m){return m[1];}),alertas:mot.filter(function(m){return m[0]<0;}).map(function(m){return m[1];})};}
+
+  // ---------- relevância máxima (agenda e quem você segue) ----------
+  // o app informa: rolês da agenda; lugares e artistas seguidos ('segue') ou de rolês da agenda ('agenda')
+  var fortes={eventos:{},locais:{},artistas:{}};
+  function setFortes(f){fortes={eventos:f.eventos||{},locais:f.locais||{},artistas:f.artistas||{}};}
+  var MOTIVO_FORTE={agenda:'Tá na sua agenda','artista:segue':'Você segue esse artista','local:segue':'Você segue esse lugar',
+    'artista:agenda':'Artista de um rolê da sua agenda','local:agenda':'Mesmo lugar de um rolê da sua agenda'};
+  function forteDe(r){if(fortes.eventos[r.id]) return 'agenda';var a=r.artKey&&fortes.artistas[r.artKey],l=r.venueKey&&fortes.locais[r.venueKey];
+    if(a==='segue') return 'artista:segue';if(l==='segue') return 'local:segue';if(a) return 'artista:agenda';if(l) return 'local:agenda';return null;}
+  // ---------- fadiga: exibido e ignorado perde relevância ----------
+  // cada exibição sem clique tira ~3% do rolê e ~1% do artista e do lugar (em qualquer rolê deles): ~5% por vez; piso de 55%
+  function fadiga(r,p){var x=(p||perfil).exposicao||{};
+    var n=.03*(x['evento:'+r.id]||0)+.01*(r.artKey?x['artista:'+r.artKey]||0:0)+.01*(r.venueKey?x['local:'+r.venueKey]||0:0);
+    return Math.max(.55,Math.exp(-n));}
+  function chavesExpo(r){var k=['evento:'+r.id];if(r.artKey) k.push('artista:'+r.artKey);if(r.venueKey) k.push('local:'+r.venueKey);return k;}
+  function registrarExibicao(r){if(!r) return;var x=perfil.exposicao;chavesExpo(r).forEach(function(k){x[k]=(x[k]||0)+1;});salvar();}
 
   // ---------- 3. aprendizado implícito ----------
   var DELTA={view_card:.5,open_details:3,click_menu_or_promo:5,convert_action:10};
@@ -165,7 +189,10 @@ var Motor=(function(){
   function trackUserInteraction(r,acao,extra){var d=DELTA[acao];if(!d||!r) return 0;var w=perfil.implicitBehaviorWeights;
     var tags=r.tags.filter(function(t){return t.indexOf('promo:')!==0&&t.indexOf('cardapio:')!==0;}).concat(['ticket:'+r.ticket]);
     if(acao==='click_menu_or_promo'&&extra) tags=tags.concat(extra); // ex.: ['promo:double_drink','bebida:cerveja']
-    tags.forEach(function(t){var peso=t.indexOf('local:')===0?.6:t.indexOf('ticket:')===0?.4:1;w[t]=Math.round(((w[t]||0)+d*peso)*10)/10;});
+    // clique rápido vale mais: abrir na 1ª vez que o rolê aparece dobra o peso; na 2ª, 1,5x; na 3ª, 1,33x…
+    var mult=1;if(d>=3){var vezes=Math.max(1,perfil.exposicao['evento:'+r.id]||0);mult=1+1/vezes;
+      chavesExpo(r).forEach(function(k){delete perfil.exposicao[k];});} // interagiu: zera a fadiga do rolê, do artista e do lugar
+    tags.forEach(function(t){var peso=t.indexOf('local:')===0||t.indexOf('artista:')===0?.6:t.indexOf('ticket:')===0?.4:1;w[t]=Math.round(((w[t]||0)+d*mult*peso)*10)/10;});
     salvar();
     if(d>=3&&aoMudar){clearTimeout(timer);timer=setTimeout(aoMudar,350);} // reordena com calma as próximas recomendações
     return d;}
@@ -176,13 +203,15 @@ var Motor=(function(){
     var quer={};
     if(c.weather==='hot'||c.weather==='sunny'){quer.gelado=2;quer.calor=c.weather==='hot'?2.5:1.5;}
     if(c.weather==='cold'||c.weather==='rainy'){quer.quente=2.5;quer.frio=2;quer.chuva=c.weather==='rainy'?2:0;quer.vinho=1.5;}
+    var gosto={}; // bebidas que vieram do seu histórico (o resto vem do momento)
     if(c.timeSlot==='happy_hour'){quer.happy_hour=2.5;quer.cerveja=1;}
     if(c.timeSlot==='late_night'){quer.madrugada=2.5;quer.combo=2;}
     if(c.timeSlot==='night') quer.noite=1.5;if(c.timeSlot==='afternoon') quer.tarde=2;
     if(p.explicitPreferences.vibes.indexOf('gastronomia')>=0||(w['vibe:gastronomia']||0)>=3){quer.comida=(quer.comida||0)+1.5;quer.gastronomia=1.5;}
-    ['cerveja','gin','drinks','vinho'].forEach(function(b){if((w['bebida:'+b]||0)>=3) quer[b]=(quer[b]||0)+1.5;});
+    ['cerveja','gin','drinks','vinho'].forEach(function(b){if((w['bebida:'+b]||0)>=3){quer[b]=(quer[b]||0)+1.5;gosto[b]=1;}});
     var lista=itens.map(function(it){var s=0;it.t.forEach(function(t){s+=quer[t]||0;});return {item:it,s:s};}).sort(function(a,b){return b.s-a.s;});
-    return lista.filter(function(x,i){return i===0||x.s>=lista[0].s*.6;}).slice(0,2).map(function(x){var it=x.item,por=it.t.filter(function(t){return quer[t];})[0];
+    return lista.filter(function(x,i){return i===0||x.s>=lista[0].s*.6;}).slice(0,2).map(function(x){var it=x.item,por=it.t.filter(function(t){return quer[t];}).sort(function(a,b){return quer[b]-quer[a];})[0];
+      if(/^(cerveja|gin|drinks)$/.test(por)&&!gosto[por]) por=c.timeSlot==='happy_hour'?'happy_hour':'noite';
       return {nome:it.n,preco:it.p,tags:it.t,porque:{calor:'pra dia quente',gelado:'bem gelado',happy_hour:'perfeito pro happy hour',quente:'pra esquentar',frio:'pra noite fria',chuva:'pra dia de chuva',vinho:'pra noite fria',madrugada:'pra madrugada',combo:'pra dividir',noite:'pra noite',tarde:'pra tarde',comida:'do jeito que você curte',gastronomia:'do jeito que você curte',cerveja:'que você curte',gin:'que você curte',drinks:'que você curte'}[por]||'destaque da casa'};});}
 
   // ---------- 4b. vitrine de afiliados "Prepare-se para esse rolê" ----------
@@ -205,8 +234,8 @@ var Motor=(function(){
   function setVibes(v){perfil.explicitPreferences.vibes=v.filter(function(x){return VIBES.indexOf(x)>=0;});semearImplicito();salvar();}
   function setPref(k,v){perfil.explicitPreferences[k]=v;salvar();}
   function setContexto(k,v){perfil.currentContext[k]=v||null;salvar();}
-  function zerar(){perfil.implicitBehaviorWeights={};salvar();}
+  function zerar(){perfil.implicitBehaviorWeights={};perfil.exposicao={};salvar();}
   return {perfil:perfil,VIBES:VIBES,GATILHOS:GATILHOS,descreverRole:descreverRole,contexto:contexto,calculateRoleScore:calculateRoleScore,
     trackUserInteraction:trackUserInteraction,destaquesCardapio:destaquesCardapio,vitrineAfiliados:vitrineAfiliados,
-    setVibes:setVibes,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
+    setVibes:setVibes,registrarExibicao:registrarExibicao,setFortes:setFortes,fadiga:fadiga,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
 })();
