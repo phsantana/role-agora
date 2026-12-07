@@ -2831,6 +2831,8 @@ var Motor=(function(){
   function fadiga(r,p){var x=(p||perfil).exposicao||{};
     var n=.03*(x['evento:'+r.id]||0)+.01*(r.artKey?x['artista:'+r.artKey]||0:0)+.01*(r.venueKey?x['local:'+r.venueKey]||0:0);
     return Math.max(.55,Math.exp(-n));}
+  // fadiga só do lugar (para carrosséis de locais e promoções): ~1% por exibição de um rolê de lá, piso de 55%
+  function fadigaLocal(k){var x=perfil.exposicao||{};return Math.max(.55,Math.exp(-.01*(x['local:'+k]||0)));}
   function chavesExpo(r){var k=['evento:'+r.id];if(r.artKey) k.push('artista:'+r.artKey);if(r.venueKey) k.push('local:'+r.venueKey);return k;}
   function registrarExibicao(r){if(!r) return;var x=perfil.exposicao;chavesExpo(r).forEach(function(k){x[k]=(x[k]||0)+1;});salvar();}
 
@@ -2888,7 +2890,7 @@ var Motor=(function(){
   function zerar(){perfil.implicitBehaviorWeights={};perfil.exposicao={};salvar();}
   return {perfil:perfil,VIBES:VIBES,GATILHOS:GATILHOS,descreverRole:descreverRole,contexto:contexto,calculateRoleScore:calculateRoleScore,
     trackUserInteraction:trackUserInteraction,destaquesCardapio:destaquesCardapio,vitrineAfiliados:vitrineAfiliados,
-    setVibes:setVibes,registrarExibicao:registrarExibicao,setFortes:setFortes,fadiga:fadiga,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
+    setVibes:setVibes,registrarExibicao:registrarExibicao,setFortes:setFortes,fadiga:fadiga,fadigaLocal:fadigaLocal,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
 })();
 
 var MOTOR_CTX=null,MOTOR_VISTOS={},MOTOR_EXIB={};
@@ -2902,7 +2904,16 @@ function motorFortes(){var f={eventos:{},locais:{},artistas:{}},seg=typeof SEGUI
 function motorPontuar(){MOTOR_CTX=motorContexto();motorFortes();
   events.forEach(function(e){e.artKey=segueChave(e.name);var r=Motor.descreverRole(e,VENUES[e.venueKey]);e.motor=r;
     var h=Motor.calculateRoleScore(r,Motor.perfil,MOTOR_CTX,'home',NOW);e.scH=h.score;e.motH=h;
-    e.scR=Motor.calculateRoleScore(r,Motor.perfil,MOTOR_CTX,'radar',NOW).score;e.forte=h.forte;});}
+    e.scR=Motor.calculateRoleScore(r,Motor.perfil,MOTOR_CTX,'radar',NOW).score;e.forte=h.forte;e.fad=h.fadiga;});}
+/* Rolê "cansado": já apareceu várias vezes sem clique (fadiga abaixo de 85%: a partir da 4ª exibição sem clique; lugar, a partir de ~17 exibições de rolês de lá).
+   Some do "Para você" e do "São a sua cara" e vai pro fim dos carrosséis. Agenda e quem você segue nunca cansam. */
+var MOTOR_CANSADO=.85;
+function cansado(e){return !!e&&!e.forte&&e.fad!=null&&e.fad<MOTOR_CANSADO;}
+function localCansado(k){var seg=typeof FAV_LOCAIS!=='undefined'&&FAV_LOCAIS||{};return !seg[k]&&Motor.fadigaLocal(k)<MOTOR_CANSADO;}
+// mantém a ordem do carrossel, mas manda pro fim (do menos ao mais cansado) o que perdeu relevância
+function rebaixar(l,f){var ok=[],fim=[];l.forEach(function(x){(f(x)<MOTOR_CANSADO?fim:ok).push(x);});return ok.concat(fim.sort(function(a,b){return f(b)-f(a);}));}
+function fadRole(e){return e.forte||e.fad==null?1:e.fad;}
+function fadLocal(k){var seg=typeof FAV_LOCAIS!=='undefined'&&FAV_LOCAIS||{};return seg[k]?1:Motor.fadigaLocal(k);}
 function motorTrack(id,acao,extra){var e=findEvent(id);if(e&&e.motor) Motor.trackUserInteraction(e.motor,acao,extra);}
 // interações de peso 3+ reordenam com calma as próximas recomendações
 Motor.aoMudar(function(){render();});
@@ -3121,7 +3132,7 @@ function buckets(){
     var ranked=list.slice().sort(byTop);
     // "São a sua cara": rolês com mais de 80% de compatibilidade que você ainda não decidiu (nem Bora, nem Vô não)
     var decidiu=function(e){return !!(state.going[e.id]||state.dismissed[e.id]);};
-    top=ranked.filter(function(e){return (e.aff>DECK_MIN||(e.forte&&e.forte!=='agenda'))&&!decidiu(e);}); // + artistas e lugares que você segue ou estão na sua agenda
+    top=ranked.filter(function(e){return (e.aff>DECK_MIN||(e.forte&&e.forte!=='agenda'))&&!decidiu(e)&&!cansado(e);}); // + artistas e lugares que você segue ou estão na sua agenda; sem os que você vem ignorando
     // "Rolês que você pode gostar": os de mais de 80% que você já decidiu vêm primeiro, depois os de 60% a 80%
     rail=ranked.filter(function(e){return (e.aff>DECK_MIN||e.forte)&&decidiu(e);}).concat(ranked.filter(function(e){return e.aff>=TOP_MIN&&e.aff<=DECK_MIN&&!e.forte;}));
   } else {
@@ -3131,6 +3142,7 @@ function buckets(){
   }
   var used={};top.concat(rail).forEach(function(e){used[e.id]=1;});
   rest=list.filter(function(e){return !used[e.id];}).sort(byList);
+  rail=rebaixar(rail,fadRole);
   return {all:list,top:top,rail:rail,rest:rest};
 }
 
@@ -4702,7 +4714,7 @@ function nhAgendados(){var hoje=dayStart(NOW);return Object.keys(state.going).fi
 function nhFeita(k){if(k==='agenda') return nhAgendados()>0;if(k==='lugar') return Object.keys(FAV_LOCAIS).length>0;try{return !!localStorage.getItem('radar-cupom-pego');}catch(e){return false;}}
 function nhAte(){var h=dayStart(NOW);return addDays(h,(7-h.getDay())%7);}
 function nhPvLista(){
-  var lim=+NOW+7*864e5,base=nhBase().filter(function(e){return +e.date<lim;});
+  var lim=+NOW+7*864e5,base=nhBase().filter(function(e){return +e.date<lim&&!cansado(e);});
   var pts=function(e){return (e.scH||0)-(semFotoHc(e)?15:0);} // score do motor na Home;
   return nhUnico(base.sort(function(a,b){return pts(b)-pts(a)||(a.date-b.date);})).slice(0,5);
 }
@@ -4732,6 +4744,7 @@ function renderNhGostar(base){
   var l=nhUnico(base.filter(doChip).sort(function(a,b){return ((b.scH||0)-(a.scH||0))||(semFotoHc(a)-semFotoHc(b))||byTop(a,b);})).slice(0,nhGen===NH_TODOS?10:8),cols=''; // score do motor na Home; no empate, quem tem foto
   // depois de calibrar, os 3 primeiros ficam no lugar e só os de baixo se reorganizam
   if(nhFix){var fx=nhFix.map(function(id){return l.filter(function(e){return e.id===id;})[0]||findEvent(id);}).filter(Boolean);l=fx.concat(l.filter(function(e){return nhFix.indexOf(e.id)<0;})).slice(0,l.length);}
+  if(!nhFix) l=rebaixar(l,fadRole);
   var it=l.map(function(e){return evHtml(e);});if(it.length>3) it.splice(3,0,nhCalibHtml()); // card de calibragem depois do 3º card
   for(var i=0;i<it.length;i+=2) cols+='<div class="nh-col">'+it[i]+(it[i+1]||'')+'</div>'; // o mesmo item da lista do radar
   var g=document.getElementById('nh-grid'),sl=nhFix?g.scrollLeft:0;g.innerHTML=cols||'<p class="nh-vazio">Nenhum rolê desse gênero agora.</p>';g.scrollLeft=sl;nhGdots(Math.ceil(it.length/2),0);motorObservar();
@@ -4828,9 +4841,9 @@ function renderNh(){
   nhDots(pv.length,nhPvIdx);
   renderNhGostar(base);
   renderNhPromos();
-  var perto=nhUnico(base.slice().sort(function(a,b){return (a.dist-b.dist)||(a.date-b.date);})).slice(0,10);
+  var perto=rebaixar(nhUnico(base.slice().sort(function(a,b){return (a.dist-b.dist)||(a.date-b.date);})).slice(0,10),fadRole);
   document.getElementById('nh-perto').innerHTML=perto.map(tileHtml).join('')||'<p class="nh-vazio">Nenhum rolê por perto agora.</p>';
-  var fds=nhUnico(base.filter(function(e){var d=dayDiff(e.date),w=e.date.getDay();return d<=7&&(w===5||w===6||w===0);}).sort(byList)).slice(0,10);
+  var fds=rebaixar(nhUnico(base.filter(function(e){var d=dayDiff(e.date),w=e.date.getDay();return d<=7&&(w===5||w===6||w===0);}).sort(byList)).slice(0,10),fadRole);
   document.getElementById('nh-fds-s').hidden=!fds.length;
   document.getElementById('nh-fds').innerHTML=fds.map(tileHtml).join('');
   for(var id in keep){var x=document.getElementById(id);if(x) x.scrollLeft=keep[id];}
@@ -5453,6 +5466,7 @@ function promoRail(lista,noLocal){
 function renderNhPromos(){
   var s=document.getElementById('nh-promos-s'),el=document.getElementById('nh-promos');if(!s) return;
   var l=promosDaCidade();s.hidden=!l.length;if(!l.length) return;
+  if(l.length>1) l=[l[0]].concat(rebaixar(l.slice(1),function(p){return fadLocal(p.k);}));
   el.innerHTML=promoRail(l,false);
   el.querySelectorAll('[data-promo]').forEach(function(b){b.onclick=function(){abrirPromocao(b.getAttribute('data-promo'),false);};});
 }

@@ -180,6 +180,8 @@ var Motor=(function(){
   function fadiga(r,p){var x=(p||perfil).exposicao||{};
     var n=.03*(x['evento:'+r.id]||0)+.01*(r.artKey?x['artista:'+r.artKey]||0:0)+.01*(r.venueKey?x['local:'+r.venueKey]||0:0);
     return Math.max(.55,Math.exp(-n));}
+  // fadiga só do lugar (para carrosséis de locais e promoções): ~1% por exibição de um rolê de lá, piso de 55%
+  function fadigaLocal(k){var x=perfil.exposicao||{};return Math.max(.55,Math.exp(-.01*(x['local:'+k]||0)));}
   function chavesExpo(r){var k=['evento:'+r.id];if(r.artKey) k.push('artista:'+r.artKey);if(r.venueKey) k.push('local:'+r.venueKey);return k;}
   function registrarExibicao(r){if(!r) return;var x=perfil.exposicao;chavesExpo(r).forEach(function(k){x[k]=(x[k]||0)+1;});salvar();}
 
@@ -237,5 +239,5 @@ var Motor=(function(){
   function zerar(){perfil.implicitBehaviorWeights={};perfil.exposicao={};salvar();}
   return {perfil:perfil,VIBES:VIBES,GATILHOS:GATILHOS,descreverRole:descreverRole,contexto:contexto,calculateRoleScore:calculateRoleScore,
     trackUserInteraction:trackUserInteraction,destaquesCardapio:destaquesCardapio,vitrineAfiliados:vitrineAfiliados,
-    setVibes:setVibes,registrarExibicao:registrarExibicao,setFortes:setFortes,fadiga:fadiga,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
+    setVibes:setVibes,registrarExibicao:registrarExibicao,setFortes:setFortes,fadiga:fadiga,fadigaLocal:fadigaLocal,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
 })();
