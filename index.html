@@ -475,6 +475,20 @@ html.vt-on::view-transition-new(root){animation:vt-entra .32s cubic-bezier(.2,.7
 /* navbar presente em todas as telas, menos evento, artista e estabelecimento (que têm a própria barra de ações) */
 .navbar{z-index:20}
 html.detalhe-on .navbar{visibility:hidden;opacity:0;pointer-events:none}
+.motor-sim{position:fixed;z-index:21;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border:1px solid #E5E5E5;border-radius:var(--r-pill);background:rgba(255,255,255,.92);color:#171717;font:600 12px/1 var(--body);box-shadow:0 4px 12px rgba(23,23,23,.12);cursor:pointer;opacity:.85}
+.motor-sim.on{background:#171717;border-color:#171717;color:#fff;opacity:1}
+html.detalhe-on .motor-sim,html.locked .motor-sim{visibility:hidden}
+.sim-g{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.sim-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sim-pesos{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sim-pesos li{display:flex;justify-content:space-between;gap:12px}
+.nh-calib{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:96px;padding:16px;border:1px solid #F9CFE8;border-radius:var(--r-lg);background:#FDF2F9;box-sizing:border-box}
+.nh-calib-t{margin:0;font:700 16px/1.3 var(--display);color:#171717}
+.nh-calib-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.nh-calib-chips::-webkit-scrollbar{display:none}
+.evs .mt-item{color:inherit;font:inherit;text-align:left;cursor:pointer}
+.evs .mt-item p{margin:0}
+
 .scrim{z-index:22}
 .sheet{z-index:23}
 /* item ativo: círculo rosa com ícone e rótulo sempre visíveis em branco */
@@ -2116,6 +2130,7 @@ html.ob-on{overflow:hidden}
 <section class="screen cp" id="cp" role="dialog" aria-modal="true" aria-labelledby="cp-title" aria-hidden="true"></section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="handle"></div><button class="close" id="sheet-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div id="sheet-body"></div></div>
+<button type="button" class="motor-sim" id="motor-sim" aria-label="Simulador de contexto"></button>
 <nav class="navbar" id="navbar" aria-label="Menu principal">
   <button type="button" class="nav-i" id="nav-home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.46 7.69l-6-4.67a4 4 0 0 0-4.91 0l-6 4.67A4 4 0 0 0 2.01 10.85V18a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-7.15a4 4 0 0 0-1.55-3.16Z"/><path d="M12 15v3" stroke-linecap="round"/></svg></span><span class="lb">Home</span></button>
   <button type="button" class="nav-i nav-ag" id="nav-agenda" aria-label="Sua agenda"><span class="ic"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9Ii0xLjU1IC0xLjAzIDI0IDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9Ikdyb3VwIj4KPGcgaWQ9IlZlY3RvciI+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTBfMF81NSIgZmlsbD0id2hpdGUiLz4KPG1hc2sgaWQ9InN0cm9rZTFfMF81NSIgZmlsbD0id2hpdGUiPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UwXzBfNTUiLz4KPC9tYXNrPgo8cGF0aCBkPSJNMTcuMiAxMS43MkMxNi44IDExLjcyIDE2LjQ1IDExLjQ0IDE2LjM2IDExLjA1TDE2LjEyIDEwLjAxQzE2LjAxIDkuNTUgMTUuNjUgOS4xOCAxNS4xOCA5LjA3TDE0LjE0IDguODNDMTMuNzUgOC43NCAxMy40OCA4LjM5IDEzLjQ4IDcuOTlDMTMuNDggNy41OSAxMy43NSA3LjI1IDE0LjE0IDcuMTZMMTUuMTggNi45MkMxNS42NCA2LjgxIDE2LjAxIDYuNDUgMTYuMTIgNS45OUwxNi4zNiA0Ljk1QzE2LjQ1IDQuNTYgMTYuNzkgNC4yOSAxNy4xOSA0LjI5QzE3LjU5IDQuMjkgMTcuOTQgNC41NiAxOC4wMyA0Ljk2TDE4LjI3IDZDMTguMzggNi40NiAxOC43NCA2LjgzIDE5LjIgNi45NEwyMC4yNCA3LjE4QzIwLjYzIDcuMjcgMjAuOSA3LjYyIDIwLjkgOC4wMkMyMC45IDguNDIgMjAuNjMgOC43NiAyMC4yNCA4Ljg1TDE5LjIgOS4wOUMxOC43MyA5LjIgMTguMzcgOS41NiAxOC4yNyAxMC4wMkwxOC4wMyAxMS4wNkMxNy45NCAxMS40NSAxNy42IDExLjcyIDE3LjIgMTEuNzJaTTE2LjQyIDcuOTlDMTYuNzMgOC4xOSAxNi45OSA4LjQ2IDE3LjIgOC43N0MxNy40IDguNDYgMTcuNjcgOC4xOSAxNy45OCA3Ljk5QzE3LjY3IDcuNzggMTcuNDEgNy41MiAxNy4yIDcuMjFDMTcgNy41MiAxNi43MyA3Ljc5IDE2LjQyIDcuOTlaIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZT0id2hpdGUiIG1hc2s9InVybCgjc3Ryb2tlMV8wXzU1KSIvPgo8L2c+CjxnIGlkPSJWZWN0b3JfMiI+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTJfMF81NSIgZmlsbD0id2hpdGUiLz4KPG1hc2sgaWQ9InN0cm9rZTNfMF81NSIgZmlsbD0id2hpdGUiPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UyXzBfNTUiLz4KPC9tYXNrPgo8cGF0aCBkPSJNNS44NTk4NyA0LjU3QzUuNDQ5ODcgNC41NyA1LjEwOTg3IDQuMjMgNS4xMDk4NyAzLjgyVjAuNzVDNS4xMDk4NyAwLjM0IDUuNDQ5ODcgMCA1Ljg1OTg3IDBDNi4yNjk4NyAwIDYuNjA5ODcgMC4zNCA2LjYwOTg3IDAuNzVWMy44MkM2LjYwOTg3IDQuMjMgNi4yNjk4NyA0LjU3IDUuODU5ODcgNC41N1oiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJ3aGl0ZSIgbWFzaz0idXJsKCNzdHJva2UzXzBfNTUpIi8+CjwvZz4KPHBhdGggaWQ9IlZlY3Rvcl8zIiBkPSJNMTQuMDI5OCA0LjU3QzEzLjYxOTggNC41NyAxMy4yNzk4IDQuMjMgMTMuMjc5OCAzLjgyVjAuNzVDMTMuMjc5OCAwLjM0IDEzLjYxOTggMCAxNC4wMjk4IDBDMTQuNDM5OCAwIDE0Ljc3OTggMC4zNCAxNC43Nzk4IDAuNzVWMy44MkMxNC43Nzk4IDQuMjMgMTQuNDM5OCA0LjU3IDE0LjAyOTggNC41N1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGlkPSJWZWN0b3JfNCIgZD0iTTkuOTQ5OCA4Ljc1SDEuMjU5NzdDMC44NDk3NyA4Ljc1IDAuNTA5NzcgOC40MSAwLjUwOTc3IDhDMC41MDk3NyA3LjU5IDAuODQ5NzcgNy4yNSAxLjI1OTc3IDcuMjVIOS45NDk4QzEwLjM1OTggNy4yNSAxMC42OTk4IDcuNTkgMTAuNjk5OCA4QzEwLjY5OTggOC40MSAxMC4zNTk4IDguNzUgOS45NDk4IDguNzVaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik01Ljg2IDIxLjk0QzIuMTQgMjEuOTQgMCAxOS44IDAgMTYuMDhWNy4zOUMwIDMuNjcgMi4xNCAxLjUzIDUuODYgMS41M0gxNC4wNEMxNC40NSAxLjUzIDE0Ljc5IDEuODcgMTQuNzkgMi4yOEMxNC43OSAyLjY5IDE0LjQ1IDMuMDMgMTQuMDQgMy4wM0g1Ljg2QzIuOTcgMy4wMyAxLjUgNC41IDEuNSA3LjM5VjE2LjA4QzEuNSAxOC45NyAyLjk3IDIwLjQ0IDUuODYgMjAuNDRIMTQuMDRDMTYuOTMgMjAuNDQgMTguNCAxOC45NyAxOC40IDE2LjA4VjEzLjM4QzE4LjQgMTIuOTcgMTguNzQgMTIuNjMgMTkuMTUgMTIuNjNDMTkuNTYgMTIuNjMgMTkuOSAxMi45NyAxOS45IDEzLjM4VjE2LjA4QzE5LjkgMTkuOCAxNy43NiAyMS45NCAxNC4wNCAyMS45NEg1Ljg2WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl82IiBkPSJNOS45NTAyIDEzLjcxQzkuNDAwMiAxMy43MSA4Ljk1MDIgMTMuMjYgOC45NTAyIDEyLjcxQzguOTUwMiAxMi4xNiA5LjM5MDIgMTEuNzEgOS45NTAyIDExLjcxQzEwLjUwMDIgMTEuNzEgMTAuOTUwMiAxMi4xNiAxMC45NTAyIDEyLjcxQzEwLjk1MDIgMTMuMjYgMTAuNTAwMiAxMy43MSA5Ljk1MDIgMTMuNzFaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzciIGQ9Ik02LjE2OTkzIDEzLjcxQzUuNjE5OTMgMTMuNzEgNS4xNjk5MyAxMy4yNiA1LjE2OTkzIDEyLjcxQzUuMTY5OTMgMTIuMTYgNS42MDk5MyAxMS43MSA2LjE2OTkzIDExLjcxQzYuNzE5OTMgMTEuNzEgNy4xNjk5MyAxMi4xNiA3LjE2OTkzIDEyLjcxQzcuMTY5OTMgMTMuMjYgNi43MTk5MyAxMy43MSA2LjE2OTkzIDEzLjcxWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggaWQ9IlZlY3Rvcl84IiBkPSJNNi4xNjk5MyAxNi43N0M1LjYxOTkzIDE2Ljc3IDUuMTY5OTMgMTYuMzIgNS4xNjk5MyAxNS43N0M1LjE2OTkzIDE1LjIyIDUuNjA5OTMgMTQuNzcgNi4xNjk5MyAxNC43N0M2LjcxOTkzIDE0Ljc3IDcuMTY5OTMgMTUuMjIgNy4xNjk5MyAxNS43N0M3LjE2OTkzIDE2LjMyIDYuNzE5OTMgMTYuNzcgNi4xNjk5MyAxNi43N1oiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxwYXRoIGlkPSJzdHJva2UwXzBfNTUiIGQ9Ik0xNy4yIDExLjcyQzE2LjggMTEuNzIgMTYuNDUgMTEuNDQgMTYuMzYgMTEuMDVMMTYuMTIgMTAuMDFDMTYuMDEgOS41NSAxNS42NSA5LjE4IDE1LjE4IDkuMDdMMTQuMTQgOC44M0MxMy43NSA4Ljc0IDEzLjQ4IDguMzkgMTMuNDggNy45OUMxMy40OCA3LjU5IDEzLjc1IDcuMjUgMTQuMTQgNy4xNkwxNS4xOCA2LjkyQzE1LjY0IDYuODEgMTYuMDEgNi40NSAxNi4xMiA1Ljk5TDE2LjM2IDQuOTVDMTYuNDUgNC41NiAxNi43OSA0LjI5IDE3LjE5IDQuMjlDMTcuNTkgNC4yOSAxNy45NCA0LjU2IDE4LjAzIDQuOTZMMTguMjcgNkMxOC4zOCA2LjQ2IDE4Ljc0IDYuODMgMTkuMiA2Ljk0TDIwLjI0IDcuMThDMjAuNjMgNy4yNyAyMC45IDcuNjIgMjAuOSA4LjAyQzIwLjkgOC40MiAyMC42MyA4Ljc2IDIwLjI0IDguODVMMTkuMiA5LjA5QzE4LjczIDkuMiAxOC4zNyA5LjU2IDE4LjI3IDEwLjAyTDE4LjAzIDExLjA2QzE3Ljk0IDExLjQ1IDE3LjYgMTEuNzIgMTcuMiAxMS43MlpNMTYuNDIgNy45OUMxNi43MyA4LjE5IDE2Ljk5IDguNDYgMTcuMiA4Ljc3QzE3LjQgOC40NiAxNy42NyA4LjE5IDE3Ljk4IDcuOTlDMTcuNjcgNy43OCAxNy40MSA3LjUyIDE3LjIgNy4yMUMxNyA3LjUyIDE2LjczIDcuNzkgMTYuNDIgNy45OVoiLz4KPHBhdGggaWQ9InN0cm9rZTJfMF81NSIgZD0iTTUuODU5ODcgNC41N0M1LjQ0OTg3IDQuNTcgNS4xMDk4NyA0LjIzIDUuMTA5ODcgMy44MlYwLjc1QzUuMTA5ODcgMC4zNCA1LjQ0OTg3IDAgNS44NTk4NyAwQzYuMjY5ODcgMCA2LjYwOTg3IDAuMzQgNi42MDk4NyAwLjc1VjMuODJDNi42MDk4NyA0LjIzIDYuMjY5ODcgNC41NyA1Ljg1OTg3IDQuNTdaIi8+CjwvZGVmcz4KPC9zdmc+Cg==" alt=""><span class="n" id="agenda-n" hidden>0</span></span><span class="lb">Agenda</span></button>
@@ -2361,7 +2376,7 @@ function withScores(){var pr=state.profile,u=pr?triboUsuario():null,vb={};
   events.forEach(function(e){var a=affinity(e,pr);e.aff=a?a.pct:null;e.why=a?a.why:null;e.famVia=a?a.fam:null;e.vibe=null;
     // o público do lugar tem a sua vibe? entra com 15% na compatibilidade do rolê
     if(a&&u&&e.venueKey){if(!(e.venueKey in vb)) vb[e.venueKey]=vibeDoLocal(e.venueKey,u);e.vibe=vb[e.venueKey];if(e.vibe!=null) e.aff=Math.max(12,Math.min(99,Math.round(.85*e.aff+.15*e.vibe*100)));}
-    comClima(e);});lotacao();}
+    comClima(e);});lotacao();motorPontuar();}
 /* Lotação estimada (não é contagem ao vivo): por rolê (mesmo lugar e horário), somando
    fãs dos artistas no Rolê Agora (50%), quão conhecido é o lugar pelas avaliações no Google (20%),
    dia e hora (30%: sexta e sábado à noite pesam mais) e +5% por atração a mais na mesma noite (até +15%).
@@ -2631,6 +2646,270 @@ function alertaCurto(e){var t=e.clima.tempestade?'tempestade':'chuva';return e.a
 function climaEmoji(c){var r=c.resumo;return c.tempestade?'⛈️':c.chuva?'🌧️':/encoberto|muitas nuvens|nublado/i.test(r)?'☁️':/nuvens/i.test(r)?'⛅':'☀️';}
 function climaCurto(c){var r=c.resumo;return c.tempestade?'Trovoadas':/chuvisco|garoa/i.test(r)?'Chuvisco':c.chuva?'Chuva':/encoberto/i.test(r)?'Encoberto':/muitas nuvens|nublado/i.test(r)?'Nublado':/nuvens/i.test(r)?'Poucas nuvens':'Tempo firme';}
 function climaIc(c,cor,t){return ic(c.tempestade?'raio':c.chuva?'chuva':/nuvens|encoberto|nublado/i.test(c.resumo)?'nuvem':'sol',cor,t||16);}
+
+/* ---------- Motor de Recomendação Contextual e Híbrido (motor_recomendacao.js, embutido pelo build_app.py) ---------- */
+/* ==========================================================================
+   Motor de Recomendação Contextual e Híbrido do Rolê Agora (protótipo, roda no navegador)
+   --------------------------------------------------------------------------
+   Embutido no app pelo build_app.py (marcador MOTOR no app.template.html).
+   Não depende do DOM: recebe o rolê já "descrito" (descreverRole) e devolve números.
+
+   API:
+     Motor.perfil                       userProfile (explicitPreferences, implicitBehaviorWeights, currentContext)
+     Motor.contexto(base)               currentContext efetivo (simulado ou automático: relógio + INMET + sua posição)
+     Motor.calculateRoleScore(r,p,c,s)  0–100 + pilares + motivos; s = 'home' | 'radar'
+     Motor.trackUserInteraction(id,a)   'view_card' | 'open_details' | 'click_menu_or_promo' | 'convert_action'
+     Motor.destaquesCardapio(r,p,c)     1–2 itens do cardápio que combinam com o momento
+     Motor.vitrineAfiliados(r,c)        produtos "Prepare-se para esse rolê"
+   ========================================================================== */
+var Motor=(function(){
+  var CHAVE='radar-motor';
+  // ---------- 1. estado do usuário ----------
+  var VIBES=['rock','boteco','pagode','samba','eletronica','sertanejo','gastronomia','mpb','pop','funk'];
+  var GATILHOS=['double_drink','entrada_free','cupom_porcao','open_bar'];
+  function perfilVazio(){return {
+    explicitPreferences:{vibes:[],advantageTriggers:[],maxDistanceKm:10,budgetTier:'all'},
+    implicitBehaviorWeights:{},
+    // null = automático (relógio, previsão do INMET e sua localização); um valor = simulado pelo painel
+    currentContext:{weather:null,dayOfWeek:null,timeSlot:null,userLocation:null}
+  };}
+  var perfil=perfilVazio();
+  try{var salvo=JSON.parse(localStorage.getItem(CHAVE)||'null');if(salvo){
+    perfil.explicitPreferences=Object.assign(perfil.explicitPreferences,salvo.explicitPreferences||{});
+    perfil.implicitBehaviorWeights=salvo.implicitBehaviorWeights||{};
+    perfil.currentContext=Object.assign(perfil.currentContext,salvo.currentContext||{});}}catch(e){}
+  function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(perfil));}catch(e){}}
+  // pesos implícitos começam herdando um peso leve das vibes escolhidas
+  function semearImplicito(){perfil.explicitPreferences.vibes.forEach(function(v){var k='vibe:'+v;if(perfil.implicitBehaviorWeights[k]==null) perfil.implicitBehaviorWeights[k]=1;});}
+
+  // ---------- vocabulário: gênero do site → vibe ----------
+  var VIBE_DO_GENERO={'Rock':'rock','Pop Rock':'rock','Metal':'rock','Metal Alternativo':'rock','Rock Alternativo':'rock','Punk':'rock','Indie':'rock','Blues':'rock',
+    'Pagode':'pagode','Samba':'samba','Choro':'samba','Samba Rock':'samba','Bloco de rua':'samba',
+    'Eletrônica':'eletronica','Discotecagem':'eletronica','Flashback':'eletronica','Dança':'eletronica',
+    'Funk':'funk','Hip Hop':'funk','Rap':'funk','Trap':'funk',
+    'Sertanejo':'sertanejo','Forró':'sertanejo','Arrocha':'sertanejo','Country':'sertanejo','Arraiá':'sertanejo',
+    'MPB':'mpb','Brasilidades':'mpb','Jazz':'mpb','Bossa Nova':'mpb','Voz e Violão':'mpb','Pop':'pop','Karaokê':'pop'};
+  function hashStr(s){var h=0;s=String(s||'');for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;return h;}
+  var clamp01=function(x){return Math.max(0,Math.min(1,x));};
+
+  // ---------- mocks do protótipo (no app de verdade viriam do backend) ----------
+  // promoção ativa de cada lugar (clube de vantagens), estável por lugar e por dia da semana
+  var PROMOS=[
+    {gatilho:'double_drink',bebida:'cerveja',txt:'Chope em dobro'},
+    {gatilho:'double_drink',bebida:'gin',txt:'Gin tônica em dobro'},
+    {gatilho:'entrada_free',bebida:null,txt:'Entrada grátis até 22h'},
+    {gatilho:'cupom_porcao',bebida:null,txt:'Cupom de porção'},
+    {gatilho:'open_bar',bebida:'drinks',txt:'Open bar até 0h'}];
+  function promoDoLugar(chave,tipo,dia){
+    var h=hashStr(chave+'|'+dia);if(h%5===0) return null; // 1 em 5 lugares sem promoção nesse dia
+    var t=String(tipo||'').toLowerCase(),lista=PROMOS;
+    if(/restaurante|padaria|sorvet|cafe/.test(t)) lista=[PROMOS[3],PROMOS[0]];
+    else if(/noturna|clube/.test(t)) lista=[PROMOS[2],PROMOS[4],PROMOS[1]];
+    return lista[(h>>>3)%lista.length];
+  }
+  // cardápio de cada tipo de lugar; tags casam com clima, horário e gosto
+  var CARDAPIO={
+    bar:[{n:'Balde 5 long necks',p:45,t:['cerveja','gelado','calor','happy_hour','grupo']},{n:'Chope 500 ml',p:14,t:['cerveja','gelado','calor','happy_hour']},
+      {n:'Caldo de feijão',p:18,t:['comida','quente','frio','chuva','noite']},{n:'Fritas com cheddar',p:32,t:['comida','grupo','madrugada','petisco']},
+      {n:'Caipirinha',p:20,t:['drinks','calor','happy_hour']},{n:'Combo drinks + porção',p:59,t:['combo','madrugada','grupo','drinks']},
+      {n:'Gin tônica',p:28,t:['gin','drinks','calor','noite']}],
+    restaurante:[{n:'Taça de vinho',p:26,t:['vinho','frio','chuva','noite']},{n:'Caldo verde',p:22,t:['comida','quente','frio','chuva']},
+      {n:'Chope 300 ml',p:11,t:['cerveja','gelado','calor','happy_hour']},{n:'Prato executivo',p:39,t:['comida','tarde','gastronomia']},
+      {n:'Picanha pra dois',p:119,t:['comida','grupo','noite','gastronomia']}],
+    balada:[{n:'Combo vodka',p:180,t:['combo','madrugada','grupo','drinks']},{n:'Gin tônica',p:32,t:['gin','drinks','noite']},
+      {n:'Água + energético',p:18,t:['madrugada','gelado']},{n:'Balde de cerveja',p:60,t:['cerveja','grupo','gelado','calor']}],
+    cafe:[{n:'Café e pão de queijo',p:16,t:['comida','tarde','quente','frio']},{n:'Chá gelado',p:12,t:['gelado','calor','tarde']},
+      {n:'Fatia de bolo',p:14,t:['comida','tarde']}]};
+  function tipoCardapio(tipo,genero){var t=String(tipo||'').toLowerCase();
+    if(/noturna|clube/.test(t)||VIBE_DO_GENERO[genero]==='eletronica') return 'balada';
+    if(/caf|padaria|sorvet/.test(t)) return 'cafe';
+    if(/restaurante|italian|grill/.test(t)) return 'restaurante';
+    return 'bar';}
+  // ticket médio estimado pelo tipo do lugar
+  function ticketDo(tipo,chave){var t=String(tipo||'').toLowerCase();
+    if(/noturna|clube/.test(t)) return '$$$';if(/restaurante|italian|grill/.test(t)) return hashStr(chave)%3===0?'$$$':'$$';
+    if(/bar|bares|padaria|sorvet|caf/.test(t)) return hashStr(chave)%4===0?'$$':'$';return '$$';}
+
+  // ---------- descrição normalizada de um rolê (o que o motor enxerga) ----------
+  // e: rolê do app; v: lugar (VENUES); extra: {agora, abertoAgora, lota}
+  function descreverRole(e,v,dia){v=v||{};
+    var genero=e.genre||'',vibe=VIBE_DO_GENERO[genero]||null,tipo=v.tipo||'',t=tipo.toLowerCase(),nome=String(e.venue||v.name||'');
+    var tags=[];if(genero) tags.push('genero:'+genero);if(vibe) tags.push('vibe:'+vibe);if(e.venueKey) tags.push('local:'+e.venueKey);
+    // boteco: nome de boteco/choperia, ou bar com samba, pagode, sertanejo ou MPB
+    var boteco=/boteco|buteco|choper|petisc/i.test(nome)||(/^bar|bares/i.test(t)&&/samba|pagode|sertanejo|mpb/.test(vibe||''));
+    if(boteco) tags.push('vibe:boteco');
+    var gastro=/restaurante|caf|padaria|grill|gourmet|costelaria|espetaria|italian/i.test(t+' '+nome);if(gastro) tags.push('vibe:gastronomia');
+    var balada=/noturna|clube|lounge|club/i.test(t+' '+nome)||vibe==='eletronica';if(balada) tags.push('tipo:balada');
+    var rooftop=/rooftop|terraço|varanda|parque|deck/i.test(nome),arLivre=!!(v.arLivre||rooftop);
+    var h=e.date&&!e.date.noTime?e.date.getHours():21;
+    var cardapio=tipoCardapio(tipo,genero);tags.push('cardapio:'+cardapio);
+    var promo=promoDoLugar(e.venueKey||nome,tipo,dia==null?(e.date?e.date.getDay():0):dia);if(promo) tags.push('promo:'+promo.gatilho);
+    return {id:e.id,nome:e.name,genero:genero,vibe:vibe,tags:tags,tipo:tipo,lugar:nome,dist:e.dist==null?3:e.dist,data:e.date,hora:h,
+      diurno:h>=10&&h<17,arLivre:arLivre,coberto:!arLivre,rooftop:rooftop,balada:balada,boteco:boteco,gastro:gastro,
+      grande:(e.fans||0)>=100000||/festival/i.test(e.name||''),fans:e.fans||0,trending:!!e.quente||(e.lota||0)>=.62,
+      ticket:ticketDo(tipo,e.venueKey||nome),promo:promo,cardapio:cardapio,aff:e.aff==null?null:e.aff};
+  }
+
+  // ---------- currentContext: simulado (painel) ou automático ----------
+  var DIAS=['sun','mon','tue','wed','thu','fri','sat'];
+  function faixa(h){return h>=17&&h<20?'happy_hour':h>=20?'night':h<5?'late_night':'afternoon';}
+  // base: {agora:Date, clima:{max,min,chuva}|null, local:{lat,lng}}
+  function contexto(base){var c=perfil.currentContext,ag=base.agora||new Date(),cl=base.clima;
+    var auto=!cl?'sunny':cl.chuva?'rainy':cl.max>=31?'hot':cl.max<=20?'cold':'sunny';
+    return {weather:c.weather||auto,dayOfWeek:c.dayOfWeek||DIAS[ag.getDay()],timeSlot:c.timeSlot||faixa(ag.getHours()),
+      userLocation:c.userLocation||base.local||null,simulado:!!(c.weather||c.dayOfWeek||c.timeSlot)};}
+
+  // ---------- 2. motor de pontuação ----------
+  var PESOS={home:{afinidade:.35,contexto:.25,espacial:.25,vantagem:.15},radar:{afinidade:.20,contexto:.30,espacial:.35,vantagem:.15}};
+  var NIVEL={'$':1,'$$':2,'$$$':3};
+  function sig(x){return 1/(1+Math.exp(-x));}
+  // 1) afinidade: tags x pesos implícitos (peso maior) + vibes explícitas (peso menor) + compatibilidade musical já calculada no app
+  function pilarAfinidade(r,p,mot){var w=p.implicitBehaviorWeights,soma=0,n=0,maior=null;
+    r.tags.forEach(function(t){var x=w[t];if(x){soma+=x;n++;if(!maior||x>w[maior]) maior=t;}});
+    var imp=n?sig(soma/3-.5):.35; // sem histórico: neutro-baixo
+    var vib=p.explicitPreferences.vibes,exp=vib.length?(r.tags.some(function(t){return t.indexOf('vibe:')===0&&vib.indexOf(t.slice(5))>=0;})?1:.15):.4;
+    var partes=[[imp,.5],[exp,.3]];if(r.aff!=null) partes.push([r.aff/100,.2]);
+    // cold start (sem gosto nem histórico): a popularidade do rolê entra no lugar da afinidade
+    var frio=!Object.keys(w).length&&!vib.length&&r.aff==null;if(frio) partes=[[clamp01(Math.log10(r.fans+1)/5),.6],[.4,.4]];
+    var tot=0,pt=0;partes.forEach(function(q){tot+=q[0]*q[1];pt+=q[1];});var s=tot/pt;
+    // orçamento: penaliza lugar mais caro que o escolhido ou que o padrão clicado
+    var bt=p.explicitPreferences.budgetTier,clicado=null,mx=0;['$','$$','$$$'].forEach(function(k){var x=w['ticket:'+k]||0;if(x>mx){mx=x;clicado=k;}});
+    var ref=bt&&bt!=='all'?bt:clicado;if(ref&&NIVEL[r.ticket]>NIVEL[ref]){s*=Math.pow(.6,NIVEL[r.ticket]-NIVEL[ref]);mot.push([-.2,'Um pouco acima do seu orçamento']);}
+    if(maior&&w[maior]>=3) mot.push([w[maior]/10,maior.indexOf('local:')===0?'Você curte esse lugar':maior.indexOf('vibe:')===0?'Bate com o que você mais abre ('+maior.slice(5)+')':'Bate com o que você mais abre ('+maior.split(':')[1]+')']);
+    else if(exp===1) mot.push([.3,'Da vibe que você escolheu']);
+    return clamp01(s);}
+  // 2) contexto: clima e horário/dia
+  function pilarContexto(r,c,mot){var m=1;
+    if(c.weather==='rainy'||c.weather==='cold'){if(r.coberto) m*=1.4;else m*=.3;
+      if(r.coberto) mot.push([.4,c.weather==='rainy'?'Lugar coberto, bom pra dia de chuva':'Lugar fechado, bom pra noite fria']);else mot.push([-.5,'Ao ar livre com '+(c.weather==='rainy'?'chuva':'frio')]);}
+    else{if(r.arLivre){m*=1.3;mot.push([.3,c.weather==='hot'?'Área externa pra dia quente':'Área externa com tempo bom']);}if(r.diurno) m*=1.15;if(r.cardapio==='bar'&&c.weather==='hot') m*=1.1;}
+    var fds=c.dayOfWeek==='fri'||c.dayOfWeek==='sat';
+    if(c.timeSlot==='happy_hour'){if(r.cardapio==='bar'||r.boteco){m*=1.35;mot.push([.35,'Clima de happy hour']);}if(r.promo&&/double_drink|cupom_porcao/.test(r.promo.gatilho)) m*=1.15;if(r.balada) m*=.7;}
+    else if(c.timeSlot==='night'||c.timeSlot==='late_night'){if(r.balada||r.fans>=20000){m*=fds?1.45:1.15;mot.push([.35,fds?'Noite de '+(c.dayOfWeek==='fri'?'sexta':'sábado')+' pede balada ou show':'Bom pra noite']);}
+      if(c.timeSlot==='late_night'&&!r.balada) m*=.75;if(r.gastro&&!r.balada) m*=.85;}
+    else if(c.timeSlot==='afternoon'){if(r.diurno||r.gastro) m*=1.3;if(r.balada) m*=.6;}
+    return clamp01(.55*m);}
+  // 3) fricção espacial (decaimento exponencial) + urgência
+  function pilarEspacial(r,p,agora,sup,mot){var lam=r.grande?.06:(r.cardapio==='bar'||r.boteco?.5:.3),d=r.dist;
+    var dec=Math.exp(-lam*d),max=p.explicitPreferences.maxDistanceKm||10;if(d>max&&!r.grande) dec*=.3;
+    var urg=0;if(r.data){var min=(r.data-agora)/6e4;urg=min<=0&&min>-180?1:min<=120?.9:min<=720?.45:min<=4320?.2:.05;}
+    if(urg>=.9) mot.push([sup==='radar'?.6:.4,urg===1?'Rolando agora':'Começa em menos de 2h']);
+    if(d<=1.2) mot.push([.25,'Dá pra ir a pé']);else if(r.grande&&d>4) mot.push([.1,'Vale o deslocamento: evento grande']);
+    var wu=sup==='radar'?.45:.3;return clamp01((1-wu)*dec+wu*urg);}
+  // 4) vantagem do clube + prova social
+  function pilarVantagem(r,p,mot){var w=p.implicitBehaviorWeights,s=.25,pr=r.promo;
+    if(pr){var quer=p.explicitPreferences.advantageTriggers.indexOf(pr.gatilho)>=0||(w['promo:'+pr.gatilho]||0)>=3;
+      // não destaca promo de bebida que a pessoa não consome (ex.: gin pra quem só clica em cerveja/gastronomia)
+      var outra=pr.bebida&&['cerveja','gin','drinks'].some(function(b){return b!==pr.bebida&&(w['bebida:'+b]||0)>=3;})&&!(w['bebida:'+pr.bebida]>0);
+      s=quer?1:outra?.15:.55;if(quer) mot.push([.45,pr.txt+' (vantagem que você curte)']);}
+    if(r.trending){s=Math.min(1,s+.35);mot.push([.2,'Bombando: muita gente de olho']);}
+    return clamp01(s);}
+  function calculateRoleScore(r,p,c,sup,agora){sup=sup==='radar'?'radar':'home';p=p||perfil;var mot=[],W=PESOS[sup];
+    var pil={afinidade:pilarAfinidade(r,p,mot),contexto:pilarContexto(r,c,mot),espacial:pilarEspacial(r,p,agora||new Date(),sup,mot),vantagem:pilarVantagem(r,p,mot)};
+    var s=0;for(var k in W) s+=W[k]*pil[k]; // média ponderada normalizada (os pesos somam 1)
+    return {score:Math.round(100*clamp01(s)),pilares:pil,motivos:mot.filter(function(m){return m[0]>0;}).sort(function(a,b){return b[0]-a[0];}).slice(0,3).map(function(m){return m[1];}),alertas:mot.filter(function(m){return m[0]<0;}).map(function(m){return m[1];})};}
+
+  // ---------- 3. aprendizado implícito ----------
+  var DELTA={view_card:.5,open_details:3,click_menu_or_promo:5,convert_action:10};
+  var aoMudar=null,timer=null;
+  function trackUserInteraction(r,acao,extra){var d=DELTA[acao];if(!d||!r) return 0;var w=perfil.implicitBehaviorWeights;
+    var tags=r.tags.filter(function(t){return t.indexOf('promo:')!==0&&t.indexOf('cardapio:')!==0;}).concat(['ticket:'+r.ticket]);
+    if(acao==='click_menu_or_promo'&&extra) tags=tags.concat(extra); // ex.: ['promo:double_drink','bebida:cerveja']
+    tags.forEach(function(t){var peso=t.indexOf('local:')===0?.6:t.indexOf('ticket:')===0?.4:1;w[t]=Math.round(((w[t]||0)+d*peso)*10)/10;});
+    salvar();
+    if(d>=3&&aoMudar){clearTimeout(timer);timer=setTimeout(aoMudar,350);} // reordena com calma as próximas recomendações
+    return d;}
+  function topPesos(n){var w=perfil.implicitBehaviorWeights;return Object.keys(w).filter(function(k){return w[k]>0&&k.indexOf('ticket:')!==0;}).sort(function(a,b){return w[b]-w[a];}).slice(0,n||8).map(function(k){return [k,w[k]];});}
+
+  // ---------- 4a. destaque de cardápio ----------
+  function destaquesCardapio(r,p,c){p=p||perfil;var w=p.implicitBehaviorWeights,itens=CARDAPIO[r.cardapio]||CARDAPIO.bar;
+    var quer={};
+    if(c.weather==='hot'||c.weather==='sunny'){quer.gelado=2;quer.calor=c.weather==='hot'?2.5:1.5;}
+    if(c.weather==='cold'||c.weather==='rainy'){quer.quente=2.5;quer.frio=2;quer.chuva=c.weather==='rainy'?2:0;quer.vinho=1.5;}
+    if(c.timeSlot==='happy_hour'){quer.happy_hour=2.5;quer.cerveja=1;}
+    if(c.timeSlot==='late_night'){quer.madrugada=2.5;quer.combo=2;}
+    if(c.timeSlot==='night') quer.noite=1.5;if(c.timeSlot==='afternoon') quer.tarde=2;
+    if(p.explicitPreferences.vibes.indexOf('gastronomia')>=0||(w['vibe:gastronomia']||0)>=3){quer.comida=(quer.comida||0)+1.5;quer.gastronomia=1.5;}
+    ['cerveja','gin','drinks','vinho'].forEach(function(b){if((w['bebida:'+b]||0)>=3) quer[b]=(quer[b]||0)+1.5;});
+    var lista=itens.map(function(it){var s=0;it.t.forEach(function(t){s+=quer[t]||0;});return {item:it,s:s};}).sort(function(a,b){return b.s-a.s;});
+    return lista.filter(function(x,i){return i===0||x.s>=lista[0].s*.6;}).slice(0,2).map(function(x){var it=x.item,por=it.t.filter(function(t){return quer[t];})[0];
+      return {nome:it.n,preco:it.p,tags:it.t,porque:{calor:'pra dia quente',gelado:'bem gelado',happy_hour:'perfeito pro happy hour',quente:'pra esquentar',frio:'pra noite fria',chuva:'pra dia de chuva',vinho:'pra noite fria',madrugada:'pra madrugada',combo:'pra dividir',noite:'pra noite',tarde:'pra tarde',comida:'do jeito que você curte',gastronomia:'do jeito que você curte',cerveja:'que você curte',gin:'que você curte',drinks:'que você curte'}[por]||'destaque da casa'};});}
+
+  // ---------- 4b. vitrine de afiliados "Prepare-se para esse rolê" ----------
+  var AFILIADOS={
+    festival:[{n:'Capa de chuva',p:39,t:['chuva']},{n:'Pochete antifurto',p:59,t:[]},{n:'Power bank',p:99,t:[]},{n:'Protetor solar',p:45,t:['sol','dia']}],
+    balada:[{n:'Protetor auricular',p:89,t:[]},{n:'Shoulder bag',p:79,t:[]},{n:'Power bank',p:79,t:[]}],
+    bar:[{n:'Copo térmico',p:69,t:['calor']},{n:'Cooler 12 latas',p:129,t:['calor']},{n:'Guarda-chuva',p:49,t:['chuva']}],
+    sertanejo:[{n:'Chapéu country',p:89,t:[]},{n:'Bota texana',p:249,t:[]},{n:'Cinto country',p:69,t:[]}]};
+  // festival só quando é festival ou evento grande ao ar livre; show grande em lugar fechado vai pra balada/show
+  function categoriaPreRole(r){if(/festival/i.test(r.nome||'')||(r.arLivre&&(r.grande||r.fans>=20000))) return 'festival';if(r.vibe==='sertanejo') return 'sertanejo';
+    if(r.balada||r.grande||(r.hora>=21&&r.fans>=20000)) return 'balada';return 'bar';}
+  var TITULO_CAT={festival:'Festival / ao ar livre',balada:'Balada / show noturno',bar:'Esquenta / bar',sertanejo:'Sertanejo / rodeio'};
+  function vitrineAfiliados(r,c){var cat=categoriaPreRole(r),it=AFILIADOS[cat].slice();
+    var temChuva=c.weather==='rainy',sol=(c.weather==='sunny'||c.weather==='hot')&&r.diurno;
+    it.sort(function(a,b){var sa=(temChuva&&a.t.indexOf('chuva')>=0?2:0)+(sol&&a.t.indexOf('sol')>=0?2:0)+(c.weather==='hot'&&a.t.indexOf('calor')>=0?1:0)-(!temChuva&&a.t.indexOf('chuva')>=0?3:0)-(!sol&&a.t.indexOf('sol')>=0?3:0),
+      sb=(temChuva&&b.t.indexOf('chuva')>=0?2:0)+(sol&&b.t.indexOf('sol')>=0?2:0)+(c.weather==='hot'&&b.t.indexOf('calor')>=0?1:0)-(!temChuva&&b.t.indexOf('chuva')>=0?3:0)-(!sol&&b.t.indexOf('sol')>=0?3:0);return sb-sa;});
+    return {categoria:cat,titulo:TITULO_CAT[cat],itens:it.slice(0,3)};}
+
+  // ---------- preferências explícitas ----------
+  function setVibes(v){perfil.explicitPreferences.vibes=v.filter(function(x){return VIBES.indexOf(x)>=0;});semearImplicito();salvar();}
+  function setPref(k,v){perfil.explicitPreferences[k]=v;salvar();}
+  function setContexto(k,v){perfil.currentContext[k]=v||null;salvar();}
+  function zerar(){perfil.implicitBehaviorWeights={};salvar();}
+  return {perfil:perfil,VIBES:VIBES,GATILHOS:GATILHOS,descreverRole:descreverRole,contexto:contexto,calculateRoleScore:calculateRoleScore,
+    trackUserInteraction:trackUserInteraction,destaquesCardapio:destaquesCardapio,vitrineAfiliados:vitrineAfiliados,
+    setVibes:setVibes,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
+})();
+
+var MOTOR_CTX=null,MOTOR_VISTOS={};
+function motorContexto(){var cl=climaDe(NOW);return Motor.contexto({agora:NOW,clima:cl?{max:cl.max,min:cl.min,chuva:cl.chuva}:null,local:ME});}
+// score 0–100 de cada rolê na Home (scH) e no Radar (scR), com motivos e alertas do motor
+function motorPontuar(){MOTOR_CTX=motorContexto();
+  events.forEach(function(e){var r=Motor.descreverRole(e,VENUES[e.venueKey]);e.motor=r;
+    var h=Motor.calculateRoleScore(r,Motor.perfil,MOTOR_CTX,'home',NOW);e.scH=h.score;e.motH=h;
+    e.scR=Motor.calculateRoleScore(r,Motor.perfil,MOTOR_CTX,'radar',NOW).score;});}
+function motorTrack(id,acao,extra){var e=findEvent(id);if(e&&e.motor) Motor.trackUserInteraction(e.motor,acao,extra);}
+// interações de peso 3+ reordenam com calma as próximas recomendações
+Motor.aoMudar(function(){render();});
+// view_card: card visto por 1s com 60% na tela (uma vez por rolê por sessão)
+var motorIO='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){var el=en.target,id=el.getAttribute('data-open')||el.getAttribute('data-nh-ev');
+  if(en.isIntersecting){el._mt=setTimeout(function(){if(MOTOR_VISTOS[id]) return;MOTOR_VISTOS[id]=1;motorTrack(id,'view_card');},1000);}else clearTimeout(el._mt);});},{threshold:.6}):null;
+function motorObservar(){if(!motorIO) return;document.querySelectorAll('[data-open],[data-nh-ev]').forEach(function(el){if(!el._mo){el._mo=1;motorIO.observe(el);}});}
+var MOTOR_ROTULO={weather:{sunny:'Sol',hot:'Calor',rainy:'Chuva',cold:'Frio'},timeSlot:{afternoon:'Tarde',happy_hour:'Happy hour',night:'Noite',late_night:'Madrugada'},
+  dayOfWeek:{mon:'Segunda',tue:'Terça',wed:'Quarta',thu:'Quinta',fri:'Sexta',sat:'Sábado',sun:'Domingo'}};
+var MOTOR_VIBE={rock:'Rock',boteco:'Boteco',pagode:'Pagode',samba:'Samba',eletronica:'Eletrônica',sertanejo:'Sertanejo',gastronomia:'Gastronomia',mpb:'MPB',pop:'Pop',funk:'Funk'};
+var MOTOR_GAT={double_drink:'Drink em dobro',entrada_free:'Entrada grátis',cupom_porcao:'Cupom de porção',open_bar:'Open bar'};
+function motorFab(){var b=document.getElementById('motor-sim');if(!b||!MOTOR_CTX) return;var c=MOTOR_CTX;
+  b.innerHTML=ic(c.weather==='rainy'?'chuva':c.weather==='cold'?'nuvem':'sol',c.simulado?'#fff':'#171717',16)+'<span>'+MOTOR_ROTULO.timeSlot[c.timeSlot]+'</span>';
+  b.classList.toggle('on',c.simulado);b.setAttribute('aria-label','Simulador de contexto: '+MOTOR_ROTULO.weather[c.weather]+', '+MOTOR_ROTULO.timeSlot[c.timeSlot]+(c.simulado?' (simulado)':''));}
+// Simulador de Contexto: troca clima, horário e dia e vê Home e Radar se reorganizarem na hora
+function abrirSimulador(){
+  var P=Motor.perfil,cc=P.currentContext,ep=P.explicitPreferences;
+  var grupo=function(tit,k,ops,atual){return '<div class="sim-g"><p class="eyebrow">'+tit+'</p><div class="sim-chips">'+ops.map(function(o){return '<button type="button" class="chip" data-sim="'+k+'" data-v="'+o[0]+'" aria-pressed="'+((atual||'')===o[0])+'">'+o[1]+'</button>';}).join('')+'</div></div>';};
+  var ops=function(m){return [['','Automático']].concat(Object.keys(m).map(function(k){return [k,m[k]];}));};
+  var ctx=MOTOR_CTX,top=Motor.topPesos(6);
+  openSheet('<p class="eyebrow">Motor de recomendação</p><h2 class="h3" id="sheet-title">Simulador de contexto</h2>'+
+    '<p class="desc-lg muted">Agora: '+MOTOR_ROTULO.weather[ctx.weather]+' • '+MOTOR_ROTULO.timeSlot[ctx.timeSlot]+' • '+MOTOR_ROTULO.dayOfWeek[ctx.dayOfWeek]+(ctx.simulado?' (simulado)':'')+'</p>'+
+    grupo('Clima','weather',ops(MOTOR_ROTULO.weather),cc.weather)+grupo('Horário','timeSlot',ops(MOTOR_ROTULO.timeSlot),cc.timeSlot)+
+    grupo('Dia','dayOfWeek',[['','Automático'],['wed','Quarta'],['fri','Sexta'],['sat','Sábado'],['sun','Domingo']],cc.dayOfWeek)+
+    grupo('Distância máxima','maxDistanceKm',[['3','3 km'],['5','5 km'],['10','10 km'],['20','20 km']],String(ep.maxDistanceKm))+
+    grupo('Orçamento','budgetTier',[['all','Todos'],['$','$'],['$$','$$'],['$$$','$$$']],ep.budgetTier)+
+    '<div class="sim-g"><p class="eyebrow">Vantagens que você curte</p><div class="sim-chips">'+Motor.GATILHOS.map(function(g){return '<button type="button" class="chip" data-sim-gat="'+g+'" aria-pressed="'+(ep.advantageTriggers.indexOf(g)>=0)+'">'+MOTOR_GAT[g]+'</button>';}).join('')+'</div></div>'+
+    '<div class="sim-g"><p class="eyebrow">O que o motor aprendeu</p>'+(top.length?'<ul class="sim-pesos">'+top.map(function(t){var k=t[0].split(':');return '<li><span>'+esc(k[0]==='vibe'?MOTOR_VIBE[k[1]]||k[1]:k[0]==='local'?(VENUES[k[1]]||{}).name||k[1]:k[0]==='genero'?k[1]:k[0]==='promo'?MOTOR_GAT[k[1]]||k[1]:k[1])+'</span><b>+'+String(t[1]).replace('.',',')+'</b></li>';}).join('')+'</ul>':'<p class="desc-sm muted">Nada ainda: abra rolês, toque em cardápios e vantagens.</p>')+
+      (top.length?'<button type="button" class="btn secondary sm" id="sim-zerar">Zerar aprendizado</button>':'')+'</div>'+
+    '<p class="prot-note">Pesos: Home 35% afinidade, 25% contexto, 25% distância e urgência, 15% vantagem. Radar 20/30/35/15.</p>','Simulador de contexto');
+  var aplicar=function(){render();motorFab();abrirSimulador();};
+  body.querySelectorAll('[data-sim]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-sim'),v=b.getAttribute('data-v');
+    if(k==='maxDistanceKm') Motor.setPref(k,+v);else if(k==='budgetTier') Motor.setPref(k,v);else Motor.setContexto(k,v);aplicar();};});
+  body.querySelectorAll('[data-sim-gat]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-sim-gat'),l=ep.advantageTriggers.slice(),i=l.indexOf(g);if(i>=0) l.splice(i,1);else l.push(g);Motor.setPref('advantageTriggers',l);aplicar();};});
+  var z=document.getElementById('sim-zerar');if(z) z.onclick=function(){Motor.zerar();aplicar();toast('Pronto, o motor esqueceu o que aprendeu.');};
+}
+document.addEventListener('click',function(ev){if(ev.target.closest('#motor-sim')) abrirSimulador();});
+// card de calibragem no feed da Home (depois do 3º card): 1 toque nas vibes reordena os cards abaixo
+var nhFix=null;
+function nhCalibHtml(){var v=Motor.perfil.explicitPreferences.vibes;
+  return '<div class="nh-calib" role="group" aria-labelledby="nh-calib-t"><p class="nh-calib-t" id="nh-calib-t">Quer ver mais rolês a sua cara?</p><div class="nh-calib-chips">'+
+    ['boteco','rock','pagode','samba','sertanejo','eletronica','gastronomia','mpb','funk','pop'].map(function(k){return '<button type="button" class="nh-chip" data-calib="'+k+'" aria-pressed="'+(v.indexOf(k)>=0)+'">'+MOTOR_VIBE[k]+'</button>';}).join('')+'</div></div>';}
 // lugar ao ar livre: o site não informa. Primeiro a lista conferida dos lugares conhecidos; se o lugar não está nela, vem do nome do lugar ou do rolê
 var AR_LIVRE={ // Presidente Prudente
   'villa 18 container bar':true,'ibiza lounge bar':true,'valete bar':true,'alphaville bar e petiscaria':true,'jardim esmeralda':true,
@@ -2766,8 +3045,8 @@ function whenRange(k){var t=dayStart(NOW),wd=t.getDay();
 function inWhen(e){var w=state.when;if(!w) return true;return e.date>=w.from&&e.date<w.to;}
 function inGenre(e){return !state.genres.length||state.genres.indexOf(e.genre)>=0;}
 function visible(){computeAutoR();return events.filter(function(e){return !jaPassou(e)&&matchesQuery(e)&&inArea(e)&&inWhen(e)&&inGenre(e);});}
-function byTop(a,b){ // 1º afinidade, 2º horário mais próximo, 3º distância
-  return ((b.aff||0)-(a.aff||0))||(a.date-b.date)||(a.dist-b.dist);}
+function byTop(a,b){ // 1º score do motor no Radar (contexto, distância e urgência), 2º afinidade, 3º horário, 4º distância
+  return ((b.scR||0)-(a.scR||0))||((b.aff||0)-(a.aff||0))||(a.date-b.date)||(a.dist-b.dist);}
 function byList(a,b){ // 1º horário, 2º distância, 3º afinidade
   return (a.date-b.date)||(a.dist-b.dist)||((b.aff||0)-(a.aff||0));}
 var TOP_MIN=60,DECK_MIN=80,ESTRELA_MIN=90; // sugestões e "Rolês que você pode gostar": 60% a 80%; "São a sua cara": mais de 80%; estrela animada: mais de 90%
@@ -2808,7 +3087,8 @@ function buckets(){
     // "Rolês que você pode gostar": os de mais de 80% que você já decidiu vêm primeiro, depois os de 60% a 80%
     rail=ranked.filter(function(e){return e.aff>DECK_MIN&&decidiu(e);}).concat(ranked.filter(function(e){return e.aff>=TOP_MIN&&e.aff<=DECK_MIN;}));
   } else {
-    rail=list.slice().sort(byList).slice(0,6);
+    // cold start: sem gosto salvo, o que está bombando e combina com o momento (motor: popularidade + contexto), nos próximos 3 dias
+    var breve=list.filter(function(e){return +e.date<+NOW+3*864e5;});rail=(breve.length>=4?breve:list).slice().sort(byTop).slice(0,6);
   }
   var used={};top.concat(rail).forEach(function(e){used[e.id]=1;});
   rest=list.filter(function(e){return !used[e.id];}).sort(byList);
@@ -3049,7 +3329,7 @@ function renderMap(b){
   // com nome embaixo, cada pin ocupa ~124 x 104 px: só entram os que cabem na área onde os pins podem ficar (de 2 a 12)
   var GX=124,GY=104,bx0=64,bx1=w-112,by0=top+16,by1=bottom-48;
   var cabe=Math.max(2,Math.min(12,(Math.floor(Math.max(0,bx1-bx0)/GX)+1)*(Math.floor(Math.max(0,by1-by0)/GY)+1)));
-  if(vk.length>cabe){var best=function(k){if(state.modo==='locais') return state.profile?(marks[k].aff||0):-km(ME,marks[k]);var a=byVenue[k];return state.profile?Math.max.apply(null,a.map(function(e){return e.aff||0;})):-Math.min.apply(null,a.map(function(e){return e.date;}));};vk.sort(function(a,b){return best(b)-best(a);});vk=vk.slice(0,cabe);}
+  if(vk.length>cabe){var best=function(k){if(state.modo==='locais') return state.profile?(marks[k].aff||0):-km(ME,marks[k]);var a=byVenue[k];return Math.max.apply(null,a.map(function(e){return e.scR||0;}));};vk.sort(function(a,b){return best(b)-best(a);});vk=vk.slice(0,cabe);}
   var minX=bx0,maxX=bx1,minY=by0,maxY=by1,gapPin=104,gapMe=96;
   var pts=vk.map(function(k){var e=marks[k];var dx=(e.lng-ME.lng)*111.32*cos,dy=(e.lat-ME.lat)*110.57;var x=cx+dx*scale,y=cy-dy*scale;return {k:k,x:x,y:y,out:x<minX-20||x>maxX+20||y<minY-20||y>maxY+20};});
   for(var it=0;it<80;it++){
@@ -3479,7 +3759,7 @@ function renderTotal(b){var n=b.all.length,el=document.getElementById('total');
   var quando=whenText();quando=quando?quando+' ':'';
   var onde=quando+(state.q?'em '+esc(state.city.name):state.area?(state.area.label?'em '+esc(state.area.label):'nesta região do mapa'):'em '+esc(state.city.name));
   el.innerHTML=n?'<b>'+n+(n===1?' rolê encontrado':' rolês encontrados')+'</b> '+(state.q?'pra “'+esc(state.q)+'” ':'')+onde:'Nenhum rolê encontrado'+(state.q?' pra “'+esc(state.q)+'”':'')+' '+onde+(state.q?'':!state.area?(state.when?'. Tenta outra data.':''):state.when?'. Tenta outra data ou afaste o mapa.':'. Afaste o mapa pra ver mais.');}
-function render(){if(typeof syncBuscas==='function') syncBuscas();if(typeof homeOpen!=='undefined'&&homeOpen) setTimeout(renderHome,0);withScores();var b=buckets();b.locais=locais();renderCityChip();renderClimaChip();renderMap(b);renderModo(b);renderWhen();renderGenre();renderTotal(b);renderTop(b);renderRail(b);renderLists(b);renderLocais(b);renderAgendaFab();renderAgenda();checarNovos();}
+function render(){if(typeof syncBuscas==='function') syncBuscas();if(typeof homeOpen!=='undefined'&&homeOpen) setTimeout(renderHome,0);withScores();var b=buckets();b.locais=locais();renderCityChip();renderClimaChip();renderMap(b);renderModo(b);renderWhen();renderGenre();renderTotal(b);renderTop(b);renderRail(b);renderLists(b);renderLocais(b);renderAgendaFab();renderAgenda();checarNovos();motorObservar();motorFab();}
 
 /* ---------- Agenda: rolês com "Bora", do que acontece antes para o que acontece depois ---------- */
 /* A agenda guarda um retrato de cada rolê, então sobrevive à troca de cidade */
@@ -4219,7 +4499,7 @@ function pvEstrelas(n){var out='';for(var i=1;i<=5;i++){var cheia=n>=i-.25,meia=
 function renderParaVoce(){
   var lim=+NOW+7*864e5,base=events.filter(function(e){return !jaPassou(e)&&+e.date<lim&&e.venueKey;});
   var noite={};base.forEach(function(e){var k=e.venueKey+'|'+(+e.date);(noite[k]=noite[k]||[]).push(e);});
-  var pts=function(e){var v=VENUES[e.venueKey]||{};return state.profile?(e.aff||0)*10+Math.log10((e.fans||0)+1):Math.log10((e.fans||0)+1)*2+(v.nota||3.5)+(semFotoHc(e)?-3:0)-dayDiff(e.date)*.15;};
+  var pts=function(e){return (e.scH||0)-(semFotoHc(e)?15:0);} // score do motor na Home;
   var vistos={},lista=base.slice().sort(function(a,b){return pts(b)-pts(a)||(a.date-b.date);}).filter(function(e){var k=norm(e.name);if(vistos[k]) return false;vistos[k]=1;return true;}).slice(0,6);
   document.getElementById('hc-pv-s').hidden=!lista.length;
   document.getElementById('hc-pv').innerHTML=lista.map(function(e){return pvCard(e,noite);}).join('');
@@ -4379,7 +4659,7 @@ function nhFeita(k){if(k==='agenda') return nhAgendados()>0;if(k==='lugar') retu
 function nhAte(){var h=dayStart(NOW);return addDays(h,(7-h.getDay())%7);}
 function nhPvLista(){
   var lim=+NOW+7*864e5,base=nhBase().filter(function(e){return +e.date<lim;});
-  var pts=function(e){var v=VENUES[e.venueKey]||{};return state.profile?(e.aff||0)*10+Math.log10((e.fans||0)+1):Math.log10((e.fans||0)+1)*2+(v.nota||3.5)+(semFotoHc(e)?-3:0)-dayDiff(e.date)*.15;};
+  var pts=function(e){return (e.scH||0)-(semFotoHc(e)?15:0);} // score do motor na Home;
   return nhUnico(base.sort(function(a,b){return pts(b)-pts(a)||(a.date-b.date);})).slice(0,5);
 }
 /* chips de "Rolês que você pode gostar": com gosto salvo (onboarding ou Spotify), primeiro os gêneros que a pessoa escolheu,
@@ -4405,9 +4685,12 @@ function renderNhGostar(base){
   var gs=nhGeneros(base);if(nhGen!==NH_TODOS&&gs.indexOf(nhGen)<0) nhGen=NH_TODOS;
   document.getElementById('nh-chips').innerHTML=(gs.length>1?[NH_TODOS]:[]).concat(gs).map(function(g){return '<button type="button" class="nh-chip" data-nh-gen="'+esc(g)+'" aria-pressed="'+(g===nhGen||(gs.length<2&&g===gs[0]))+'">'+esc(g)+'</button>';}).join('');
   var doChip=nhGen===NH_TODOS||gs.length<2?function(e){return gs.indexOf(e.genre)>=0;}:function(e){return e.genre===nhGen;};
-  var l=nhUnico(base.filter(doChip).sort(function(a,b){return state.profile?(e_aff(b)-e_aff(a))||(semFotoHc(a)-semFotoHc(b))||byTop(a,b):byList(a,b);})).slice(0,nhGen===NH_TODOS?10:8),cols=''; // mais compatível primeiro; no empate, quem tem foto
-  for(var i=0;i<l.length;i+=2) cols+='<div class="nh-col">'+evHtml(l[i])+(l[i+1]?evHtml(l[i+1]):'')+'</div>'; // o mesmo item da lista do radar
-  var g=document.getElementById('nh-grid');g.innerHTML=cols||'<p class="nh-vazio">Nenhum rolê desse gênero agora.</p>';g.scrollLeft=0;nhGdots(Math.ceil(l.length/2),0);
+  var l=nhUnico(base.filter(doChip).sort(function(a,b){return ((b.scH||0)-(a.scH||0))||(semFotoHc(a)-semFotoHc(b))||byTop(a,b);})).slice(0,nhGen===NH_TODOS?10:8),cols=''; // score do motor na Home; no empate, quem tem foto
+  // depois de calibrar, os 3 primeiros ficam no lugar e só os de baixo se reorganizam
+  if(nhFix){var fx=nhFix.map(function(id){return l.filter(function(e){return e.id===id;})[0]||findEvent(id);}).filter(Boolean);l=fx.concat(l.filter(function(e){return nhFix.indexOf(e.id)<0;})).slice(0,l.length);}
+  var it=l.map(function(e){return evHtml(e);});if(it.length>3) it.splice(3,0,nhCalibHtml()); // card de calibragem depois do 3º card
+  for(var i=0;i<it.length;i+=2) cols+='<div class="nh-col">'+it[i]+(it[i+1]||'')+'</div>'; // o mesmo item da lista do radar
+  var g=document.getElementById('nh-grid'),sl=nhFix?g.scrollLeft:0;g.innerHTML=cols||'<p class="nh-vazio">Nenhum rolê desse gênero agora.</p>';g.scrollLeft=sl;nhGdots(Math.ceil(it.length/2),0);motorObservar();
   document.getElementById('nh-gostar').hidden=!gs.length;
 }
 function nhDots(n,i){var d=document.getElementById('nh-dots');d.innerHTML=n>1?Array.apply(null,{length:n}).map(function(_,k){return '<img'+(k===i?' class="on" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSImIzE5NTsmIzEyOTt0b21vcy9Eb3QiPgo8Y2lyY2xlIGlkPSJDaGVja2VkPVRydWUiIGN4PSI4IiBjeT0iOCIgcj0iOCIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K"':' src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDggOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMTk1OyYjMTI5O3RvbW9zL0RvdCI+CjxjaXJjbGUgaWQ9IkNoZWNrZWQ9RmFsc2UiIG9wYWNpdHk9IjAuNCIgY3g9IjQiIGN5PSI0IiByPSI0IiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo="')+' alt="">';}).join(''):'';}
@@ -4529,9 +4812,13 @@ function nhMissoes(){
   var nh=document.getElementById('nh');
   nh.addEventListener('click',function(ev){
     var t=ev.target;
-    var b=t.closest('[data-nh-ev],[data-open]');if(b){openEvent(b.getAttribute('data-nh-ev')||b.getAttribute('data-open'));return;}
-    b=t.closest('[data-nh-gen]');if(b){nhGen=b.getAttribute('data-nh-gen');renderNhGostar(nhBase());return;}
-    b=t.closest('[data-nh-cat]');if(b){var k=b.getAttribute('data-nh-cat');nhCat=nhCat===k?null:k;nhPvIdx=0;nhGen=null;renderNh();['nh-pvr','nh-perto','nh-fds','nh-grid','nh-chips'].forEach(function(id){var x=document.getElementById(id);if(x) x.scrollLeft=0;});nhDots(document.getElementById('nh-pvr').children.length,0);return;}
+    var b=t.closest('[data-calib]');if(b){var vk=b.getAttribute('data-calib'),vs=Motor.perfil.explicitPreferences.vibes.slice(),vi=vs.indexOf(vk);if(vi>=0) vs.splice(vi,1);else vs.push(vk);
+      var gg=document.getElementById('nh-grid');nhFix=[].slice.call(gg.querySelectorAll('[data-open]'),0,3).map(function(x){return x.getAttribute('data-open');});
+      var cs=gg.querySelector('.nh-calib-chips'),csl=cs?cs.scrollLeft:0;Motor.setVibes(vs);withScores();renderNhGostar(nhBase());
+      var cs2=gg.querySelector('.nh-calib-chips');if(cs2) cs2.scrollLeft=csl;var bb=gg.querySelector('[data-calib="'+vk+'"]');if(bb) bb.focus({preventScroll:true});return;}
+    b=t.closest('[data-nh-ev],[data-open]');if(b){openEvent(b.getAttribute('data-nh-ev')||b.getAttribute('data-open'));return;}
+    b=t.closest('[data-nh-gen]');if(b){nhGen=b.getAttribute('data-nh-gen');nhFix=null;renderNhGostar(nhBase());return;}
+    b=t.closest('[data-nh-cat]');if(b){var k=b.getAttribute('data-nh-cat');nhCat=nhCat===k?null:k;nhPvIdx=0;nhGen=null;nhFix=null;renderNh();['nh-pvr','nh-perto','nh-fds','nh-grid','nh-chips'].forEach(function(id){var x=document.getElementById(id);if(x) x.scrollLeft=0;});nhDots(document.getElementById('nh-pvr').children.length,0);return;}
     if(t.closest('#nh-stat-cupom')){openCupons();return;}
     if(t.closest('#nh-stat-ag')){openAgenda();return;}
     if(t.closest('#nh-bell')){openAvisos();return;}
@@ -4681,6 +4968,7 @@ function openEvent(id){
   var e=findEvent(id)||agendaItems(true).filter(function(x){return x.id===id;})[0];if(!e) return;
   if(sheet.classList.contains('open')) closeSheet();
   if(!evsOpen) evsLastFocus=document.activeElement;
+  if(evsId!==e.id||!evsOpen) motorTrack(e.id,'open_details');
   evsId=e.id;renderEvScreen(e);skeleton(evsEl,800);evsEl.scrollTop=0;
   if(!evsOpen){evsOpen=true;evsEl.classList.add('open');evsEl.setAttribute('aria-hidden','false');syncScreenLock();}
   setTimeout(function(){var b=document.getElementById('evs-back');if(b) b.focus({preventScroll:true});},50);
@@ -4722,6 +5010,11 @@ function renderEvScreen(e){
     if(e.climaAdj>0) mot.push([ic('sol',RS,24),'Tempo firme ajudando']);
   }
   if(e.quente) mot.push([fogo(24),(dd===0?'Tá bombando':'Vai bombar')+' (estimativa)']);
+  // motivos de contexto do motor de recomendação (clima, horário, urgência, vantagem)
+  if(e.motH) e.motH.motivos.filter(function(m){return !/a pé|Bombando|Da vibe/.test(m);}).slice(0,2).forEach(function(m){
+    mot.push([ic(/chuva|fria|coberto|Lugar fechado/.test(m)?'chuva':/agora|2h/.test(m)?'clock':/deslocamento/.test(m)?'route':/vantagem|happy/i.test(m)?'check':/curte|abre/.test(m)?'heart':'sol',RS,24),esc(m)]);});
+  var ctxM=MOTOR_CTX||motorContexto(),rM=e.motor||Motor.descreverRole(e,VENUES[e.venueKey]);
+  var cardap=e.venueKey&&VENUES[e.venueKey]?Motor.destaquesCardapio(rM,Motor.perfil,ctxM):[],vit=Motor.vitrineAfiliados(rM,ctxM),pro=rM.promo;
   var vimg=e.venueKey&&vfoto(e.venueKey);
   // hero no padrão "capa + ficha": capa centralizada, destaque, título, lugar, descrição, etiquetas e compatibilidade
   var vv=VENUES[e.venueKey]||{},bairro=e.bairro||vv.bairro||'',gr=typeof grupoDe==='function'?grupoDe(e.genre):null;
@@ -4743,6 +5036,11 @@ function renderEvScreen(e){
       '<div><div class="tx"><p class="h5">'+(d.noTime?'A confirmar':hora(d))+'</p><p class="desc-sm soft">'+quandoTxt+'</p></div>'+ic('clock','#171717',24)+'</div></div>'+
     (musical?'<div class="artista"><h3 class="h6">Ouça o trabalho</h3><div class="vids">'+vidsDo(e).map(function(src,i){return '<a class="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.name+(i===0?' ao vivo':i===1?' show':' clipe'))+'" target="_blank" rel="noopener" aria-label="Ver vídeos de '+esc(e.name)+' no YouTube" style="background-image:url(\''+src+'\')"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M16 12.5v15l12-7.5z" fill="#03030F"/></svg></a>';}).join('')+'</div></div>':'')+
     (mot.length?'<div class="motivos"><h3 class="h6">'+(e.aff!=null&&e.aff>=TOP_MIN?'Por que é a sua cara':'Por que ir')+'</h3><div class="row">'+mot.map(function(m){return '<div class="motivo">'+m[0]+'<p>'+m[1]+'</p></div>';}).join('')+'</div></div>':'')+
+    (cardap.length||pro?'<section class="motivos" aria-labelledby="evs-menu-t"><h3 class="h6" id="evs-menu-t">Destaque do cardápio</h3><div class="row">'+
+      (pro?'<button type="button" class="motivo mt-item mt-promo" data-mt-promo>'+ic('check',RS,24)+'<p><b>'+esc(pro.txt)+'</b><br><span class="soft">Vantagem do clube</span></p></button>':'')+
+      cardap.map(function(c,i){return '<button type="button" class="motivo mt-item" data-mt-menu="'+i+'">'+ic('note',RS,24)+'<p><b>'+esc(c.nome)+'</b><br><span class="soft">'+prBRL(c.preco)+' • '+esc(c.porque)+'</span></p></button>';}).join('')+'</div></section>':'')+
+    '<section class="motivos" aria-labelledby="evs-af-t"><h3 class="h6" id="evs-af-t">Prepare-se para esse rolê</h3><div class="row">'+
+      vit.itens.map(function(a,i){return '<button type="button" class="motivo mt-item" data-mt-af="'+i+'">'+ic('link',RS,24)+'<p><b>'+esc(a.n)+'</b><br><span class="soft">'+prBRL(a.p)+'</span></p></button>';}).join('')+'</div></section>'+
     (outros.length?'<section class="vs-ag" aria-labelledby="evs-ag-t"><h3 class="h6" id="evs-ag-t">Também no '+esc(e.venue)+'</h3><div id="evs-ag-lista"></div></section>':'')+
     (musical?'<button type="button" class="lugar" id="evs-artista"><img src="'+e.img+'" alt=""><span class="tx"><span class="desc-lg soft">Sobre o artista</span><span class="h6">'+esc(e.name)+'</span></span><span class="go">'+ic('arrow','#D10A87',24)+'</span></button>':'')+
     (e.venueKey&&VENUES[e.venueKey]?'<button type="button" class="lugar" id="evs-lugar"><img src="'+(vimg||ph(e.venue,generoDoLocal(e.venueKey)))+'" alt=""><span class="tx"><span class="desc-lg soft">Sobre o lugar</span><span class="h6">'+esc(e.venue)+'</span></span><span class="go">'+ic('arrow','#D10A87',24)+'</span></button>':'')+
@@ -4753,7 +5051,16 @@ function renderEvScreen(e){
   var lg=document.getElementById('evs-lugar');if(lg) lg.onclick=function(){openVenuePage(e.venueKey);};
   var ab=document.getElementById('evs-artista');if(ab) ab.onclick=function(){openArtistPage(e.name);};
   var vn=document.getElementById('evs-venue');if(vn) vn.onclick=function(){openVenuePage(e.venueKey);};
-  document.getElementById('sh-go').onclick=function(){if(state.going[e.id]){delete state.going[e.id];persist();toast('Pode deixar, tiramos da sua agenda.');}else{addToAgenda(e);}render();renderEvScreen(e);};
+  document.getElementById('sh-go').onclick=function(){if(state.going[e.id]){delete state.going[e.id];persist();toast('Pode deixar, tiramos da sua agenda.');}else{addToAgenda(e);Motor.trackUserInteraction(rM,'convert_action');}render();renderEvScreen(e);};
+  // cardápio e vantagem: clicar ensina o motor (+5); resgatar a vantagem é conversão (+10)
+  evsEl.querySelectorAll('[data-mt-menu]').forEach(function(b){b.onclick=function(){var c=cardap[+b.getAttribute('data-mt-menu')];
+    Motor.trackUserInteraction(rM,'click_menu_or_promo',c.tags.filter(function(t){return /^(cerveja|gin|drinks|vinho)$/.test(t);}).map(function(t){return 'bebida:'+t;}));
+    toast(c.nome+' por '+prBRL(c.preco)+' no '+e.venue+'. Cardápio de exemplo do protótipo.');};});
+  var mp=evsEl.querySelector('[data-mt-promo]');if(mp) mp.onclick=function(){Motor.trackUserInteraction(rM,'click_menu_or_promo',['promo:'+pro.gatilho].concat(pro.bebida?['bebida:'+pro.bebida]:[]));
+    openSheet('<p class="eyebrow">Vantagem do clube • '+esc(e.venue)+'</p><h2 class="h3" id="sheet-title">'+esc(pro.txt)+'</h2><p class="desc-lg muted">Mostre o código no balcão na noite do rolê.</p><button type="button" class="btn primary lg block" id="mt-resgatar">Resgatar vantagem</button><p class="prot-note">Exemplo gerado para o protótipo: a vantagem não vale de verdade.</p>',pro.txt);
+    document.getElementById('mt-resgatar').onclick=function(){Motor.trackUserInteraction(rM,'convert_action',['promo:'+pro.gatilho]);closeSheet();toast('Vantagem resgatada: código RA'+(100+hash(e.id)%900)+'.');};};
+  evsEl.querySelectorAll('[data-mt-af]').forEach(function(b){b.onclick=function(){var a=vit.itens[+b.getAttribute('data-mt-af')];Motor.trackUserInteraction(rM,'click_menu_or_promo');
+    toast(a.n+' por '+prBRL(a.p)+'. Link de afiliado de exemplo do protótipo.');};});
   document.getElementById('evs-share').onclick=function(){
     var txt=e.name+' • '+quandoCompleto(d)+' • '+e.venue;
     if(navigator.share){navigator.share({title:e.name,text:txt,url:site}).catch(function(){});return;}
@@ -5206,6 +5513,7 @@ function renderVenuePage(k){
       '<button type="button" class="glass vs-fav'+(fav?' on':'')+'" id="vs-fav" aria-pressed="'+fav+'" aria-label="Salvar lugar">'+ic('heart',null,20)+'</button>'+
       '<a class="btn primary lg" href="'+rota+'" target="_blank" rel="noopener">'+ic('route','#fff')+'Como chegar</a></div></div>';
   document.getElementById('vs-back').onclick=closeVenuePage;
+  vsEl.querySelectorAll('.bar a.btn').forEach(function(a){a.addEventListener('click',function(){var pr=events.filter(function(x){return x.venueKey===k&&x.date>=agora();}).sort(function(a,b){return a.date-b.date;})[0];if(pr) motorTrack(pr.id,'convert_action');});});
   document.getElementById('vs-fav').onclick=function(){if(FAV_LOCAIS[k]) delete FAV_LOCAIS[k];else FAV_LOCAIS[k]=1;try{localStorage.setItem('radar-fav-locais',JSON.stringify(FAV_LOCAIS));}catch(e){}
     var on=!!FAV_LOCAIS[k];this.classList.toggle('on',on);this.setAttribute('aria-pressed',String(on));toast(on?'Salvamos o '+v.name+' nos seus lugares.':'Tiramos o '+v.name+' dos seus lugares.');};
   document.getElementById('vs-share').onclick=function(){var txt=v.name+' • '+(v.bairro||state.city.name)+', '+state.city.name;
