@@ -216,6 +216,9 @@ var Motor=(function(){
       if(/^(cerveja|gin|drinks)$/.test(por)&&!gosto[por]) por=c.timeSlot==='happy_hour'?'happy_hour':'noite';
       return {nome:it.n,preco:it.p,tags:it.t,porque:{calor:'pra dia quente',gelado:'bem gelado',happy_hour:'perfeito pro happy hour',quente:'pra esquentar',frio:'pra noite fria',chuva:'pra dia de chuva',vinho:'pra noite fria',madrugada:'pra madrugada',combo:'pra dividir',noite:'pra noite',tarde:'pra tarde',comida:'do jeito que você curte',gastronomia:'do jeito que você curte',cerveja:'que você curte',gin:'que você curte',drinks:'que você curte'}[por]||'destaque da casa'};});}
 
+  // cardápio inteiro do lugar (a página do estabelecimento mostra os destaques primeiro)
+  function cardapioCompleto(r){return (CARDAPIO[r.cardapio]||CARDAPIO.bar).map(function(it){return {nome:it.n,preco:it.p,tags:it.t};});}
+
   // ---------- 4b. vitrine de afiliados "Prepare-se para esse rolê" ----------
   var AFILIADOS={
     festival:[{n:'Capa de chuva',p:39,t:['chuva']},{n:'Pochete antifurto',p:59,t:[]},{n:'Power bank',p:99,t:[]},{n:'Protetor solar',p:45,t:['sol','dia']}],
@@ -238,6 +241,6 @@ var Motor=(function(){
   function setContexto(k,v){perfil.currentContext[k]=v||null;salvar();}
   function zerar(){perfil.implicitBehaviorWeights={};perfil.exposicao={};salvar();}
   return {perfil:perfil,VIBES:VIBES,GATILHOS:GATILHOS,descreverRole:descreverRole,contexto:contexto,calculateRoleScore:calculateRoleScore,
-    trackUserInteraction:trackUserInteraction,destaquesCardapio:destaquesCardapio,vitrineAfiliados:vitrineAfiliados,
+    trackUserInteraction:trackUserInteraction,destaquesCardapio:destaquesCardapio,cardapioCompleto:cardapioCompleto,vitrineAfiliados:vitrineAfiliados,
     setVibes:setVibes,registrarExibicao:registrarExibicao,setFortes:setFortes,fadiga:fadiga,fadigaLocal:fadigaLocal,setPref:setPref,setContexto:setContexto,zerar:zerar,topPesos:topPesos,aoMudar:function(fn){aoMudar=fn;},PESOS:PESOS};
 })();
