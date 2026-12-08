@@ -479,7 +479,7 @@ html.detalhe-on .navbar{visibility:hidden;opacity:0;pointer-events:none}
 .motor-sim.on{background:#171717;border-color:#171717;color:#fff;opacity:1}
 html.detalhe-on .motor-sim,html.locked .motor-sim{visibility:hidden}
 /* ---------- Tempo real: rolês novos e cupom relâmpago (telas cheias por cima de tudo, abaixo do toast) ---------- */
-.rt{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .25s ease}
+.rt{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
 .rt.on{opacity:1;transform:none}
 html.rt-on .scrim{z-index:26} html.rt-on .sheet{z-index:27}
 html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
@@ -505,10 +505,12 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .nov-onde{margin:0;display:flex;align-items:center;gap:4px;max-width:100%;font:400 12px/1.5 var(--body);color:#525252}
 .nov-onde span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nov-onde svg,.nov-chip svg{flex:none;width:16px;height:16px}
-.nov-car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 24px;scroll-padding:0 24px}
+/* um slide por tela: o card do rolê atual fica sempre centralizado e o próximo não aparece ao lado */
+.nov-car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .nov-car::-webkit-scrollbar{display:none}
-.nov-car img{flex:none;width:calc(100% - 48px);max-width:312px;aspect-ratio:312/240;border-radius:var(--r-lg);object-fit:cover;background:#F5F5F5;scroll-snap-align:start;transition:opacity .25s ease,transform .25s ease}
-.nov-car img.sai{opacity:0;transform:scale(.92)}
+.nov-slide{flex:0 0 100%;display:flex;justify-content:center;padding:0 24px;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always}
+.nov-slide img{width:100%;max-width:312px;aspect-ratio:312/240;border-radius:var(--r-lg);object-fit:cover;background:#F5F5F5;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.nov-slide.sai img{opacity:0;transform:scale(.9)}
 .nov-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:24px 24px 0}
 .nov-chip{display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:1000px;background:#F5F5F5;color:#525252;font:400 12px/1.5 var(--body);max-width:100%}
 .nov-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -535,7 +537,7 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .rt-av{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
 .rt-av label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;line-height:1.5}
 .rt-av input{width:20px;height:20px;accent-color:#D10A87}
-@media (prefers-reduced-motion:reduce){.rt,.nov-car img,.cpm-barra span{transition:none}}
+@media (prefers-reduced-motion:reduce){.rt,.nov-slide img,.cpm-barra span{transition:none}}
 
 .sim-g{display:flex;flex-direction:column;gap:8px;margin-top:20px}
 .sim-chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -6305,7 +6307,7 @@ function rtBloqueado(){if(rtAberto) return true;if(sheet.classList.contains('ope
   return ['intro','lg','ob','splash'].some(function(id){var el=document.getElementById(id);return el&&!el.hidden&&el.offsetParent!==null&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden'&&+getComputedStyle(el).opacity>0;});}
 function rtAbrir(el){rtFoco=document.activeElement;rtAberto=el;el.hidden=false;document.documentElement.classList.add('rt-on');requestAnimationFrame(function(){el.classList.add('on');});}
 // fecha e devolve a pessoa exatamente para onde ela estava (tela, rolagem e foco ficam intactos por baixo)
-function rtFechar(el){el.classList.remove('on');setTimeout(function(){el.hidden=true;},reduceMotion?0:250);rtAberto=null;document.documentElement.classList.remove('rt-on');
+function rtFechar(el){el.classList.remove('on');setTimeout(function(){el.hidden=true;},reduceMotion?0:450);rtAberto=null;document.documentElement.classList.remove('rt-on');
   if(rtFoco&&rtFoco.focus&&document.contains(rtFoco)) rtFoco.focus({preventScroll:true});}
 document.addEventListener('keydown',function(ev){if(ev.key!=='Escape'||!rtAberto||sheet.classList.contains('open')) return;ev.stopImmediatePropagation();if(rtAberto.id==='cpm') cpmFechar();else rtFechar(rtAberto);},true);
 function rtAjustes(){openSheet('<p class="eyebrow">Avisos</p><h2 class="h3" id="sheet-title">Ajustar avisos</h2><ul class="rt-av">'+
@@ -6339,28 +6341,40 @@ function novInfo(){var e=NOV[novI];if(!e) return;
   document.getElementById('nov-chips').innerHTML=novChips(e);
   document.getElementById('nov-dots').innerHTML=NOV.length>1?NOV.map(function(_,i){return '<i'+(i===novI?' class="on"':'')+'></i>';}).join(''):'';}
 function novLista(){var car=document.getElementById('nov-car');
-  car.innerHTML=NOV.map(function(e,i){return '<img src="'+e.img+'" alt="'+esc(e.name)+'" data-i="'+i+'">';}).join('');
-  novI=Math.min(novI,NOV.length-1);var w=car.querySelector('img');car.scrollLeft=w?novI*(w.offsetWidth+8):0;novInfo();}
-function novDecidir(quer){var e=NOV[novI];if(!e) return;var img=document.querySelector('#nov-car img[data-i="'+novI+'"]');
+  car.innerHTML=NOV.map(function(e,i){return '<div class="nov-slide" data-i="'+i+'"><img src="'+e.img+'" alt="'+esc(e.name)+'"></div>';}).join('');
+  novI=Math.min(novI,NOV.length-1);car.scrollLeft=novI*car.clientWidth;novInfo();}
+// transições: entre a primeira tela e a lista (desliza e esmaece) e na troca do rolê (cabeçalho e etiquetas esmaecem)
+function novAnim(el,kf,ms,fim){if(reduceMotion||!el.animate){if(fim) fim();return;}var a=el.animate(kf,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});a.onfinish=function(){a.cancel();if(fim) fim();};}
+function novTrocarTela(de,para,dir){novAnim(de,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX('+(-24*dir)+'px)'}],200,function(){de.hidden=true;para.hidden=false;if(para.id==='nov-lista') novLista();
+  novAnim(para,[{opacity:0,transform:'translateX('+(32*dir)+'px)'},{opacity:1,transform:'none'}],320);});}
+function novInfoSuave(){var els=[document.querySelector('#nov .nov-cab'),document.getElementById('nov-chips')];
+  if(reduceMotion){novInfo();return;}
+  var n=0;els.forEach(function(el){novAnim(el,[{opacity:1},{opacity:0}],120,function(){if(++n<els.length) return;novInfo();els.forEach(function(x){novAnim(x,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],220);});});});}
+function novDecidir(quer){var e=NOV[novI];if(!e||novDecidindo) return;novDecidindo=true;var sl=document.querySelector('#nov-car .nov-slide[data-i="'+novI+'"]');
   if(quer){addToAgenda(e);if(e.motor) Motor.trackUserInteraction(e.motor,'convert_action');}
   else{state.dismissed[e.id]=1;persist();if(e.motor) Motor.registrarExibicao(e.motor);}
-  if(img) img.classList.add('sai');
+  if(sl) sl.classList.add('sai');
   setTimeout(function(){NOV.splice(novI,1);
-    if(!NOV.length){rtFechar(document.getElementById('nov'));render();if(!quer) toast('Beleza! A gente segue de olho nos rolês a sua cara.');return;}
-    novLista();},reduceMotion?0:250);}
+    if(!NOV.length){novDecidindo=false;rtFechar(document.getElementById('nov'));render();if(!quer) toast('Beleza! A gente segue de olho nos rolês a sua cara.');return;}
+    // tira só o slide decidido: o próximo rolê entra no mesmo lugar, centralizado, com um leve zoom
+    if(sl) sl.remove();var car=document.getElementById('nov-car');[].forEach.call(car.children,function(x,i){x.setAttribute('data-i',i);});
+    novI=Math.min(novI,NOV.length-1);car.scrollLeft=novI*car.clientWidth;
+    var nx=car.children[novI];if(nx) novAnim(nx.querySelector('img'),[{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],320);
+    novInfoSuave();novDecidindo=false;},reduceMotion?0:300);}
+var novDecidindo=false;
 (function(){
   document.getElementById('nov-voltar').innerHTML=rtIc('voltar');document.getElementById('nov-ajustes').innerHTML=rtIc('ajustes');document.getElementById('nov-x').innerHTML=rtIc('fechar');
   document.getElementById('nov-sim').innerHTML=rtIc('check')+'Quero ir';
   var nov=document.getElementById('nov');
-  document.getElementById('nov-mostrar').onclick=function(){document.getElementById('nov-intro').hidden=true;document.getElementById('nov-lista').hidden=false;novLista();document.getElementById('nov-sim').focus({preventScroll:true});};
+  document.getElementById('nov-mostrar').onclick=function(){novTrocarTela(document.getElementById('nov-intro'),document.getElementById('nov-lista'),1);setTimeout(function(){document.getElementById('nov-sim').focus({preventScroll:true});},reduceMotion?0:260);};
   document.getElementById('nov-depois').onclick=function(){rtFechar(nov);};
   document.getElementById('nov-x').onclick=function(){rtFechar(nov);};
-  document.getElementById('nov-voltar').onclick=function(){if(!document.getElementById('nov-lista').hidden){document.getElementById('nov-lista').hidden=true;document.getElementById('nov-intro').hidden=false;}else rtFechar(nov);};
+  document.getElementById('nov-voltar').onclick=function(){if(!document.getElementById('nov-lista').hidden) novTrocarTela(document.getElementById('nov-lista'),document.getElementById('nov-intro'),-1);else rtFechar(nov);};
   document.getElementById('nov-ajustes').onclick=rtAjustes;
   document.getElementById('nov-sim').onclick=function(){novDecidir(true);};
   document.getElementById('nov-nao').onclick=function(){novDecidir(false);};
   var car=document.getElementById('nov-car'),t;
-  car.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var w=car.querySelector('img');if(!w) return;var i=Math.round(car.scrollLeft/(w.offsetWidth+8));if(car.scrollLeft+car.clientWidth>=car.scrollWidth-4) i=NOV.length-1;i=Math.max(0,Math.min(NOV.length-1,i));if(i!==novI){novI=i;novInfo();}},60);},{passive:true});
+  car.addEventListener('scroll',function(){if(novDecidindo) return;clearTimeout(t);t=setTimeout(function(){if(!car.clientWidth) return;var i=Math.max(0,Math.min(NOV.length-1,Math.round(car.scrollLeft/car.clientWidth)));if(i!==novI){novI=i;novInfoSuave();}},80);},{passive:true});
 })();
 
 /* --- Cupom relâmpago (disparo em massa do estabelecimento para um público que ele escolhe) --- */
