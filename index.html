@@ -478,6 +478,65 @@ html.detalhe-on .navbar{visibility:hidden;opacity:0;pointer-events:none}
 .motor-sim{position:fixed;z-index:21;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border:1px solid #E5E5E5;border-radius:var(--r-pill);background:rgba(255,255,255,.92);color:#171717;font:600 12px/1 var(--body);box-shadow:0 4px 12px rgba(23,23,23,.12);cursor:pointer;opacity:.85}
 .motor-sim.on{background:#171717;border-color:#171717;color:#fff;opacity:1}
 html.detalhe-on .motor-sim,html.locked .motor-sim{visibility:hidden}
+/* ---------- Tempo real: rolês novos e cupom relâmpago (telas cheias por cima de tudo, abaixo do toast) ---------- */
+.rt{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .25s ease}
+.rt.on{opacity:1;transform:none}
+html.rt-on .scrim{z-index:26} html.rt-on .sheet{z-index:27}
+html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
+.nov{background:#FFFFFF;color:#171717}
+.rt-top{display:flex;align-items:center;gap:8px;padding:max(40px,calc(env(safe-area-inset-top,0px) + 16px)) 24px 0}
+.rt-esp{flex:1}
+.rt-ib{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:8px;border:0;border-radius:1000px;background:#171717;color:#fff;cursor:pointer}
+.rt-ib svg{width:24px;height:24px}
+.nov-intro,.nov-lista{flex:1;min-height:0;display:flex;flex-direction:column}
+.nov-meio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:0 24px}
+.nov-pilha{position:relative;width:224px;height:270px}
+.nov-pilha .glow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px);opacity:.4}
+.nov-pilha .c{position:absolute;left:8px;top:20px;width:210px;height:248px;border-radius:20px;object-fit:cover;background:#B00973}
+.nov-pilha .c.b2{transform:rotate(5deg);opacity:.2;left:16px;top:0}
+.nov-pilha .c.b1{transform:rotate(-4deg);opacity:.8;left:2px;top:2px}
+.nov-tx{width:100%;display:flex;flex-direction:column;gap:8px}
+.nov-h{margin:0;font:700 25px/1.3 var(--display);color:#171717}
+.nov-d{margin:0;font:400 16px/1.5 var(--body);color:#525252}
+.nov-acoes{display:flex;flex-direction:column;gap:8px;padding:0 24px max(24px,env(safe-area-inset-bottom,0px))}
+.nov-cab{padding:40px 24px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nov-nome{margin:0;font:700 18px/1.3 var(--display);color:#171717;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nov-quando{margin:0;font:400 16px/1.5 var(--body);color:#525252}
+.nov-onde{margin:0;display:flex;align-items:center;gap:4px;max-width:100%;font:400 12px/1.5 var(--body);color:#525252}
+.nov-onde span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nov-onde svg,.nov-chip svg{flex:none;width:16px;height:16px}
+.nov-car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 24px;scroll-padding:0 24px}
+.nov-car::-webkit-scrollbar{display:none}
+.nov-car img{flex:none;width:calc(100% - 48px);max-width:312px;aspect-ratio:312/240;border-radius:var(--r-lg);object-fit:cover;background:#F5F5F5;scroll-snap-align:start;transition:opacity .25s ease,transform .25s ease}
+.nov-car img.sai{opacity:0;transform:scale(.92)}
+.nov-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:24px 24px 0}
+.nov-chip{display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:1000px;background:#F5F5F5;color:#525252;font:400 12px/1.5 var(--body);max-width:100%}
+.nov-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nov-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding-top:24px;min-height:16px}
+.nov-dots i{width:8px;height:8px;border-radius:50%;background:#F9CFE8}
+.nov-dots i.on{width:16px;height:16px;background:#D10A87}
+.nov-botoes{margin-top:auto;display:flex;gap:8px;padding:24px 24px max(24px,env(safe-area-inset-bottom,0px))}
+.nov-botoes .btn{flex:1 1 0;min-width:0}
+.nov-botoes svg{width:16px;height:16px}
+.cpm{color:#fff;background:linear-gradient(rgba(225,20,16,.3),rgba(225,20,16,.3)),radial-gradient(ellipse 68% 121% at 15% 0%,rgba(230,74,175,.29),rgba(209,10,135,.2) 38%,rgba(209,10,135,.06) 72%,rgba(209,10,135,0)),linear-gradient(150deg,#B00973 0%,#D10A87 31%,#C12494 51%,#9E5BB0 76%,#7F8DC9 100%)}
+.cpm-topo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
+.cpm-off{margin:0;font:700 64px/1.1 var(--display);letter-spacing:0;text-align:center}
+.cpm-barra{width:200px;height:8px;border-radius:1000px;background:rgba(255,255,255,.3);overflow:hidden}
+.cpm-barra span{display:block;height:100%;border-radius:inherit;background:#fff;transition:width 1s linear}
+.cpm-tempo{margin:0;font:400 12px/1.5 var(--body)}
+.cpm-tempo b{font-weight:700}
+.cpm-card{margin-top:20px;width:100%;max-width:312px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:24px;border-radius:var(--r-lg);background:#fff;color:#171717;box-shadow:0 8px 24px rgba(23,23,23,.12)}
+.cpm-card img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:#F5F5F5}
+.cpm-local{margin:0;font:700 16px/1.3 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cpm-ate{margin:4px 0 0;font:400 12px/1.5 var(--body);color:#525252}
+.cpm-sheet{display:flex;flex-direction:column;gap:8px;padding:32px 24px max(24px,env(safe-area-inset-bottom,0px));border-radius:var(--r-lg) var(--r-lg) 0 0;background:#fff;color:#171717}
+.cpm-h{margin:0;font:700 25px/1.3 var(--display)}
+.cpm-d{margin:0 0 16px;font:400 16px/1.5 var(--body);color:#525252}
+.rt-av{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.rt-av label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;line-height:1.5}
+.rt-av input{width:20px;height:20px;accent-color:#D10A87}
+@media (prefers-reduced-motion:reduce){.rt,.nov-car img,.cpm-barra span{transition:none}}
+
 .sim-g{display:flex;flex-direction:column;gap:8px;margin-top:20px}
 .sim-chips{display:flex;flex-wrap:wrap;gap:8px}
 .sim-pesos{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -2131,6 +2190,29 @@ html.ob-on{overflow:hidden}
 <section class="screen cp" id="cp" role="dialog" aria-modal="true" aria-labelledby="cp-title" aria-hidden="true"></section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="handle"></div><button class="close" id="sheet-close" type="button" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div id="sheet-body"></div></div>
+<!-- Tempo real (simulado no protótipo): rolês novos a sua cara e cupom relâmpago de um lugar (Figma 2117:159119, 2117:159244, 2117:159855) -->
+<section class="rt nov" id="nov" role="dialog" aria-modal="true" aria-labelledby="nov-t" hidden>
+  <header class="rt-top"><button type="button" class="rt-ib" id="nov-voltar" aria-label="Voltar"></button><span class="rt-esp"></span>
+    <button type="button" class="rt-ib" id="nov-ajustes" aria-label="Ajustar avisos"></button><button type="button" class="rt-ib" id="nov-x" aria-label="Fechar"></button></header>
+  <div class="nov-intro" id="nov-intro">
+    <div class="nov-meio"><div class="nov-pilha" id="nov-pilha" aria-hidden="true"></div>
+      <div class="nov-tx"><h2 class="nov-h" id="nov-t">Novidade no seu radar!</h2><p class="nov-d" id="nov-d"></p></div></div>
+    <div class="nov-acoes"><button type="button" class="btn primary lg block" id="nov-mostrar">Mostrar novidades</button><button type="button" class="btn ghost lg block" id="nov-depois">Voltar</button></div>
+  </div>
+  <div class="nov-lista" id="nov-lista" hidden>
+    <div class="nov-cab" aria-live="polite"><h2 class="nov-nome" id="nov-nome"></h2><p class="nov-quando" id="nov-quando"></p><p class="nov-onde" id="nov-onde"></p></div>
+    <div class="nov-car" id="nov-car" aria-label="Rolês novos"></div>
+    <div class="nov-chips" id="nov-chips"></div>
+    <div class="nov-dots" id="nov-dots" aria-hidden="true"></div>
+    <div class="nov-botoes"><button type="button" class="btn secondary lg" id="nov-nao">Não me interesso</button><button type="button" class="btn primary lg" id="nov-sim"></button></div>
+  </div>
+</section>
+<section class="rt cpm" id="cpm" role="dialog" aria-modal="true" aria-labelledby="cpm-t" hidden>
+  <div class="cpm-topo"><p class="cpm-off" id="cpm-off"></p><div class="cpm-barra" aria-hidden="true"><span id="cpm-barra"></span></div><p class="cpm-tempo" id="cpm-tempo" aria-live="off"></p>
+    <div class="cpm-card"><img id="cpm-logo" alt=""><div><p class="cpm-local" id="cpm-local"></p><p class="cpm-ate" id="cpm-ate"></p></div></div></div>
+  <div class="cpm-sheet"><h2 class="cpm-h" id="cpm-t">Quer pegar este cupom?</h2><p class="cpm-d" id="cpm-d"></p>
+    <button type="button" class="btn primary lg block" id="cpm-pegar">Pegar cupom</button><button type="button" class="btn ghost lg block" id="cpm-recusar">Recusar</button></div>
+</section>
 <button type="button" class="motor-sim" id="motor-sim" aria-label="Simulador de contexto"></button>
 <nav class="navbar" id="navbar" aria-label="Menu principal">
   <button type="button" class="nav-i" id="nav-home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.46 7.69l-6-4.67a4 4 0 0 0-4.91 0l-6 4.67A4 4 0 0 0 2.01 10.85V18a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-7.15a4 4 0 0 0-1.55-3.16Z"/><path d="M12 15v3" stroke-linecap="round"/></svg></span><span class="lb">Home</span></button>
@@ -6161,6 +6243,127 @@ aplicarNome();
 if(/[?&]cadastro=1/.test(location.search)){abrirLogin();depoisDoLogin('cadastro');}else if(!lgLogado()) abrirIntro();else if(obPrecisa()) abrirOnboarding();else initLocation();
 // link direto pra página de um local: ?local=<chave> (ex.: ?local=valete_bar)
 (function(){var k=new URLSearchParams(location.search).get('local');if(k&&VENUES[k]&&lgLogado()&&!obPrecisa()) setTimeout(function(){openVenuePage(k);},300);})();renderBell();setTimeout(checarLembretes,2000);
+
+/* ---------- Tempo real (simulado): rolês novos a sua cara e cupom relâmpago ----------
+   No app de verdade isso viria do backend (rolê cadastrado agora / disparo do painel do estabelecimento para um público).
+   No protótipo, sorteamos: cada tela aparece no máximo uma vez por sessão, entre ~25 s e ~2 min de uso,
+   nunca por cima do onboarding, do login ou de um drawer aberto. ?novidades=1 e ?cupom=1 abrem na hora. */
+var RT_IC={
+  voltar:['0 0 24 24',['M15.0002 20.6695C14.8102 20.6695 14.6202 20.5995 14.4702 20.4495L7.95027 13.9295C6.89027 12.8695 6.89027 11.1295 7.95027 10.0695L14.4702 3.54953C14.7602 3.25953 15.2402 3.25953 15.5302 3.54953C15.8202 3.83953 15.8202 4.31953 15.5302 4.60953L9.01027 11.1295C8.53027 11.6095 8.53027 12.3895 9.01027 12.8695L15.5302 19.3895C15.8202 19.6795 15.8202 20.1595 15.5302 20.4495C15.3802 20.5895 15.1902 20.6695 15.0002 20.6695Z']],
+  ajustes:['0 0 24 24',['M22 7.25H16C15.59 7.25 15.25 6.91 15.25 6.5C15.25 6.09 15.59 5.75 16 5.75H22C22.41 5.75 22.75 6.09 22.75 6.5C22.75 6.91 22.41 7.25 22 7.25Z','M6 7.25H2C1.59 7.25 1.25 6.91 1.25 6.5C1.25 6.09 1.59 5.75 2 5.75H6C6.41 5.75 6.75 6.09 6.75 6.5C6.75 6.91 6.41 7.25 6 7.25Z','M10 10.75C7.66 10.75 5.75 8.84 5.75 6.5C5.75 4.16 7.66 2.25 10 2.25C12.34 2.25 14.25 4.16 14.25 6.5C14.25 8.84 12.34 10.75 10 10.75ZM10 3.75C8.48 3.75 7.25 4.98 7.25 6.5C7.25 8.02 8.48 9.25 10 9.25C11.52 9.25 12.75 8.02 12.75 6.5C12.75 4.98 11.52 3.75 10 3.75Z','M22 18.25H18C17.59 18.25 17.25 17.91 17.25 17.5C17.25 17.09 17.59 16.75 18 16.75H22C22.41 16.75 22.75 17.09 22.75 17.5C22.75 17.91 22.41 18.25 22 18.25Z','M8 18.25H2C1.59 18.25 1.25 17.91 1.25 17.5C1.25 17.09 1.59 16.75 2 16.75H8C8.41 16.75 8.75 17.09 8.75 17.5C8.75 17.91 8.41 18.25 8 18.25Z','M14 21.75C11.66 21.75 9.75 19.84 9.75 17.5C9.75 15.16 11.66 13.25 14 13.25C16.34 13.25 18.25 15.16 18.25 17.5C18.25 19.84 16.34 21.75 14 21.75ZM14 14.75C12.48 14.75 11.25 15.98 11.25 17.5C11.25 19.02 12.48 20.25 14 20.25C15.52 20.25 16.75 19.02 16.75 17.5C16.75 15.98 15.52 14.75 14 14.75Z']],
+  fechar:['0 0 24 24',['M4.70703 3.29297L3.29297 4.70703L10.5859 12L3.29297 19.293L4.70703 20.707L12 13.4141L19.293 20.707L20.707 19.293L13.4141 12L20.707 4.70703L19.293 3.29297L12 10.5859L4.70703 3.29297Z']],
+  nota:['0 0 16 16',['M5.31315 15.1663C3.56648 15.1663 2.14648 13.7463 2.14648 11.9997C2.14648 10.253 3.56648 8.83301 5.31315 8.83301C7.05984 8.83301 8.47984 10.253 8.47984 11.9997C8.47984 13.7463 7.05984 15.1663 5.31315 15.1663ZM5.31315 9.83301C4.11982 9.83301 3.14648 10.8063 3.14648 11.9997C3.14648 13.193 4.11982 14.1663 5.31315 14.1663C6.50648 14.1663 7.47984 13.193 7.47984 11.9997C7.47984 10.8063 6.51315 9.83301 5.31315 9.83301Z','M7.98047 12.5003C7.70714 12.5003 7.48047 12.2737 7.48047 12.0003V2.66699C7.48047 2.39366 7.70714 2.16699 7.98047 2.16699C8.2538 2.16699 8.48047 2.39366 8.48047 2.66699V12.0003C8.48047 12.2737 8.26047 12.5003 7.98047 12.5003Z','M12.753 6.82027C12.533 6.82027 12.2997 6.78027 12.073 6.70693L9.12633 5.72695C8.20633 5.42029 7.48633 4.42029 7.48633 3.45362V2.66695C7.48633 2.02029 7.753 1.46029 8.20633 1.12695C8.66633 0.79362 9.27966 0.726953 9.893 0.926953L12.8397 1.90695C13.7597 2.21362 14.4797 3.21362 14.4797 4.18029V4.96029C14.4797 5.60695 14.213 6.16695 13.7597 6.50029C13.473 6.72027 13.1197 6.82027 12.753 6.82027ZM9.21299 1.81362C9.05299 1.81362 8.90633 1.85362 8.79299 1.94029C8.59299 2.08029 8.48633 2.34029 8.48633 2.66695V3.44695C8.48633 3.98029 8.933 4.60029 9.43966 4.77362L12.3863 5.75362C12.693 5.86029 12.9797 5.83362 13.173 5.69362C13.373 5.55362 13.4797 5.29362 13.4797 4.96695V4.18695C13.4797 3.65362 13.033 3.03362 12.5263 2.86029L9.57966 1.88029C9.453 1.83362 9.32633 1.81362 9.21299 1.81362Z']],
+  copo:['0 0 16 16',['M8.03287 10.6465C6.59287 10.6465 5.25287 10.0065 4.35953 8.87984C3.47953 7.77984 3.15953 6.3665 3.47287 4.99316L3.97287 2.89983C4.17287 2.07316 4.9062 1.49316 5.75287 1.49316H10.2862C11.1462 1.49316 11.8995 2.09983 12.0795 2.93983L12.5195 4.99316C12.8329 6.37983 12.5195 7.8065 11.6329 8.91317C10.7595 10.0065 9.4462 10.6398 8.0262 10.6398L8.03287 10.6465ZM5.75287 2.49983C5.3662 2.49983 5.03287 2.7665 4.93953 3.13983L4.43953 5.2265C4.19287 6.29316 4.4462 7.39984 5.13287 8.25984C5.83287 9.13984 6.8862 9.6465 8.0262 9.6465C9.1662 9.6465 10.1662 9.15317 10.8462 8.29984C11.5329 7.43984 11.7862 6.31316 11.5329 5.21983L11.0929 3.15316C11.0129 2.77316 10.6662 2.49316 10.2795 2.49316H5.7462L5.75287 2.49983Z','M8.0332 13.1665C7.75987 13.1665 7.5332 12.9398 7.5332 12.6665V10.1465C7.5332 9.87315 7.75987 9.64648 8.0332 9.64648C8.30654 9.64648 8.5332 9.87315 8.5332 10.1465V12.6665C8.5332 12.9398 8.30654 13.1665 8.0332 13.1665Z','M8.76608 15.8335H7.22608C6.80608 15.8335 6.42607 15.6135 6.21273 15.2468C5.9994 14.8802 5.9994 14.4468 6.21273 14.0802L6.97941 12.7468C7.19275 12.3802 7.56608 12.1602 7.99275 12.1602C8.41941 12.1602 8.79275 12.3802 9.00608 12.7468L9.77275 14.0802C9.98608 14.4468 9.98608 14.8802 9.77275 15.2468C9.55941 15.6135 9.18608 15.8335 8.75941 15.8335H8.76608ZM7.85275 13.2535L7.08608 14.5868C7.04608 14.6602 7.06608 14.7202 7.08608 14.7535C7.10608 14.7868 7.14608 14.8335 7.23275 14.8335H8.77275C8.85941 14.8335 8.89941 14.7802 8.91941 14.7535C8.93941 14.7202 8.95941 14.6602 8.91941 14.5868L8.15275 13.2535C8.07275 13.1068 7.94608 13.1068 7.86608 13.2535H7.85275Z']],
+  casa:['0 0 16 16',['M11.3867 15.1667H4.72005C2.60672 15.1667 0.886719 13.4467 0.886719 11.3333V7.22667C0.886719 6.05335 1.41339 4.96668 2.32672 4.23335L5.66005 1.56668C7.0734 0.440013 9.04007 0.440013 10.4467 1.56668L13.7801 4.23335C14.6934 4.96668 15.2201 6.05335 15.2201 7.22667V11.3333C15.2201 13.4467 13.5001 15.1667 11.3867 15.1667ZM8.0534 1.72668C7.42673 1.72668 6.80673 1.93335 6.28672 2.35335L2.95339 5.02001C2.28005 5.56001 1.88672 6.36668 1.88672 7.23333V11.34C1.88672 12.9 3.16005 14.1733 4.72005 14.1733H11.3867C12.9467 14.1733 14.2201 12.9 14.2201 11.34V7.23333C14.2201 6.36668 13.8334 5.56001 13.1534 5.02001L9.82007 2.35335C9.30007 1.94001 8.6734 1.72668 8.04673 1.72668H8.0534Z','M7.95399 11.8337C7.17399 11.8337 6.4273 11.4937 5.9073 10.907C5.01397 9.88699 5.01397 8.35366 5.9073 7.33366L7.02732 6.06699C7.50066 5.53366 8.42066 5.53366 8.88732 6.06699L10.0007 7.33366C10.894 8.35366 10.894 9.88699 10.0007 10.907C9.48066 11.4937 8.73399 11.8337 7.95399 11.8337ZM6.65397 10.247C7.30732 10.9937 8.59399 10.9937 9.25399 10.247C9.82066 9.60699 9.82066 8.64033 9.25399 8.00032L8.14066 6.73366C8.04732 6.62699 7.86732 6.62699 7.78066 6.73366L6.66064 8.00032C6.09397 8.64033 6.09397 9.60699 6.66064 10.247H6.65397Z']],
+  local:['0 0 16 16',['M7.99994 9.44634C6.57992 9.44634 5.41992 8.293 5.41992 6.86634C5.41992 5.43964 6.57992 4.29297 7.99994 4.29297C9.41994 4.29297 10.5799 5.4463 10.5799 6.873C10.5799 8.29967 9.41994 9.44634 7.99994 9.44634ZM7.99994 5.29297C7.13327 5.29297 6.41992 5.99964 6.41992 6.873C6.41992 7.74634 7.1266 8.453 7.99994 8.453C8.87327 8.453 9.57994 7.74634 9.57994 6.873C9.57994 5.99964 8.8666 5.29297 7.99994 5.29297Z','M7.99912 15.173C7.01245 15.173 6.01914 14.7997 5.24581 14.0597C3.27914 12.1663 1.10581 9.14634 1.92581 5.55301C2.66581 2.29301 5.51247 0.833008 7.99912 0.833008C7.99912 0.833008 7.99912 0.833008 8.00579 0.833008C10.4925 0.833008 13.3391 2.29301 14.0791 5.55967C14.8925 9.15301 12.7191 12.1663 10.7525 14.0597C9.97912 14.7997 8.98579 15.173 7.99912 15.173ZM7.99912 1.83301C6.05914 1.83301 3.56581 2.86634 2.90581 5.77301C2.18581 8.91301 4.15914 11.6197 5.94581 13.333C7.09912 14.4463 8.90579 14.4463 10.0591 13.333C11.8391 11.6197 13.8125 8.91301 13.1058 5.77301C12.4391 2.86634 9.93912 1.83301 7.99912 1.83301Z']],
+  check:['0 0 16 16',['M14.1658 3.98166C14.0359 3.98545 13.9126 4.03961 13.822 4.1327L6.00822 11.9595L2.1827 8.1301C1.98746 7.93449 1.67062 7.9342 1.47502 8.12944C1.27942 8.32468 1.27912 8.64152 1.47436 8.83712L5.65535 13.0194C5.85062 13.2146 6.16712 13.2146 6.36239 13.0194L14.5291 4.83973C14.6767 4.69595 14.721 4.47631 14.6406 4.28654C14.5603 4.09677 14.3718 3.97573 14.1658 3.98166Z']]};
+function rtIc(k){var x=RT_IC[k];return '<svg viewBox="'+x[0]+'" fill="currentColor" aria-hidden="true">'+x[1].map(function(d){return '<path d="'+d+'"/>';}).join('')+'</svg>';}
+var RT_AV={nov:true,cupom:true};try{RT_AV=Object.assign(RT_AV,JSON.parse(localStorage.getItem('radar-avisos-rt')||'{}'));}catch(e){}
+var rtFoco=null,rtAberto=null;
+function rtBloqueado(){if(rtAberto) return true;if(sheet.classList.contains('open')) return true;
+  return ['intro','lg','ob','splash'].some(function(id){var el=document.getElementById(id);return el&&!el.hidden&&el.offsetParent!==null&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden'&&+getComputedStyle(el).opacity>0;});}
+function rtAbrir(el){rtFoco=document.activeElement;rtAberto=el;el.hidden=false;document.documentElement.classList.add('rt-on');requestAnimationFrame(function(){el.classList.add('on');});}
+// fecha e devolve a pessoa exatamente para onde ela estava (tela, rolagem e foco ficam intactos por baixo)
+function rtFechar(el){el.classList.remove('on');setTimeout(function(){el.hidden=true;},reduceMotion?0:250);rtAberto=null;document.documentElement.classList.remove('rt-on');
+  if(rtFoco&&rtFoco.focus&&document.contains(rtFoco)) rtFoco.focus({preventScroll:true});}
+document.addEventListener('keydown',function(ev){if(ev.key!=='Escape'||!rtAberto||sheet.classList.contains('open')) return;ev.stopImmediatePropagation();if(rtAberto.id==='cpm') cpmFechar();else rtFechar(rtAberto);},true);
+function rtAjustes(){openSheet('<p class="eyebrow">Avisos</p><h2 class="h3" id="sheet-title">Ajustar avisos</h2><ul class="rt-av">'+
+  '<li><label>Rolês novos que são a sua cara<input type="checkbox" data-av="nov"'+(RT_AV.nov?' checked':'')+'></label></li>'+
+  '<li><label>Cupons relâmpago dos lugares<input type="checkbox" data-av="cupom"'+(RT_AV.cupom?' checked':'')+'></label></li></ul>','Ajustar avisos');
+  body.querySelectorAll('[data-av]').forEach(function(i){i.onchange=function(){RT_AV[i.getAttribute('data-av')]=i.checked;try{localStorage.setItem('radar-avisos-rt',JSON.stringify(RT_AV));}catch(e){}};});}
+
+/* --- Rolês novos --- */
+var NOV=[],novI=0;
+function novQuando(d){var n=dayDiff(d),dia=n===0?'Hoje':n===1?'Amanhã':capt(SEM_LONGO[d.getDay()])+', '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');return dia+(d.noTime?'':' • '+hora(d));}
+// "cadastrados agora": no protótipo, 2 a 4 rolês sorteados entre os mais a sua cara que você ainda não decidiu
+function novSortear(){var l=events.filter(function(e){return !jaPassou(e)&&!state.going[e.id]&&!state.dismissed[e.id]&&!semFotoHc(e)&&e.venueKey;})
+    .sort(function(a,b){return (b.scH||0)-(a.scH||0);}).slice(0,8);
+  for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=l[i];l[i]=l[j];l[j]=t;}
+  return nhUnico(l).slice(0,2+Math.floor(Math.random()*3));}
+function novAbrir(lista){NOV=lista||novSortear();if(!NOV.length) return false;novI=0;
+  var ola=document.getElementById('nh-ola'),nome=primeiroNome()||((ola&&ola.textContent.match(/^Olá, ([^!]+)!/))||[])[1]||'';document.getElementById('nov-d').textContent=(nome?nome+', a':'A')+'cabamos de achar rolês que são muito a sua cara!';
+  var im=NOV.slice(0,3).map(function(e){return e.img;});
+  document.getElementById('nov-pilha').innerHTML='<img class="glow" src="'+im[0]+'" alt="">'+(im[2]?'<img class="c b2" src="'+im[2]+'" alt="">':'')+(im[1]?'<img class="c b1" src="'+im[1]+'" alt="">':'')+'<img class="c" src="'+im[0]+'" alt="">';
+  document.getElementById('nov-intro').hidden=false;document.getElementById('nov-lista').hidden=true;
+  var el=document.getElementById('nov');rtAbrir(el);setTimeout(function(){document.getElementById('nov-mostrar').focus({preventScroll:true});},60);return true;}
+function novChips(e){var r=e.motor||{},c=[];
+  if(e.genre) c.push(['nota',e.genre]);
+  var bebida=r.promo?r.promo.txt:(MOTOR_CTX&&e.venueKey?(Motor.destaquesCardapio(r,Motor.perfil,MOTOR_CTX)[0]||{}).nome:null);if(bebida) c.push(['copo',bebida]);
+  c.push(['casa',e.arLivre||r.arLivre?'Ao ar livre':'Lugar coberto']);
+  c.push(['local',e.dist<=1.5?Math.max(1,Math.ceil(e.dist*1000/80))+' min. a pé':Math.ceil(e.dist*2.4+3)+' min. de você']);
+  return c.map(function(x){return '<span class="nov-chip">'+rtIc(x[0])+'<span>'+esc(x[1])+'</span></span>';}).join('');}
+function novInfo(){var e=NOV[novI];if(!e) return;
+  document.getElementById('nov-nome').textContent=e.name;document.getElementById('nov-quando').textContent=novQuando(e.date);
+  document.getElementById('nov-onde').innerHTML=rtIc('local')+'<span>'+esc(e.venue)+(e.bairro?' • '+esc(e.bairro):'')+'</span>';
+  document.getElementById('nov-chips').innerHTML=novChips(e);
+  document.getElementById('nov-dots').innerHTML=NOV.length>1?NOV.map(function(_,i){return '<i'+(i===novI?' class="on"':'')+'></i>';}).join(''):'';}
+function novLista(){var car=document.getElementById('nov-car');
+  car.innerHTML=NOV.map(function(e,i){return '<img src="'+e.img+'" alt="'+esc(e.name)+'" data-i="'+i+'">';}).join('');
+  novI=Math.min(novI,NOV.length-1);var w=car.querySelector('img');car.scrollLeft=w?novI*(w.offsetWidth+8):0;novInfo();}
+function novDecidir(quer){var e=NOV[novI];if(!e) return;var img=document.querySelector('#nov-car img[data-i="'+novI+'"]');
+  if(quer){addToAgenda(e);if(e.motor) Motor.trackUserInteraction(e.motor,'convert_action');}
+  else{state.dismissed[e.id]=1;persist();if(e.motor) Motor.registrarExibicao(e.motor);}
+  if(img) img.classList.add('sai');
+  setTimeout(function(){NOV.splice(novI,1);
+    if(!NOV.length){rtFechar(document.getElementById('nov'));render();if(!quer) toast('Beleza! A gente segue de olho nos rolês a sua cara.');return;}
+    novLista();},reduceMotion?0:250);}
+(function(){
+  document.getElementById('nov-voltar').innerHTML=rtIc('voltar');document.getElementById('nov-ajustes').innerHTML=rtIc('ajustes');document.getElementById('nov-x').innerHTML=rtIc('fechar');
+  document.getElementById('nov-sim').innerHTML=rtIc('check')+'Quero ir';
+  var nov=document.getElementById('nov');
+  document.getElementById('nov-mostrar').onclick=function(){document.getElementById('nov-intro').hidden=true;document.getElementById('nov-lista').hidden=false;novLista();document.getElementById('nov-sim').focus({preventScroll:true});};
+  document.getElementById('nov-depois').onclick=function(){rtFechar(nov);};
+  document.getElementById('nov-x').onclick=function(){rtFechar(nov);};
+  document.getElementById('nov-voltar').onclick=function(){if(!document.getElementById('nov-lista').hidden){document.getElementById('nov-lista').hidden=true;document.getElementById('nov-intro').hidden=false;}else rtFechar(nov);};
+  document.getElementById('nov-ajustes').onclick=rtAjustes;
+  document.getElementById('nov-sim').onclick=function(){novDecidir(true);};
+  document.getElementById('nov-nao').onclick=function(){novDecidir(false);};
+  var car=document.getElementById('nov-car'),t;
+  car.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var w=car.querySelector('img');if(!w) return;var i=Math.round(car.scrollLeft/(w.offsetWidth+8));if(car.scrollLeft+car.clientWidth>=car.scrollWidth-4) i=NOV.length-1;i=Math.max(0,Math.min(NOV.length-1,i));if(i!==novI){novI=i;novInfo();}},60);},{passive:true});
+})();
+
+/* --- Cupom relâmpago (disparo em massa do estabelecimento para um público que ele escolhe) --- */
+var CPM=null,cpmTimer=null,CPM_SEG=30;
+function cpmSortear(){var ks=Object.keys(VENUES).filter(function(k){var v=VENUES[k];return v&&v.lat!=null&&vfoto(k)&&(state.city.live||km(DEMO_ME,v)<=RADIUS_KM);});if(!ks.length) return null;
+  var k=ks[Math.floor(Math.random()*ks.length)],off=[10,15,20,25][Math.floor(Math.random()*4)];
+  var ate=new Date(Date.now()+2*36e5);ate.setMinutes(ate.getMinutes()<30?30:60,0,0);
+  return {k:k,off:off,ate:ate};}
+function cpmAbrir(c){CPM=c||cpmSortear();if(!CPM) return false;var v=VENUES[CPM.k],ateTxt=CPM.ate.getHours()===0&&!CPM.ate.getMinutes()?'a meia-noite':'às '+hora(CPM.ate);
+  document.getElementById('cpm-off').textContent=CPM.off+'% OFF';
+  document.getElementById('cpm-logo').src=vfoto(CPM.k);document.getElementById('cpm-local').textContent=v.name;
+  document.getElementById('cpm-ate').textContent='Chegue até '+ateTxt+' para usar o cupom.';
+  document.getElementById('cpm-d').textContent=v.name+' está te oferecendo esse descontão. Bora aceitar?';
+  var fim=Date.now()+CPM_SEG*1000,barra=document.getElementById('cpm-barra'),tempo=document.getElementById('cpm-tempo');
+  barra.style.transition='none';barra.style.width='100%';
+  var tic=function(){var r=Math.max(0,Math.ceil((fim-Date.now())/1000));tempo.innerHTML='Disponível por <b>'+r+(r===1?' segundo':' segundos')+'</b>';
+    barra.style.transition='';barra.style.width=(100*Math.max(0,fim-Date.now()-1000)/(CPM_SEG*1000))+'%';
+    if(r<=0){cpmFechar();toast('O cupom do '+v.name+' expirou. Fica pra próxima!');}};
+  rtAbrir(document.getElementById('cpm'));clearInterval(cpmTimer);tic();cpmTimer=setInterval(tic,1000);
+  setTimeout(function(){document.getElementById('cpm-pegar').focus({preventScroll:true});},60);return true;}
+function cpmFechar(){clearInterval(cpmTimer);rtFechar(document.getElementById('cpm'));}
+(function(){
+  document.getElementById('cpm-pegar').onclick=function(){var c=CPM,v=VENUES[c.k],cod='RA'+(100+Math.floor(Math.random()*900));cpmFechar();
+    var l=[];try{l=JSON.parse(localStorage.getItem('radar-cupons-relampago')||'[]');}catch(e){}l.push({k:c.k,off:c.off,ate:+c.ate,cod:cod});try{localStorage.setItem('radar-cupons-relampago',JSON.stringify(l));}catch(e){}
+    var r=events.filter(function(e){return e.venueKey===c.k;})[0];if(r&&r.motor) Motor.trackUserInteraction(r.motor,'convert_action',['promo:cupom_porcao']);
+    toast(comNome('Cupom de '+c.off+'% no '+v.name+' é seu! Código '+cod+', vale até '+(c.ate.getHours()===0&&!c.ate.getMinutes()?'a meia-noite':hora(c.ate))+'.'),function(){openVenuePage(c.k);},'Ver lugar');};
+  document.getElementById('cpm-recusar').onclick=cpmFechar;
+})();
+
+/* --- disparo aleatório (simulação de tempo real) --- */
+var RT_FEITO={};
+function rtAgendar(ms){setTimeout(rtTentar,ms);}
+function rtTentar(){if(!lgLogado()||obPrecisa()) return rtAgendar(15000);
+  if(rtBloqueado()) return rtAgendar(8000);
+  var tipos=['nov','cupom'].filter(function(t){return RT_AV[t]&&!RT_FEITO[t];});if(!tipos.length) return;
+  var t=tipos[Math.floor(Math.random()*tipos.length)];RT_FEITO[t]=1;
+  if(t==='nov') novAbrir();else cpmAbrir();
+  if(tipos.length>1) rtAgendar(60000+Math.random()*90000);}
+// abre assim que der (espera o drawer de localização, o onboarding etc. saírem da frente)
+function rtQuandoLivre(fn,ms){setTimeout(function(){if(!lgLogado()||obPrecisa()||rtBloqueado()) rtQuandoLivre(fn,1000);else fn();},ms);}
+(function(){var q=location.search;
+  if(/[?&]novidades=1/.test(q)){RT_FEITO.nov=1;rtQuandoLivre(novAbrir,1500);}
+  if(/[?&]cupom=1/.test(q)){RT_FEITO.cupom=1;rtQuandoLivre(cpmAbrir,/[?&]novidades=1/.test(q)?60000:1500);}
+  rtAgendar(25000+Math.random()*35000);})();
 })();
 </script>
 </body></html>
