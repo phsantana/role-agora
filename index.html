@@ -558,6 +558,24 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .nav-i .lb{display:block;color:inherit;font:inherit;line-height:1}
 /* item ativo: só o ícone no círculo rosa; o rótulo sai da tela mas continua para leitores de tela */
 .nav-i[aria-current="page"] .lb{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* ---------- navbar em barra de abas (referência dez/2026, nas cores do Huszár): barra branca colada embaixo,
+   ícone + nome em todos os itens; o item atual ganha o ícone num quadrado rosa (Brand) e o nome em rosa ---------- */
+.navbar{left:50%;right:auto;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));
+  justify-content:space-around;align-items:stretch;background:#FFFFFF;border-radius:0;border-top:1px solid #E5E5E5;box-shadow:0 -4px 16px rgba(23,23,23,.06)}
+.nav-i{flex:1 1 0;width:auto;height:auto;min-height:56px;gap:4px;padding:4px 0;border-radius:var(--r-2xsm);color:#525252;font:400 12px/1.3 var(--body)}
+.nav-i .ic{width:32px;height:32px;border-radius:8px;transition:background .15s ease}
+.nav-i .ic>img:not(.av){filter:brightness(0) invert(32%)}
+.nav-i:hover,.nav-i:active{background:none}
+.nav-i:hover .ic{background:#F5F5F5}
+.nav-i:focus-visible{box-shadow:0 0 0 2px #D10A87}
+.nav-i[aria-current="page"],.nav-i[aria-current="page"]:hover,.nav-i[aria-current="page"]:active{background:none;color:#D10A87;font-weight:700}
+.nav-i[aria-current="page"] .ic{background:#D10A87;color:#FFFFFF}
+.nav-i[aria-current="page"] .ic>img:not(.av){filter:brightness(0) invert(1)}
+.nav-i[aria-current="page"] .ic>img.av{box-shadow:0 0 0 2px #D10A87;width:28px;height:28px}
+.nav-i[aria-current="page"]:has(.av) .ic{background:none}
+.nav-i[aria-current="page"] .lb{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:nowrap}
+.nav-i .lb{line-height:1.3}
+.nav-i .n{top:-6px;right:-10px;border-color:#FFFFFF}
 .bd-body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @keyframes bump{40%{transform:translateY(-6px) scale(1.08)}}
 .content{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
