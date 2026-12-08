@@ -4167,6 +4167,7 @@ var dkey=function(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();};
 var capt=function(t){return t.charAt(0).toUpperCase()+t.slice(1);};
 function openAgenda(){
   if(sheet.classList.contains('open')) closeSheet();
+  if(typeof cpOpen!=='undefined'&&cpOpen) closeCupons(); // vindo de Cupom pela navbar
   // abre sempre no dia de hoje, na semana atual, sem o gerador aberto
   clearTimeout(agGenT);agGen=null;
   agSelD=dayStart(NOW);agWeek=addDays(agSelD,-agSelD.getDay());
@@ -4558,7 +4559,7 @@ function syncScreenLock(){var h=document.documentElement,mt=document.getElementB
 var abrirBusca=function(){},abrirBuscaCidade=function(){},aoEscolherCidade=function(){},homeOpen=false,homeEl=document.getElementById('home');
 function openHome(){
   if(sheet.classList.contains('open')) closeSheet();
-  if(evsOpen) closeEvent();if(agOpen) closeAgenda();
+  if(evsOpen) closeEvent();if(agOpen) closeAgenda();if(typeof cpOpen!=='undefined'&&cpOpen) closeCupons(); // vindo de Agenda ou Cupom pela navbar
   renderHome();homeOpen=true;homeEl.scrollTop=0;homeEl.classList.add('open');homeEl.setAttribute('aria-hidden','false');syncScreenLock();
 }
 // voltar pro radar: ele entra deslizando da borda, como as outras telas (View Transitions; sem suporte, troca direto)
@@ -5723,6 +5724,7 @@ function cpLista(){ // todos os cupons de hoje, por tipo
 }
 function openCupons(){
   if(sheet.classList.contains('open')) closeSheet();
+  if(agOpen) closeAgenda(); // vindo da Agenda pela navbar
   if(!cpOpen) cpLastFocus=document.activeElement;
   renderCupons();cpEl.scrollTop=0;
   if(!cpOpen){cpOpen=true;cpEl.classList.add('open');cpEl.setAttribute('aria-hidden','false');syncScreenLock();}
