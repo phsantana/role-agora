@@ -5527,9 +5527,10 @@ function cpAteTxt(t){var d=new Date(t);return d.getHours()===0&&!d.getMinutes()?
 function cpFalta(t){var m=Math.max(0,Math.round((t-Date.now())/6e4));return m<60?m+' min':Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');}
 function cpAtivosHtml(){var l=cpAtivos();if(!l.length) return '';
   return '<section class="cp-sec cp-ativos" aria-labelledby="cp-t-ativo"><div class="cp-sec-h"><h2 class="cp-h" id="cp-t-ativo">'+(l.length>1?'Seus cupons ativos':'Seu cupom ativo')+'</h2></div>'+
-    l.map(function(c){var v=VENUES[c.k];return '<button type="button" class="cp-ativo" data-cpa="'+esc(c.cod)+'" aria-label="Cupom ativo: '+c.off+'% off no '+esc(v.name)+', vale até '+cpAteTxt(c.ate)+'. Código '+esc(c.cod)+'">'+
+    l.map(cpAtivoCard).join('')+'</section>';}
+function cpAtivoCard(c){var v=VENUES[c.k];return '<button type="button" class="cp-ativo" data-cpa="'+esc(c.cod)+'" aria-label="Cupom ativo: '+c.off+'% off no '+esc(v.name)+', vale até '+cpAteTxt(c.ate)+'. Código '+esc(c.cod)+'">'+
       '<span class="cp-ativo-l"><img src="'+(vfoto(c.k)||ph(v.name,generoDoLocal(c.k)))+'" alt=""><span class="tx"><span class="off">'+c.off+'% OFF</span><span class="nm">'+esc(v.name)+'</span></span><span class="cod">'+esc(c.cod)+'</span></span>'+
-      '<span class="cp-ativo-r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Vale até '+cpAteTxt(c.ate)+' • faltam <b data-cpa-falta="'+c.ate+'">'+cpFalta(c.ate)+'</b></span></span></button>';}).join('')+'</section>';}
+      '<span class="cp-ativo-r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Vale até '+cpAteTxt(c.ate)+' • faltam <b data-cpa-falta="'+c.ate+'">'+cpFalta(c.ate)+'</b></span></span></button>';}
 function cpAtivoTic(){var els=cpEl.querySelectorAll('[data-cpa-falta]');if(!els.length){clearInterval(cpAtivoTimer);return;}
   var venceu=false;els.forEach(function(b){var t=+b.getAttribute('data-cpa-falta');if(t<=Date.now()) venceu=true;else b.textContent=cpFalta(t);});if(venceu) renderCupons();}
 function cpAtivoAbrir(cod){var c=cpAtivos().filter(function(x){return x.cod===cod;})[0];if(!c){renderCupons();return;}var v=VENUES[c.k],rota='https://www.google.com/maps/dir/?api=1&destination='+v.lat+','+v.lng;
@@ -5539,7 +5540,7 @@ function cpAtivoAbrir(cod){var c=cpAtivos().filter(function(x){return x.cod===co
   document.getElementById('cpa-rota').addEventListener('click',function(){var r=events.filter(function(e){return e.venueKey===c.k;})[0];if(r&&r.motor) Motor.trackUserInteraction(r.motor,'convert_action');});
   document.getElementById('cpa-usei').onclick=function(){var l=[];try{l=JSON.parse(localStorage.getItem('radar-cupons-relampago')||'[]')||[];}catch(e){}
     l.forEach(function(x){if(x.cod===c.cod) x.usado=1;});try{localStorage.setItem('radar-cupons-relampago',JSON.stringify(l));localStorage.setItem('radar-cupom-pego','1');}catch(e){}
-    closeSheet();renderCupons();renderCupomBadge();toast('Boa! Cupom do '+v.name+' usado.');};}
+    closeSheet();renderCupons();renderCupomBadge();if(vsOpen&&vsKey===c.k) renderVenuePage(c.k);toast('Boa! Cupom do '+v.name+' usado.');};}
 function cpAbrir(c){
   if(c.trava&&c.tipo==='vip'){document.getElementById('cp-assinar').click();return;}
   if(c.trava){openSheet('<p class="eyebrow">Missão</p><h2 class="h3" id="sheet-title">'+esc(c.missao)+'</h2><p class="desc-lg muted">Cumpra a missão pra liberar um cupom de '+esc(c.v)+' hoje.</p><button type="button" class="btn primary lg block" id="cp-ok">Entendi</button>','Missão');document.getElementById('cp-ok').onclick=closeSheet;return;}
@@ -5662,7 +5663,8 @@ function renderVenuePage(k){
       (tags.length?'<div class="evh-tags">'+tags.map(function(x){return '<span class="evh-tag">'+esc(x)+'</span>';}).join('')+'</div>':'')+
       (a?'<p class="evh-cmp">'+ic('heart','#E64AAF',20)+'<span>'+a.pct+'% compatível com você</span></p>':'')+
     '</div></div><div class="corpo">'+
-    
+    (function(){var at=typeof cpAtivos==='function'?cpAtivos().filter(function(c){return c.k===k;}):[];if(!at.length) return '';
+      return '<section class="vs-sec vs-cpa" aria-labelledby="vs-cpa-t"><h3 class="h6" id="vs-cpa-t">'+(at.length>1?'Seus cupons em uso':'Seu cupom em uso')+'</h3>'+at.map(cpAtivoCard).join('')+'</section>';})()+
     (hor?'<button type="button" class="vs-hor" id="vs-hor" aria-label="Horários: '+esc(hor.hoje)+'. '+esc(hor.st)+'. Ver a semana"><span class="tx"><b>Horários</b><span>'+esc(hor.hoje)+'</span></span><span class="st'+(hor.aberto?' ok':'')+'">'+esc(hor.st)+'</span>'+
       '<svg class="ch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':'')+
     (cupons.length?'<section class="vs-sec" aria-labelledby="vs-cp-t"><h3 class="h6" id="vs-cp-t">Cupons disponíveis</h3><div class="nh-rail vs-rail vs-cps">'+cupons.map(function(c,i){
@@ -5689,6 +5691,7 @@ function renderVenuePage(k){
       '<button type="button" class="glass vs-fav'+(fav?' on':'')+'" id="vs-fav" aria-pressed="'+fav+'" aria-label="Salvar lugar">'+ic('heart',null,20)+'</button>'+
       '<a class="btn primary lg" href="'+rota+'" target="_blank" rel="noopener">'+ic('route','#fff')+'Como chegar</a></div></div>';
   document.getElementById('vs-back').onclick=closeVenuePage;
+  vsEl.querySelectorAll('[data-cpa]').forEach(function(b){b.onclick=function(){cpAtivoAbrir(b.getAttribute('data-cpa'));};});
   vsEl.querySelectorAll('.bar a.btn').forEach(function(a){a.addEventListener('click',function(){var pr=events.filter(function(x){return x.venueKey===k&&x.date>=agora();}).sort(function(a,b){return a.date-b.date;})[0];if(pr) motorTrack(pr.id,'convert_action');});});
   document.getElementById('vs-fav').onclick=function(){if(FAV_LOCAIS[k]) delete FAV_LOCAIS[k];else FAV_LOCAIS[k]=1;try{localStorage.setItem('radar-fav-locais',JSON.stringify(FAV_LOCAIS));}catch(e){}
     var on=!!FAV_LOCAIS[k];this.classList.toggle('on',on);this.setAttribute('aria-pressed',String(on));toast(on?'Salvamos o '+v.name+' nos seus lugares.':'Tiramos o '+v.name+' dos seus lugares.');setTimeout(render,0);};
