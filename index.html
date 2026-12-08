@@ -1650,6 +1650,10 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .evs .evh-lugar{display:flex;align-items:center;gap:4px;font-size:14px;line-height:1.5;color:#525252}
 .evs .evh-lugar img{flex:none;width:24px;height:24px;border-radius:50%;object-fit:cover;margin-right:0}
 .evs .evh-lugar .vlink,.evs .evh-lugar .nm{font-weight:700;color:#171717;text-decoration:none;flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evs .evh-lugar-bt{display:flex;align-items:center;gap:4px;max-width:100%;min-width:0;margin:-4px -8px -4px -4px;padding:4px 8px 4px 4px;border:0;border-radius:1000px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.evs .evh-lugar-bt:hover{background:#F5F5F5}
+.evs .evh-lugar-bt:active{transform:scale(.98)}
+.evs .evh-lugar-bt:focus-visible{outline:2px solid #D10A87;outline-offset:2px}
 .evs .evh-lugar .soft{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .evs .evh-tx .quando{margin-top:0}
 .evs .quando>div{border-color:#D4D4D4;border-radius:var(--r-lg);padding:16px 24px}
@@ -5349,7 +5353,9 @@ function renderEvScreen(e){
     '<div class="evh"><div class="evh-capa"><img src="'+e.img+'" alt=""></div><div class="evh-tx">'+
       (olho?'<p class="evh-olho"><span>'+olho+'</span></p>':'')+
       '<h1 class="h1" id="evs-title">'+esc(e.name)+'</h1>'+
-      '<p class="evh-sub evh-lugar">'+(e.venueKey&&VENUES[e.venueKey]?'<img src="'+(vimg||ph(e.venue,generoDoLocal(e.venueKey)))+'" alt=""><button type="button" class="vlink" id="evs-venue">'+esc(e.venue)+'</button>':'<span class="nm">'+esc(e.venue)+'</span>')+(bairro?'<span class="soft"> • '+esc(bairro)+'</span>':'')+'</p>'+
+      // foto, nome e bairro do lugar: tudo é um botão só (abre a página do estabelecimento)
+      (e.venueKey&&VENUES[e.venueKey]?'<p class="evh-sub evh-lugar"><button type="button" class="evh-lugar-bt" id="evs-venue" aria-label="Ver '+esc(e.venue)+(bairro?', '+esc(bairro):'')+'"><img src="'+(vimg||ph(e.venue,generoDoLocal(e.venueKey)))+'" alt=""><span class="nm">'+esc(e.venue)+'</span>'+(bairro?'<span class="soft"> • '+esc(bairro)+'</span>':'')+'</button></p>':
+        '<p class="evh-sub evh-lugar"><span class="nm">'+esc(e.venue)+'</span>'+(bairro?'<span class="soft"> • '+esc(bairro)+'</span>':'')+'</p>')+
     '<div class="quando"><div><div class="tx"><p class="h5">'+(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'))+'</p><p class="desc-sm soft">'+capt(dia)+'</p></div>'+ic('cal','#171717',24)+'</div>'+
       '<div><div class="tx"><p class="h5">'+(d.noTime?'A confirmar':hora(d))+'</p><p class="desc-sm soft">'+quandoTxt+'</p></div>'+ic('clock','#171717',24)+'</div></div>'+
     '</div></div><div class="evh-mais"><p class="evh-desc">'+desc+'</p>'+
