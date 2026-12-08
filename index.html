@@ -493,7 +493,11 @@ html.detalhe-on .motor-sim,html.locked .motor-sim{visibility:hidden}
 .cdp-chips::-webkit-scrollbar{display:none}
 .cdp-chips .nh-chip{flex:none;background:transparent;border:1px solid #D10A87;color:#D10A87}
 .cdp-chips .nh-chip[aria-pressed=true]{background:#D10A87;color:#fff}
-.cdp-h{margin:24px 24px 8px;font:700 18px/1.3 var(--display)}
+.cdp-sec{margin-top:32px}
+.cdp-sec+.cdp-sec{margin-top:40px}
+.cdp-h{margin:0 24px 16px;font:700 18px/1.3 var(--display)}
+.cdp-chips .nh-chip:focus{outline:none}
+.cdp-chips .nh-chip:focus-visible{outline:2px solid #D10A87;outline-offset:2px}
 .cdp-h span{font:400 14px/1.5 var(--body);color:#525252}
 .cdp-lista{list-style:none;margin:0;padding:0 24px;display:flex;flex-direction:column;gap:16px}
 .cdp-it{width:100%;display:flex;align-items:center;gap:16px;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
@@ -6553,11 +6557,13 @@ function cdpRender(){var D=cdpDados,tipos=CDP_TIPOS.filter(function(t){return D.
   cdpEl.innerHTML='<div class="cdp-in"><div class="cdp-top"><button type="button" class="cdp-ib" id="cdp-back" aria-label="Voltar para '+esc(D.nome)+'">'+rtIc('voltar')+'</button>'+
     '<div class="cdp-tit"><h1 id="cdp-title">Cardápio</h1><p>'+esc(D.nome)+'</p></div><span class="cdp-esp"></span></div>'+
     '<div class="cdp-chips" role="group" aria-label="Filtrar por tipo">'+['Todos'].concat(tipos).map(function(t){return '<button type="button" class="nh-chip" data-cdp-tipo="'+t+'" aria-pressed="'+(t===cdpTipo)+'">'+t+'</button>';}).join('')+'</div>'+
-    '<h2 class="cdp-h">'+(cdpTipo==='Todos'?'Todos os itens':cdpTipo)+' <span>('+lista.length+')</span></h2>'+
-    '<ul class="cdp-lista">'+lista.map(function(x){return cdpItem(x[0],x[1]);}).join('')+'</ul>'+
+    // uma seção por tipo de produto (no filtro de um tipo, só a seção dele)
+    (cdpTipo==='Todos'?tipos:[cdpTipo]).map(function(t){var xs=lista.filter(function(x){return cdpTipoDe(x[0])===t;});if(!xs.length) return '';
+      var id='cdp-s-'+norm(t).replace(/[^a-z]/g,'');
+      return '<section class="cdp-sec" aria-labelledby="'+id+'"><h2 class="cdp-h" id="'+id+'">'+t+' <span>('+xs.length+')</span></h2><ul class="cdp-lista">'+xs.map(function(x){return cdpItem(x[0],x[1]);}).join('')+'</ul></section>';}).join('')+
     '<p class="prot-note cdp-nota">Cardápio de exemplo do protótipo: preços e descontos não valem de verdade.</p></div>';
   document.getElementById('cdp-back').onclick=cdpFechar;
-  cdpEl.querySelectorAll('[data-cdp-tipo]').forEach(function(b){b.onclick=function(){cdpTipo=b.getAttribute('data-cdp-tipo');var sl=cdpEl.querySelector('.cdp-chips').scrollLeft;cdpRender();cdpEl.querySelector('.cdp-chips').scrollLeft=sl;var nb=cdpEl.querySelector('[data-cdp-tipo="'+cdpTipo+'"]');if(nb) nb.focus({preventScroll:true});};});
+  cdpEl.querySelectorAll('[data-cdp-tipo]').forEach(function(b){b.onclick=function(){cdpTipo=b.getAttribute('data-cdp-tipo');var sl=cdpEl.querySelector('.cdp-chips').scrollLeft;cdpRender();cdpEl.querySelector('.cdp-chips').scrollLeft=sl;var nb=cdpEl.querySelector('[data-cdp-tipo="'+cdpTipo+'"]');if(nb) nb.focus({preventScroll:true,focusVisible:false});};});
   cdpEl.querySelectorAll('[data-cdp]').forEach(function(b){b.onclick=function(){cdpDetalhe(D.menu[+b.getAttribute('data-cdp')]);};});}
 function cdpDetalhe(m){var D=cdpDados,p=cdpPreco(m),foto=FG_FOTO[m.nome],combina=D.dest.indexOf(m.nome)>=0;
   Motor.trackUserInteraction(D.r,'click_menu_or_promo',(m.tags||[]).filter(function(x){return /^(cerveja|gin|drinks|vinho)$/.test(x);}).map(function(x){return 'bebida:'+x;}));
