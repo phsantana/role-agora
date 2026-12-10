@@ -4128,8 +4128,12 @@ function renderDist(){var k=distKm(),t=k?raioTxt(k):'Distância';fbtn(document.g
 document.getElementById('f-dist').onclick=function(){
   var btn=this,k0=distKm();
   // total de rolês em cada raio, com os outros filtros (busca, data e gênero)
-  var base=events.filter(function(e){return !jaPassou(e)&&matchesQuery(e)&&inWhen(e)&&inGenre(e);});
+  // no modo Locais, conta locais (todos os da cidade com os filtros de busca e gênero); no modo Rolês, conta rolês
+  var modoL=state.modo==='locais',base;
+  if(modoL){var aa=state.area;state.area=null;base=locais();state.area=aa;}
+  else base=events.filter(function(e){return !jaPassou(e)&&matchesQuery(e)&&inWhen(e)&&inGenre(e);});
   var conta=function(r){return r==null?base.length:base.filter(function(e){return km(ME,e)<=r;}).length;};
+  var qt=function(n){return modoL?plural(n,'local','locais'):plural(n,'rolê','rolês');};
   // escala que cresce devagar no começo (500 m, 1 km, 1,5 km...) e mais rápido no fim (até 20 km)
   var MIN=.5,MAX=20,P2K=function(p){var k=MIN*Math.pow(MAX/MIN,p/100);return k<5?Math.round(k*2)/2:Math.round(k);},K2P=function(k){return Math.round(100*Math.log(k/MIN)/Math.log(MAX/MIN));};
   var p0=k0?K2P(k0):100;
@@ -4146,9 +4150,9 @@ document.getElementById('f-dist').onclick=function(){
   function aplica(r){view.zoom=1;view.px=0;view.py=0;state.area=r==null?null:{lat:ME.lat,lng:ME.lng,r:r,baseKm:r,dist:true};moreOpen={};render();}
   function mostra(){var p=+rg.value,todos=p>=100,r=todos?null:P2K(p),n=conta(r);
     document.getElementById('dist-km').textContent=todos?'Qualquer distância':raioTxt(r);
-    document.getElementById('dist-n').textContent=plural(n,'rolê','rolês');
-    document.getElementById('dist-ok').textContent=n?'Ver '+plural(n,'rolê','rolês'):'Nenhum rolê';
-    rg.setAttribute('aria-valuetext',(todos?'Qualquer distância':'até '+(r<1?'500 metros':kmTxt(r)+' km'))+', '+plural(n,'rolê','rolês'));
+    document.getElementById('dist-n').textContent=qt(n);
+    document.getElementById('dist-ok').textContent=n?'Ver '+qt(n):(modoL?'Nenhum local':'Nenhum rolê');
+    rg.setAttribute('aria-valuetext',(todos?'Qualquer distância':'até '+(r<1?'500 metros':kmTxt(r)+' km'))+', '+qt(n));
     rg.style.setProperty('--p',p+'%');
     cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){aplica(r);});}
   rg.addEventListener('input',mostra);mostra();
