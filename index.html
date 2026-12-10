@@ -181,6 +181,8 @@ p,h1,h2,h3,h4{margin:0}
 .pin .pk .b2{transform:translate(8px,1px) rotate(10deg)}
 .pin .tt,.pin .mais{max-width:128px;text-align:center;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
 .pin .tt{margin-top:6px;font:700 13px/1.2 var(--body);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pin.vazio{opacity:.55} /* local sem rolê: mais apagado */
+.pin.vazio:hover,.pin.vazio:focus-visible{opacity:1}
 .pin.mini{width:40px;z-index:3;transform:translate(-50%,-50%)}
 .pin.mini:hover{transform:translate(-50%,-50%) scale(1.1)}
 .pin.mini .pk{width:36px;height:36px}
@@ -3765,7 +3767,7 @@ function renderMap(b){
   var byVenue={};all.forEach(function(e){var k=e.venueKey;if(!byVenue[k]) byVenue[k]=[];byVenue[k].push(e);});
   // um marcador por local: no modo Rolês, com a capa do rolê mais compatível; no modo Locais, com o local e a compatibilidade pelo gênero
   var marks={};
-  if(state.modo==='locais') (b.locais||locais()).forEach(function(l){marks[l.k]={lat:l.lat,lng:l.lng,img:l.img,imgs:[l.img].concat(l.roles.slice(0,2).map(function(e){return e.img;})),titulo:l.name,mais:l.roles.length?plural(l.roles.length,'rolê','rolês'):'',aff:l.aff,label:dTxt(l)+(l.aff!=null?' • '+l.aff+'%':''),count:0,
+  if(state.modo==='locais') (b.locais||locais()).forEach(function(l){marks[l.k]={vazio:!l.roles.length,lat:l.lat,lng:l.lng,img:l.img,imgs:[l.img].concat(l.roles.slice(0,2).map(function(e){return e.img;})),titulo:l.name,mais:l.roles.length?plural(l.roles.length,'rolê','rolês'):'',aff:l.aff,label:dTxt(l)+(l.aff!=null?' • '+l.aff+'%':''),count:0,
     hot:l.roles.some(quenteAgora),aria:l.name+(l.genre?', '+l.genre:'')+(l.aff!=null?', '+l.aff+'% compatível':'')+', '+dTxt(l)+' '+deVoce()+(l.roles.some(quenteAgora)?', bombando':'')};});
   else Object.keys(byVenue).forEach(function(k){var arr=byVenue[k].slice().sort(state.profile?byTop:byList),e=arr[0];
     marks[k]={ev:e.id,lat:e.lat,lng:e.lng,img:e.img,imgs:arr.slice(0,3).map(function(x){return x.img;}),titulo:e.name,mais:arr.length>1?'Ver mais '+(arr.length-1):'',aff:e.aff,label:dTxt(e)+(e.aff!=null?' • '+e.aff+'%':''),count:arr.length,hot:arr.some(quenteAgora),aria:VENUES[k].name+', '+arr.length+(arr.length>1?' rolês':' rolê')+', '+dTxt(e)+' '+deVoce()+(arr.some(quenteAgora)?', bombando':'')};});
@@ -3808,7 +3810,7 @@ function renderMap(b){
     if(!el){el=document.createElement('button');el.type='button';el.setAttribute('data-venue',k);el.className='pin '+tier+(scan.seen[k]?'':' in');pinEls[k]=el;pinsEl.appendChild(el);}
     scan.seen[k]=1;
     if(el._inner!==inner){el.innerHTML=inner;el._inner=inner;el.className='pin '+tier+(el.classList.contains('in')?' in':'');}
-    el.setAttribute('aria-label',e.aria);if(e.ev!=null) el.setAttribute('data-ev',e.ev);else el.removeAttribute('data-ev');el.classList.toggle('mini',!!pt.mini);
+    el.setAttribute('aria-label',e.aria);if(e.ev!=null) el.setAttribute('data-ev',e.ev);else el.removeAttribute('data-ev');el.classList.toggle('mini',!!pt.mini);el.classList.toggle('vazio',!!e.vazio);
     el.style.left=pt.x+'px';el.style.top=pt.y+'px';el.hidden=free&&pt.out;keep[k]=1;
   });
   Object.keys(pinEls).forEach(function(k){if(!keep[k]){pinEls[k].remove();delete pinEls[k];}});
