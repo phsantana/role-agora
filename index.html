@@ -270,6 +270,8 @@ button.tchip:hover{background:var(--action-subtle)}
 .fopts .ok{width:24px;height:24px;flex:none;color:var(--action);visibility:hidden}
 .fopts button[aria-checked=true]{font-weight:600}
 .fopts button[aria-checked=true] .ok{visibility:visible}
+.fopts .fopt-n{flex:none;min-width:24px;padding:2px 8px;border-radius:1000px;background:#F5F5F5;color:#525252;font:600 12px/1.5 var(--body);text-align:center}
+.fopts button[aria-checked=true] .fopt-n{background:#FEF3FA;color:#D10A87}
 .ev .thumb.local img{border-radius:var(--r-lg)}
 .total{margin:var(--s-m) 0 0;font-size:12px;line-height:1.5;color:var(--text-2)}
 .total b{color:var(--text);font-weight:600}
@@ -3970,7 +3972,7 @@ function fbtn(el,label,on,aria,n){el.innerHTML='<span>'+esc(label)+'</span>'+(n!
 // drawer de opções: uma escolha por vez; o botão fica "aberto" enquanto o drawer está na tela
 function openFiltro(btn,title,opts,cur,pick,extra){
   openSheet('<h2 class="h4" id="sheet-title">'+title+'</h2><div class="fopts" role="radiogroup" aria-labelledby="sheet-title">'+
-    opts.map(function(o){return '<button type="button" role="radio" data-v="'+esc(o.v)+'" aria-checked="'+(o.v===cur)+'"><span>'+esc(o.t)+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span>'+OK_IC+'</button>';}).join('')+'</div>'+(extra||''),title);
+    opts.map(function(o){return '<button type="button" role="radio" data-v="'+esc(o.v)+'" aria-checked="'+(o.v===cur)+'"><span>'+esc(o.t)+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span>'+(o.n!=null?'<b class="fopt-n" aria-label="'+plural(o.n,'rolê','rolês')+'">'+o.n+'</b>':'')+OK_IC+'</button>';}).join('')+'</div>'+(extra||''),title);
   btn.setAttribute('aria-expanded','true');
   sheetOnClose=function(){btn.setAttribute('aria-expanded','false');};
   document.querySelectorAll('.fopts [data-v]').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-v');closeSheet();if(v!==cur||v==='custom') pick(v);};});
@@ -4042,7 +4044,10 @@ function whenKey(){return state.when?state.when.k:'all';}
 function whenLabel(){var k=whenKey();if(k==='custom') return capt(whenText().replace(/^em /,'').replace(/^de /,''));for(var i=0;i<WHEN_OPTS.length;i++) if(WHEN_OPTS[i][0]===k) return WHEN_OPTS[i][1];return 'Qualquer data';}
 function renderWhen(){var t=whenLabel();fbtn(document.getElementById('f-when'),t,!!state.when,'Data: '+t+'. Trocar a data');}
 document.getElementById('f-when').onclick=function(){
-  var k=whenKey(),opts=WHEN_OPTS.map(function(o){return {v:o[0],t:o[1]};});
+  // total de rolês em cada período, respeitando os outros filtros (busca, região do mapa e gênero)
+  computeAutoR();var base=events.filter(function(e){return !jaPassou(e)&&matchesQuery(e)&&inArea(e)&&inGenre(e);});
+  var conta=function(v){if(v==='all') return base.length;var r=whenRange(v);return base.filter(function(e){return e.date>=r.from&&e.date<r.to;}).length;};
+  var k=whenKey(),opts=WHEN_OPTS.map(function(o){return {v:o[0],t:o[1],n:conta(o[0])};});
   opts.push({v:'custom',t:'Escolher data',d:k==='custom'?whenLabel():'Um dia ou um período'});
   openFiltro(this,'Quando você quer sair?',opts,k,function(v){if(v==='custom') return setTimeout(openDates,320);setWhen(v==='all'?null:Object.assign({k:v},whenRange(v)));});
 };
