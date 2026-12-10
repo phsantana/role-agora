@@ -2332,7 +2332,6 @@ html.ob-on{overflow:hidden}
     <div class="map-veil"></div>
     <div class="radar" id="radar" aria-hidden="true"></div>
     <div class="festa-confete" id="festa-confete" aria-hidden="true"></div>
-    <button type="button" class="rd-visual" id="rd-visual"></button>
     <div id="pins"></div>
     <p class="attr" id="attr">© OpenStreetMap</p>
     <div class="rd-hd"><button type="button" class="btn-voltar" id="rd-back" aria-label="Voltar"><svg class="dsi" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M15 20.6695C14.81 20.6695 14.62 20.5995 14.47 20.4495L7.95003 13.9295C6.89003 12.8695 6.89003 11.1295 7.95003 10.0695L14.47 3.54953C14.76 3.25953 15.24 3.25953 15.53 3.54953C15.82 3.83953 15.82 4.31953 15.53 4.60953L9.01003 11.1295C8.53003 11.6095 8.53003 12.3895 9.01003 12.8695L15.53 19.3895C15.82 19.6795 15.82 20.1595 15.53 20.4495C15.38 20.5895 15.19 20.6695 15 20.6695Z" fill="currentColor"/> </g></svg></button><button type="button" class="rd-cid" id="rd-cid" aria-label="Trocar cidade"><span class="tela-titulo" id="rd-cid-t">Radar</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="btn-voltar rd-busca" id="rd-busca" aria-label="Buscar rolês"><svg class="dsi" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M11.5 21.75C5.85 21.75 1.25 17.15 1.25 11.5C1.25 5.85 5.85 1.25 11.5 1.25C17.15 1.25 21.75 5.85 21.75 11.5C21.75 17.15 17.15 21.75 11.5 21.75ZM11.5 2.75C6.67 2.75 2.75 6.68 2.75 11.5C2.75 16.32 6.67 20.25 11.5 20.25C16.33 20.25 20.25 16.32 20.25 11.5C20.25 6.68 16.33 2.75 11.5 2.75Z" fill="currentColor"/> <path d="M21.9999 22.7499C21.8099 22.7499 21.6199 22.6799 21.4699 22.5299L19.4699 20.5299C19.1799 20.2399 19.1799 19.7599 19.4699 19.4699C19.7599 19.1799 20.2399 19.1799 20.5299 19.4699L22.5299 21.4699C22.8199 21.7599 22.8199 22.2399 22.5299 22.5299C22.3799 22.6799 22.1899 22.7499 21.9999 22.7499Z" fill="currentColor"/> </g></svg></button></div>
@@ -3002,7 +3001,8 @@ function climaIc(c,cor,t){return ic(c.tempestade?'raio':c.chuva?'chuva':/nuvens|
    por cima do mapa, cards com os rolês (ou lugares) mais a sua cara que aparecem nele. Liga/desliga no simulador ou com ?radar=festa ---------- */
 var FESTA_CORES=['#FACC15','#F97316','#22C55E','#EF4444','#E64AAF','#A78BFA'];
 (function(){var q=/[?&]radar=(festa|padrao)/.exec(location.search);if(q){try{localStorage.setItem('radar-visual',q[1]);}catch(e){}}
-  var v=null;try{v=localStorage.getItem('radar-visual');}catch(e){}if(v!=='padrao') document.documentElement.classList.add('rd-festa');})(); // em teste: festa é o padrão
+  var v=null;try{v=localStorage.getItem('radar-visual');if(!q&&!localStorage.getItem('radar-visual-v2')){localStorage.setItem('radar-visual-v2','1');if(v==='festa'){v='padrao';localStorage.setItem('radar-visual','padrao');}}}catch(e){} // volta todo mundo pro padrão uma vez
+  if(v==='festa') document.documentElement.classList.add('rd-festa');})(); // padrão: visual de sempre; festa só pelo simulador
 function festaConfete(){var el=document.getElementById('festa-confete');if(!el||el.childNodes.length) return;var h='',seed=7;
   var rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;};
   for(var i=0;i<26;i++){var c=FESTA_CORES[i%FESTA_CORES.length],x=(rnd()*96+2).toFixed(1),y=(rnd()*70+16).toFixed(1),sz=Math.round(5+rnd()*rnd()*20),d=(rnd()*4).toFixed(2);
@@ -3012,7 +3012,6 @@ function festaConfete(){var el=document.getElementById('festa-confete');if(!el||
     else h+='<i class="cf'+(sz>14?' g':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+sz+'px;height:'+sz+'px;background:'+c+';--cor:'+c+';animation-delay:'+d+'s"></i>';}
   el.innerHTML=h;}
 function rdVisualBtn(){var b=document.getElementById('rd-visual');if(!b) return;var f=festaOn();b.textContent=f?'Visual padrão':'Visual festa';b.setAttribute('aria-label',f?'Voltar para o visual padrão do radar':'Testar o visual festa do radar');}
-document.getElementById('rd-visual').onclick=function(){setVisualRadar(festaOn()?'padrao':'festa');};
 function setVisualRadar(v){try{localStorage.setItem('radar-visual',v);}catch(e){}document.documentElement.classList.toggle('rd-festa',v==='festa');rdVisualBtn();layout();render();}
 function renderFestaCards(b){rdVisualBtn();var box=document.getElementById('festa-cards');if(!box) return;if(!festaOn()){box.innerHTML='';return;}festaConfete();b=b||lastB||buckets();
   var noMapa=function(k){return !!pinEls[k];},itens;
