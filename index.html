@@ -3972,7 +3972,7 @@ function fbtn(el,label,on,aria,n){el.innerHTML='<span>'+esc(label)+'</span>'+(n!
 // drawer de opções: uma escolha por vez; o botão fica "aberto" enquanto o drawer está na tela
 function openFiltro(btn,title,opts,cur,pick,extra){
   openSheet('<h2 class="h4" id="sheet-title">'+title+'</h2><div class="fopts" role="radiogroup" aria-labelledby="sheet-title">'+
-    opts.map(function(o){return '<button type="button" role="radio" data-v="'+esc(o.v)+'" aria-checked="'+(o.v===cur)+'"><span>'+esc(o.t)+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span>'+(o.n!=null?'<b class="fopt-n" aria-label="'+plural(o.n,'rolê','rolês')+'">'+o.n+'</b>':'')+OK_IC+'</button>';}).join('')+'</div>'+(extra||''),title);
+    opts.map(function(o){return '<button type="button" role="radio" data-v="'+esc(o.v)+'" aria-checked="'+(o.v===cur)+'"><span>'+esc(o.t)+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span>'+(o.n!=null?'<b class="fopt-n">'+plural(o.n,'rolê','rolês')+'</b>':'')+OK_IC+'</button>';}).join('')+'</div>'+(extra||''),title);
   btn.setAttribute('aria-expanded','true');
   sheetOnClose=function(){btn.setAttribute('aria-expanded','false');};
   document.querySelectorAll('.fopts [data-v]').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-v');closeSheet();if(v!==cur||v==='custom') pick(v);};});
