@@ -3912,7 +3912,7 @@ function renderTop(b){
   document.getElementById('sec-top').hidden=!deck.length;
   if(!deck.length){el.innerHTML='';return;}
   var e=deck[0],pos=b.top.indexOf(e)+1;
-  var peeks=deck.slice(1,4).map(function(n,i){return '<div class="peek p'+(i+1)+'" aria-hidden="true"><img src="'+n.img+'" alt=""></div>';}).join('');
+  var peeks=deck.slice(1,3).map(function(n,i){return '<div class="peek p'+(i+1)+'" aria-hidden="true"><img src="'+n.img+'" alt=""></div>';}).join('');
   el.innerHTML='<div class="deck">'+peeks+heroCard(e,pos,b.top.length)+'</div>';
   bindHero(e);
 }
