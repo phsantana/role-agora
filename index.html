@@ -2294,6 +2294,7 @@ html.ob-on{overflow:hidden}
     <!-- filtros no header, logo abaixo da cidade, por cima do mapa -->
     <div class="filtros rd-filtros" id="filtros" role="group" aria-label="Filtros">
       <button type="button" class="fbtn" id="f-when" aria-haspopup="dialog" aria-expanded="false"></button>
+      <button type="button" class="fbtn" id="f-dist" aria-haspopup="dialog" aria-expanded="false"></button>
       <button type="button" class="fbtn" id="f-genre" aria-haspopup="dialog" aria-expanded="false"></button>
       <button type="button" class="fbtn" id="f-modo" aria-haspopup="dialog" aria-expanded="false"></button>
     </div>
@@ -4049,6 +4050,23 @@ var CAL_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 var WHEN_OPTS=[['all','Qualquer data'],['hoje','Hoje'],['amanha','Amanhã'],['fds','Fim de semana']];
 function whenKey(){return state.when?state.when.k:'all';}
 function whenLabel(){var k=whenKey();if(k==='custom') return capt(whenText().replace(/^em /,'').replace(/^de /,''));for(var i=0;i<WHEN_OPTS.length;i++) if(WHEN_OPTS[i][0]===k) return WHEN_OPTS[i][1];return 'Qualquer data';}
+/* ---------- Distância: raio do radar em volta de você (o mapa se ajusta pra mostrar o círculo inteiro) ---------- */
+var DIST_OPTS=[1,3,5,10,20];
+function distKm(){var a=state.area;return a&&a.dist?a.r:null;}
+function kmTxt(k){return k<1?String(k).replace('.',','):String(k);}
+function renderDist(){var k=distKm(),t=k?'Até '+kmTxt(k)+' km':'Distância';fbtn(document.getElementById('f-dist'),t,!!k,'Distância: '+(k?'até '+kmTxt(k)+' km de você':'qualquer distância')+'. Trocar a distância');}
+document.getElementById('f-dist').onclick=function(){
+  var k=distKm(),cur=k?String(k):'all';
+  // total de rolês em cada raio, com os outros filtros (busca, data e gênero)
+  var base=events.filter(function(e){return !jaPassou(e)&&matchesQuery(e)&&inWhen(e)&&inGenre(e);});
+  var conta=function(r){return r==null?base.length:base.filter(function(e){return km(ME,e)<=r;}).length;};
+  var opts=[{v:'all',t:'Qualquer distância',n:conta(null)}].concat(DIST_OPTS.map(function(r){return {v:String(r),t:'Até '+kmTxt(r)+' km',n:conta(r)};}));
+  openFiltro(this,'Até onde você topa ir?',opts,cur,function(v){
+    view.zoom=1;view.px=0;view.py=0;
+    if(v==='all') state.area=null;else{var r=+v;state.area={lat:ME.lat,lng:ME.lng,r:r,baseKm:r,dist:true};}
+    moreOpen={};render();if(typeof startScan==='function') startScan();
+  });
+};
 function renderWhen(){var t=whenLabel();fbtn(document.getElementById('f-when'),t,!!state.when,'Data: '+t+'. Trocar a data');}
 document.getElementById('f-when').onclick=function(){
   // total de rolês em cada período, respeitando os outros filtros (busca, região do mapa e gênero)
@@ -4160,7 +4178,7 @@ function renderTotal(b){var n=b.all.length,el=document.getElementById('total');
   var quando=whenText();quando=quando?quando+' ':'';
   var onde=quando+(state.q?'em '+esc(state.city.name):state.area?(state.area.label?'em '+esc(state.area.label):'nesta região do mapa'):'em '+esc(state.city.name));
   el.innerHTML=n?'<b>'+n+(n===1?' rolê encontrado':' rolês encontrados')+'</b> '+(state.q?'pra “'+esc(state.q)+'” ':'')+onde:'Nenhum rolê encontrado'+(state.q?' pra “'+esc(state.q)+'”':'')+' '+onde+(state.q?'':!state.area?(state.when?'. Tenta outra data.':''):state.when?'. Tenta outra data ou afaste o mapa.':'. Afaste o mapa pra ver mais.');}
-function render(){if(typeof syncBuscas==='function') syncBuscas();if(typeof homeOpen!=='undefined'&&homeOpen) setTimeout(renderHome,0);withScores();var b=buckets();b.locais=locais();renderCityChip();renderClimaChip();renderMap(b);renderModo(b);renderWhen();renderGenre();renderTotal(b);renderTop(b);renderRail(b);renderLists(b);renderLocais(b);renderAgendaFab();renderAgenda();checarNovos();motorObservar();motorFab();}
+function render(){if(typeof syncBuscas==='function') syncBuscas();if(typeof homeOpen!=='undefined'&&homeOpen) setTimeout(renderHome,0);withScores();var b=buckets();b.locais=locais();renderCityChip();renderClimaChip();renderMap(b);renderModo(b);renderWhen();renderDist();renderGenre();renderTotal(b);renderTop(b);renderRail(b);renderLists(b);renderLocais(b);renderAgendaFab();renderAgenda();checarNovos();motorObservar();motorFab();}
 
 /* ---------- Agenda: rolês com "Bora", do que acontece antes para o que acontece depois ---------- */
 /* A agenda guarda um retrato de cada rolê, então sobrevive à troca de cidade */
