@@ -479,6 +479,59 @@ html.detalhe-on .navbar{visibility:hidden;opacity:0;pointer-events:none}
 .motor-sim.on{background:#171717;border-color:#171717;color:#fff;opacity:1}
 html.detalhe-on .motor-sim,html.locked .motor-sim{visibility:hidden}
 
+
+/* ---------- Variante "festa" do radar ---------- */
+html.rd-festa .map{background-color:#160A33;background-image:none}
+html.rd-festa .tiles{filter:grayscale(1) invert(1) brightness(.85) contrast(1.25)}
+html.rd-festa .map-veil{background:#6D28D9;mix-blend-mode:color}
+html.rd-festa .map-veil::before{content:'';position:absolute;inset:0;background:#2A1466;mix-blend-mode:screen}
+html.rd-festa .map-veil::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,10,51,.55) 0%,rgba(22,10,51,0) 30%,rgba(22,10,51,0) 60%,rgba(22,10,51,.7) 100%)}
+.festa-confete{display:none}
+html.rd-festa .festa-confete{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.festa-confete .cf{position:absolute;border-radius:50%;opacity:.95;animation:cf-brilho 3.6s ease-in-out infinite}
+.festa-confete .cf.g{box-shadow:0 0 0 6px color-mix(in srgb,var(--cor) 30%,transparent),0 0 18px var(--cor)}
+.festa-confete .cf.p{opacity:.85}
+.festa-confete .cf.fita{width:14px;height:5px;border-radius:3px}
+@keyframes cf-brilho{0%,100%{transform:translateY(0) scale(1);opacity:.95}50%{transform:translateY(-4px) scale(1.08);opacity:.7}}
+html.rd-festa .area{background:radial-gradient(circle,rgba(230,74,175,.28) 0%,rgba(167,139,250,.12) 55%,rgba(167,139,250,0) 72%)}
+html.rd-festa .sweep{background:conic-gradient(from 0deg,rgba(250,204,21,.25),rgba(250,204,21,0) 22%,rgba(250,204,21,0) 100%)}
+html.rd-festa .pulse{border-color:#E64AAF}
+html.rd-festa .pin .tt{color:#FFFFFF;text-shadow:0 1px 3px #160A33,0 0 8px #160A33}
+html.rd-festa .pin .mais{color:#C4B5FD;text-shadow:0 1px 3px #160A33}
+html.rd-festa .pin .pk img{border-color:#FFFFFF;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 3px rgba(230,74,175,.35)}
+html.rd-festa .attr{background:rgba(22,10,51,.7);color:#C4B5FD}
+html.rd-festa .rd-hd{background:linear-gradient(180deg,#160A33 0%,rgba(22,10,51,.85) 45%,rgba(22,10,51,0) 100%)}
+html.rd-festa .rd-hd .btn-voltar,html.rd-festa .rd-hd .btn-voltar:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14);color:#FFFFFF}
+html.rd-festa .rd-cid,html.rd-festa .rd-cid .tela-titulo{color:#FFFFFF}
+html.rd-festa .rd-cid:hover{background:rgba(255,255,255,.08)}
+html.rd-festa .rd-hd button svg,html.rd-festa .rd-hd img{color:#fff}
+html.rd-festa .rd-hd img{filter:brightness(0) invert(1)}
+html.rd-festa .map .rd-filtros .fbtn{background:rgba(255,255,255,.12);color:#FFFFFF;box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.rd-festa .map .rd-filtros .fbtn:hover{background:rgba(255,255,255,.2)}
+html.rd-festa .map .rd-filtros .fbtn svg{color:#FFFFFF;stroke:currentColor}
+html.rd-festa .clima-chip{background:rgba(22,10,51,.7);border-color:rgba(255,255,255,.14);color:#fff}
+html.rd-festa .map-ctl{top:calc(var(--vis,600px) - 272px)}
+html.rd-festa .map-ctl .ctl{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.rd-festa .map-ctl .ctl svg{stroke:#FFFFFF}
+html.rd-festa #sec-top{display:none}
+/* cards por cima do mapa */
+.festa-cards{display:none}
+html.rd-festa .festa-cards{display:flex;position:absolute;z-index:6;left:0;right:0;top:calc(var(--vis,600px) - 244px);gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:28px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));scroll-padding:0 16px;cursor:default}
+html.rd-festa .festa-cards[hidden]{display:none}
+.festa-cards::-webkit-scrollbar{display:none}
+.fc{position:relative;flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;padding:64px 10px 10px;border-radius:var(--r-lg);background:linear-gradient(180deg,#2E1A63 0%,#1F1048 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.fc-abre{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:0;border:0;background:none;color:#FFFFFF;text-align:center;font:inherit;cursor:pointer}
+.fc-abre img{position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-3deg);width:104px;height:80px;border-radius:20px;object-fit:cover;box-shadow:0 12px 24px rgba(0,0,0,.5);transition:transform .2s ease}
+.fc:nth-child(even) .fc-abre img{transform:translateX(-50%) rotate(3deg)}
+.fc-abre:hover img,.fc-abre:focus-visible img{transform:translateX(-50%) rotate(0) scale(1.04)}
+.fc-nm{font:600 13px/1.3 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.fc-sub{font:400 11px/1.4 var(--body);color:#C4B5FD;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-ac{display:flex;gap:4px}
+.fc-ib{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#FFFFFF;cursor:pointer}
+.fc-ib:hover{background:rgba(255,255,255,.1)}
+.fc-ib.on{color:#E64AAF}.fc-ib.on svg path{fill:currentColor}
+.fc-ib:focus-visible,.fc-abre:focus-visible{outline:2px solid #FACC15;outline-offset:2px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.festa-confete .cf{animation:none}}
 /* ---------- Tela do cardápio (Ver tudo) ---------- */
 .screen.cdp{z-index:20;background:#FFFFFF;color:#171717}
 .cdp-in{max-width:430px;margin:0 auto;min-height:100%;padding:0 0 calc(32px + env(safe-area-inset-bottom,0px))}
@@ -2275,6 +2328,7 @@ html.ob-on{overflow:hidden}
     <div class="tiles" id="tiles"></div>
     <div class="map-veil"></div>
     <div class="radar" id="radar" aria-hidden="true"></div>
+    <div class="festa-confete" id="festa-confete" aria-hidden="true"></div>
     <div id="pins"></div>
     <p class="attr" id="attr">© OpenStreetMap</p>
     <div class="rd-hd"><button type="button" class="btn-voltar" id="rd-back" aria-label="Voltar"><svg class="dsi" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M15 20.6695C14.81 20.6695 14.62 20.5995 14.47 20.4495L7.95003 13.9295C6.89003 12.8695 6.89003 11.1295 7.95003 10.0695L14.47 3.54953C14.76 3.25953 15.24 3.25953 15.53 3.54953C15.82 3.83953 15.82 4.31953 15.53 4.60953L9.01003 11.1295C8.53003 11.6095 8.53003 12.3895 9.01003 12.8695L15.53 19.3895C15.82 19.6795 15.82 20.1595 15.53 20.4495C15.38 20.5895 15.19 20.6695 15 20.6695Z" fill="currentColor"/> </g></svg></button><button type="button" class="rd-cid" id="rd-cid" aria-label="Trocar cidade"><span class="tela-titulo" id="rd-cid-t">Radar</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="btn-voltar rd-busca" id="rd-busca" aria-label="Buscar rolês"><svg class="dsi" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M11.5 21.75C5.85 21.75 1.25 17.15 1.25 11.5C1.25 5.85 5.85 1.25 11.5 1.25C17.15 1.25 21.75 5.85 21.75 11.5C21.75 17.15 17.15 21.75 11.5 21.75ZM11.5 2.75C6.67 2.75 2.75 6.68 2.75 11.5C2.75 16.32 6.67 20.25 11.5 20.25C16.33 20.25 20.25 16.32 20.25 11.5C20.25 6.68 16.33 2.75 11.5 2.75Z" fill="currentColor"/> <path d="M21.9999 22.7499C21.8099 22.7499 21.6199 22.6799 21.4699 22.5299L19.4699 20.5299C19.1799 20.2399 19.1799 19.7599 19.4699 19.4699C19.7599 19.1799 20.2399 19.1799 20.5299 19.4699L22.5299 21.4699C22.8199 21.7599 22.8199 22.2399 22.5299 22.5299C22.3799 22.6799 22.1899 22.7499 21.9999 22.7499Z" fill="currentColor"/> </g></svg></button></div>
@@ -2299,6 +2353,8 @@ html.ob-on{overflow:hidden}
       <button class="ctl" id="zout" type="button" aria-label="Afastar o mapa"><svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
       <button class="ctl" id="locate" type="button" aria-label="Usar minha localização e centralizar"><svg class="ico ico-24" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
+    <!-- variante "festa": os rolês (ou lugares) mais a sua cara que estão no mapa, em cards por cima dele -->
+    <div class="festa-cards" id="festa-cards" role="list" aria-label="Mais a sua cara no mapa"></div>
   </header>
 
   <main class="content gutter" id="content">
@@ -2937,6 +2993,38 @@ function climaEmoji(c){var r=c.resumo;return c.tempestade?'⛈️':c.chuva?'🌧
 function climaCurto(c){var r=c.resumo;return c.tempestade?'Trovoadas':/chuvisco|garoa/i.test(r)?'Chuvisco':c.chuva?'Chuva':/encoberto/i.test(r)?'Encoberto':/muitas nuvens|nublado/i.test(r)?'Nublado':/nuvens/i.test(r)?'Poucas nuvens':'Tempo firme';}
 function climaIc(c,cor,t){return ic(c.tempestade?'raio':c.chuva?'chuva':/nuvens|encoberto|nublado/i.test(c.resumo)?'nuvem':'sol',cor,t||16);}
 
+
+/* ---------- Variante "festa" do radar (teste A/B do visual): mapa noturno roxo, confetes coloridos e,
+   por cima do mapa, cards com os rolês (ou lugares) mais a sua cara que aparecem nele. Liga/desliga no simulador ou com ?radar=festa ---------- */
+var FESTA_CORES=['#FACC15','#F97316','#22C55E','#EF4444','#E64AAF','#A78BFA'];
+(function(){var q=/[?&]radar=(festa|padrao)/.exec(location.search);if(q){try{localStorage.setItem('radar-visual',q[1]);}catch(e){}}
+  var v=null;try{v=localStorage.getItem('radar-visual');}catch(e){}if(v==='festa') document.documentElement.classList.add('rd-festa');})();
+function festaConfete(){var el=document.getElementById('festa-confete');if(!el||el.childNodes.length) return;var h='',seed=7;
+  var rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;};
+  for(var i=0;i<26;i++){var c=FESTA_CORES[i%FESTA_CORES.length],x=(rnd()*96+2).toFixed(1),y=(rnd()*70+16).toFixed(1),sz=Math.round(5+rnd()*rnd()*20),d=(rnd()*4).toFixed(2);
+    if(i%5===0){ // trilha de pontinhos subindo, como na referência
+      for(var k=0;k<5;k++) h+='<i class="cf p" style="left:'+(+x+(k%2?1.2:-1.2)*k*.4).toFixed(1)+'%;top:'+(+y-k*1.6).toFixed(1)+'%;width:'+Math.max(3,sz-k*3)+'px;height:'+Math.max(3,sz-k*3)+'px;background:'+c+';animation-delay:'+(+d+k*.2)+'s"></i>';}
+    else if(i%4===1) h+='<i class="cf fita" style="left:'+x+'%;top:'+y+'%;background:'+c+';transform:rotate('+Math.round(rnd()*180)+'deg);animation-delay:'+d+'s"></i>';
+    else h+='<i class="cf'+(sz>14?' g':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+sz+'px;height:'+sz+'px;background:'+c+';--cor:'+c+';animation-delay:'+d+'s"></i>';}
+  el.innerHTML=h;}
+function setVisualRadar(v){try{localStorage.setItem('radar-visual',v);}catch(e){}document.documentElement.classList.toggle('rd-festa',v==='festa');layout();render();}
+function renderFestaCards(b){var box=document.getElementById('festa-cards');if(!box) return;if(!festaOn()){box.innerHTML='';return;}festaConfete();b=b||lastB||buckets();
+  var noMapa=function(k){return !!pinEls[k];},itens;
+  if(state.modo==='locais') itens=(b.locais||locais()).filter(function(l){return noMapa(l.k);}).slice(0,8).map(function(l){return {tipo:'l',id:l.k,nome:l.name,img:l.img,sub:l.genre||l.tipo||'',on:!!FAV_LOCAIS[l.k],lat:l.lat,lng:l.lng};});
+  else itens=b.all.filter(function(e){return noMapa(e.venueKey);}).sort(byTop).slice(0,8).map(function(e){return {tipo:'e',id:e.id,nome:e.name,img:e.img,sub:quando(e.date),on:!!state.going[e.id],lat:e.lat,lng:e.lng};});
+  box.innerHTML=itens.map(function(x){var rota='https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lng;
+    return '<div class="fc" role="listitem"><button type="button" class="fc-abre" data-fc="'+x.tipo+':'+esc(x.id)+'"><img src="'+x.img+'" alt=""><span class="fc-nm">'+esc(x.nome)+'</span><span class="fc-sub">'+esc(x.sub)+'</span></button>'+
+      '<div class="fc-ac"><button type="button" class="fc-ib'+(x.on?' on':'')+'" data-fc-bora="'+x.tipo+':'+esc(x.id)+'" aria-pressed="'+x.on+'" aria-label="'+(x.tipo==='e'?(x.on?'Tirar da agenda: ':'Bora: '):(x.on?'Deixar de salvar ':'Salvar '))+esc(x.nome)+'">'+ic('heart',null,20)+'</button>'+
+      '<a class="fc-ib" href="'+rota+'" target="_blank" rel="noopener" data-fc-rota="'+x.tipo+':'+esc(x.id)+'" aria-label="Como chegar: '+esc(x.nome)+'">'+ic('route',null,20)+'</a></div></div>';}).join('');
+  box.hidden=!itens.length;
+  box.querySelectorAll('[data-fc]').forEach(function(bt){bt.onclick=function(ev){ev.stopPropagation();var p=bt.getAttribute('data-fc').split(':');if(p[0]==='e') openEvent(p[1]);else openVenuePage(p[1]);};});
+  box.querySelectorAll('[data-fc-bora]').forEach(function(bt){bt.onclick=function(ev){ev.stopPropagation();var p=bt.getAttribute('data-fc-bora').split(':');
+    if(p[0]==='e'){var e=findEvent(p[1]);if(!e) return;if(state.going[e.id]){delete state.going[e.id];persist();toast('Pode deixar, tiramos da sua agenda.');}else{addToAgenda(e);if(e.motor) Motor.trackUserInteraction(e.motor,'convert_action');}}
+    else{if(FAV_LOCAIS[p[1]]) delete FAV_LOCAIS[p[1]];else FAV_LOCAIS[p[1]]=1;try{localStorage.setItem('radar-fav-locais',JSON.stringify(FAV_LOCAIS));}catch(e){}toast(FAV_LOCAIS[p[1]]?'Salvamos o '+VENUES[p[1]].name+' nos seus lugares.':'Tiramos o '+VENUES[p[1]].name+' dos seus lugares.');}
+    render();};});
+  box.querySelectorAll('[data-fc-rota]').forEach(function(a){a.addEventListener('click',function(ev){ev.stopPropagation();var p=a.getAttribute('data-fc-rota').split(':');if(p[0]==='e') motorTrack(p[1],'convert_action');});});
+  ['pointerdown','mousedown','touchstart'].forEach(function(t){box.addEventListener(t,function(ev){ev.stopPropagation();},{passive:true});}); // arrastar os cards não arrasta o mapa
+}
 /* ---------- Motor de Recomendação Contextual e Híbrido (motor_recomendacao.js, embutido pelo build_app.py) ---------- */
 /* ==========================================================================
    Motor de Recomendação Contextual e Híbrido do Rolê Agora (protótipo, roda no navegador)
@@ -3274,6 +3362,7 @@ function abrirSimulador(){
     grupo('Dia','dayOfWeek',[['','Automático'],['wed','Quarta'],['fri','Sexta'],['sat','Sábado'],['sun','Domingo']],cc.dayOfWeek)+
     grupo('Distância máxima','maxDistanceKm',[['3','3 km'],['5','5 km'],['10','10 km'],['20','20 km']],String(ep.maxDistanceKm))+
     grupo('Orçamento','budgetTier',[['all','Todos'],['$','$'],['$$','$$'],['$$$','$$$']],ep.budgetTier)+
+    '<div class="sim-g"><p class="eyebrow">Visual do radar</p><div class="sim-chips"><button type="button" class="chip" data-sim-vis="padrao" aria-pressed="'+!festaOn()+'">Padrão</button><button type="button" class="chip" data-sim-vis="festa" aria-pressed="'+festaOn()+'">Festa</button></div></div>'+
     grupo('Você bebe?','bebe',[['','Automático'],['sim','Sim'],['nao','Não']],ep.bebe===true?'sim':ep.bebe===false?'nao':'')+
     '<div class="sim-g"><p class="eyebrow">Vantagens que você curte</p><div class="sim-chips">'+Motor.GATILHOS.map(function(g){return '<button type="button" class="chip" data-sim-gat="'+g+'" aria-pressed="'+(ep.advantageTriggers.indexOf(g)>=0)+'">'+MOTOR_GAT[g]+'</button>';}).join('')+'</div></div>'+
     '<div class="sim-g"><p class="eyebrow">O que o motor aprendeu</p>'+(top.length?'<ul class="sim-pesos">'+top.map(function(t){var k=t[0].split(':');return '<li><span>'+esc(k[0]==='vibe'?MOTOR_VIBE[k[1]]||k[1]:k[0]==='local'?(VENUES[k[1]]||{}).name||k[1]:k[0]==='genero'?k[1]:k[0]==='promo'?MOTOR_GAT[k[1]]||k[1]:k[1])+'</span><b>+'+String(t[1]).replace('.',',')+'</b></li>';}).join('')+'</ul>':'<p class="desc-sm muted">Nada ainda: abra rolês, toque em cardápios e vantagens.</p>')+
@@ -3283,6 +3372,7 @@ function abrirSimulador(){
   body.querySelectorAll('[data-sim]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-sim'),v=b.getAttribute('data-v');
     if(k==='maxDistanceKm') Motor.setPref(k,+v);else if(k==='budgetTier') Motor.setPref(k,v);else if(k==='bebe') Motor.setPref('bebe',v==='sim'?true:v==='nao'?false:null);else Motor.setContexto(k,v);aplicar();};});
   body.querySelectorAll('[data-sim-gat]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-sim-gat'),l=ep.advantageTriggers.slice(),i=l.indexOf(g);if(i>=0) l.splice(i,1);else l.push(g);Motor.setPref('advantageTriggers',l);aplicar();};});
+  body.querySelectorAll('[data-sim-vis]').forEach(function(b){b.onclick=function(){setVisualRadar(b.getAttribute('data-sim-vis'));abrirSimulador();};});
   var z=document.getElementById('sim-zerar');if(z) z.onclick=function(){Motor.zerar();aplicar();toast('Pronto, o motor esqueceu o que aprendeu.');};
 }
 document.addEventListener('click',function(ev){if(ev.target.closest('#motor-sim')) abrirSimulador();});
@@ -3684,7 +3774,7 @@ function renderMap(b){
   var w=mapEl.clientWidth,h=mapEl.clientHeight,vis=visH();
   mapEl.style.setProperty('--vis',vis+'px');mapEl.classList.toggle('low',vis<220);
   if(vis<140) return; // folha cobrindo o mapa: nada pra desenhar
-  var top=176,bottom=Math.max(top+120,vis-32),cx=w/2+view.px,cy=(top+bottom)/2+view.py;
+  var top=176,bottom=Math.max(top+120,vis-(festaOn()?268:32)),cx=w/2+view.px,cy=(top+bottom)/2+view.py;
   var R=Math.min(w*0.46,(bottom-top)/2+24);lastR=R;
   if(!radarEls){var r=document.getElementById('radar');r.innerHTML='<div class="area"></div><div class="sweep"></div><div class="pulse"></div><div class="pulse"></div><div class="pulse"></div>';radarEls=[].slice.call(r.children);}
   radarEls.forEach(function(el,i){var d=(i===0?R*2.2:R*2)+'px';el.style.left=cx+'px';el.style.top=cy+'px';el.style.width=d;el.style.height=d;});
@@ -3748,15 +3838,17 @@ function renderMap(b){
 }
 
 /* ---------- Mapa em destaque × resultados à vista ---------- */
-var PEEK=.72,OPEN=.45; // onde a folha começa: 72% da tela (mapa em destaque) ou 45% (resultados à vista)
+var PEEK=.72,OPEN=.45;
+function festaOn(){return document.documentElement.classList.contains('rd-festa');}
+function peek(){return festaOn()&&!wide()?Math.max(.6,(vh()-126)/vh()):PEEK;} // onde a folha começa: 72% da tela (mapa em destaque) ou 45% (resultados à vista)
 function vh(){return window.innerHeight||document.documentElement.clientHeight||800;}
 // telas largas (a partir de 1024 px): lista à esquerda, mapa inteiro à direita, sem folha subindo
 var wideMQ=window.matchMedia?window.matchMedia('(min-width:1024px)'):null;
 function wide(){return !!(wideMQ&&wideMQ.matches);}
 // altura do mapa que está à vista: até o topo da folha (celular) ou o mapa todo (tela larga)
 function visH(){var h=mapEl.clientHeight;return wide()?h:Math.max(0,Math.min(h,Math.round(contentEl.getBoundingClientRect().top)));}
-function layout(){var H=vh();mapEl.style.height=H+'px';contentEl.style.marginTop=wide()?'0':(Math.round(H*PEEK)-H)+'px';}
-function openY(){return Math.round(vh()*(PEEK-OPEN));}
+function layout(){var H=vh();mapEl.style.height=H+'px';contentEl.style.marginTop=wide()?'0':(Math.round(H*peek())-H)+'px';}
+function openY(){return Math.round(vh()*(peek()-OPEN));}
 function smooth(y){window.scrollTo({top:y,behavior:reduceMotion?'auto':'smooth'});}
 function toMap(){if(!wide()&&window.scrollY>2) smooth(0);}
 // durante a busca o mapa fica em destaque: nada puxa os resultados para cima até ela terminar
@@ -4142,7 +4234,7 @@ function renderTotal(b){var n=b.all.length,el=document.getElementById('total');
   var quando=whenText();quando=quando?quando+' ':'';
   var onde=quando+(state.q?'em '+esc(state.city.name):state.area?(state.area.label?'em '+esc(state.area.label):'nesta região do mapa'):'em '+esc(state.city.name));
   el.innerHTML=n?'<b>'+n+(n===1?' rolê encontrado':' rolês encontrados')+'</b> '+(state.q?'pra “'+esc(state.q)+'” ':'')+onde:'Nenhum rolê encontrado'+(state.q?' pra “'+esc(state.q)+'”':'')+' '+onde+(state.q?'':!state.area?(state.when?'. Tenta outra data.':''):state.when?'. Tenta outra data ou afaste o mapa.':'. Afaste o mapa pra ver mais.');}
-function render(){if(typeof syncBuscas==='function') syncBuscas();if(typeof homeOpen!=='undefined'&&homeOpen) setTimeout(renderHome,0);withScores();var b=buckets();b.locais=locais();renderCityChip();renderClimaChip();renderMap(b);renderModo(b);renderWhen();renderGenre();renderTotal(b);renderTop(b);renderRail(b);renderLists(b);renderLocais(b);renderAgendaFab();renderAgenda();checarNovos();motorObservar();motorFab();}
+function render(){if(typeof syncBuscas==='function') syncBuscas();if(typeof homeOpen!=='undefined'&&homeOpen) setTimeout(renderHome,0);withScores();var b=buckets();b.locais=locais();renderCityChip();renderClimaChip();renderMap(b);renderModo(b);renderWhen();renderGenre();renderTotal(b);renderTop(b);renderRail(b);renderLists(b);renderLocais(b);renderAgendaFab();renderAgenda();checarNovos();motorObservar();motorFab();renderFestaCards(b);}
 
 /* ---------- Agenda: rolês com "Bora", do que acontece antes para o que acontece depois ---------- */
 /* A agenda guarda um retrato de cada rolê, então sobrevive à troca de cidade */
