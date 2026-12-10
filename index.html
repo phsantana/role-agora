@@ -55,6 +55,8 @@ p,h1,h2,h3,h4{margin:0}
 [hidden]{display:none!important}
 .tiles{position:absolute;inset:0;overflow:hidden}
 .tiles canvas.rdm{position:absolute;will-change:transform}
+/* card "São a sua cara": título em no máximo 2 linhas, o resto vira reticências */
+.hero-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .tiles img{position:absolute;max-width:none;pointer-events:none;user-select:none}
 .attr{position:absolute;z-index:5;top:calc(var(--vis,440px) - 24px);transform:translateY(-100%);left:max(24px,env(safe-area-inset-left,0px));margin:0;font-size:12px;line-height:20px;color:var(--text-2);background:rgba(255,255,255,.8);padding:0 8px;border-radius:var(--r-pill)}
 .map-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 80%,rgba(255,255,255,.4) 100%)}
@@ -3890,7 +3892,7 @@ function heroCard(e,pos,total){
    '<div class="stamp yes" id="st-yes" aria-hidden="true">Bora!</div><div class="stamp no" id="st-no" aria-hidden="true">Vô não</div>'+
    '<div class="info"><div class="row"><div class="txt">'+
      '<div class="line">'+ic('note','#fff')+'<span>'+e.genre+'</span></div>'+
-     '<h3 class="h3">'+esc(e.name)+'</h3>'+
+     '<h3 class="h3 hero-t" title="'+esc(e.name)+'">'+esc(e.name)+'</h3>'+
      '<div class="line"><span>'+quando(d,true)+'</span></div>'+
      '<div class="line dist">'+ic('pin','#fff')+'<span>'+trajetoE(e)+'</span></div>'+
    '</div><div class="datebadge" aria-hidden="true"><span class="m">'+MES[d.getMonth()]+'</span><b>'+d.getDate()+'</b><span>'+SEM[d.getDay()]+'</span></div></div>'+
