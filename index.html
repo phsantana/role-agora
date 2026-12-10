@@ -2040,7 +2040,12 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .rd-cid:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .rd-cid .tela-titulo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rd-cid svg{flex:none}
-.map .clima-chip{top:calc(max(16px,env(safe-area-inset-top,0px)) + 72px);left:max(16px,env(safe-area-inset-left,0px))}
+.map .clima-chip{top:calc(max(16px,env(safe-area-inset-top,0px)) + 124px);left:max(16px,env(safe-area-inset-left,0px))}
+/* filtros no header do radar (referência "Nearby"): chips brancos com sombra, rolando de lado, sobre o mapa */
+.rd-hd{padding-bottom:84px}
+.map .rd-filtros{position:absolute;z-index:8;top:calc(max(16px,env(safe-area-inset-top,0px)) + 60px);left:0;right:0;margin:0;padding:6px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));scroll-padding:0 16px}
+.map .rd-filtros .fbtn{height:40px;padding:0 12px 0 16px;border:0;background:#FFFFFF;box-shadow:0 2px 8px rgba(23,23,23,.12),0 0 0 1px rgba(23,23,23,.04)}
+.map .rd-filtros .fbtn:hover{background:#FAFAFA}
 .map .suggest{top:calc(max(16px,env(safe-area-inset-top,0px)) + 64px)}
 /* ---------- Ilustrações do unDraw (cores do Rolê) e ícones IconSax do Huszár DS ---------- */
 .dsi{flex:none;display:block}
@@ -2273,6 +2278,12 @@ html.ob-on{overflow:hidden}
     <div id="pins"></div>
     <p class="attr" id="attr">© OpenStreetMap</p>
     <div class="rd-hd"><button type="button" class="btn-voltar" id="rd-back" aria-label="Voltar"><svg class="dsi" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M15 20.6695C14.81 20.6695 14.62 20.5995 14.47 20.4495L7.95003 13.9295C6.89003 12.8695 6.89003 11.1295 7.95003 10.0695L14.47 3.54953C14.76 3.25953 15.24 3.25953 15.53 3.54953C15.82 3.83953 15.82 4.31953 15.53 4.60953L9.01003 11.1295C8.53003 11.6095 8.53003 12.3895 9.01003 12.8695L15.53 19.3895C15.82 19.6795 15.82 20.1595 15.53 20.4495C15.38 20.5895 15.19 20.6695 15 20.6695Z" fill="currentColor"/> </g></svg></button><button type="button" class="rd-cid" id="rd-cid" aria-label="Trocar cidade"><span class="tela-titulo" id="rd-cid-t">Radar</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="btn-voltar rd-busca" id="rd-busca" aria-label="Buscar rolês"><svg class="dsi" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M11.5 21.75C5.85 21.75 1.25 17.15 1.25 11.5C1.25 5.85 5.85 1.25 11.5 1.25C17.15 1.25 21.75 5.85 21.75 11.5C21.75 17.15 17.15 21.75 11.5 21.75ZM11.5 2.75C6.67 2.75 2.75 6.68 2.75 11.5C2.75 16.32 6.67 20.25 11.5 20.25C16.33 20.25 20.25 16.32 20.25 11.5C20.25 6.68 16.33 2.75 11.5 2.75Z" fill="currentColor"/> <path d="M21.9999 22.7499C21.8099 22.7499 21.6199 22.6799 21.4699 22.5299L19.4699 20.5299C19.1799 20.2399 19.1799 19.7599 19.4699 19.4699C19.7599 19.1799 20.2399 19.1799 20.5299 19.4699L22.5299 21.4699C22.8199 21.7599 22.8199 22.2399 22.5299 22.5299C22.3799 22.6799 22.1899 22.7499 21.9999 22.7499Z" fill="currentColor"/> </g></svg></button></div>
+    <!-- filtros no header, logo abaixo da cidade, por cima do mapa -->
+    <div class="filtros rd-filtros" id="filtros" role="group" aria-label="Filtros">
+      <button type="button" class="fbtn" id="f-when" aria-haspopup="dialog" aria-expanded="false"></button>
+      <button type="button" class="fbtn" id="f-genre" aria-haspopup="dialog" aria-expanded="false"></button>
+      <button type="button" class="fbtn" id="f-modo" aria-haspopup="dialog" aria-expanded="false"></button>
+    </div>
     <label class="search" for="q">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <span class="sr">Buscar</span>
@@ -2297,11 +2308,6 @@ html.ob-on{overflow:hidden}
     <div id="city-msg" aria-live="polite"></div>
     <div id="geo-msg" aria-live="polite"></div>
 
-    <div class="filtros" id="filtros" role="group" aria-label="Filtros">
-      <button type="button" class="fbtn" id="f-when" aria-haspopup="dialog" aria-expanded="false"></button>
-      <button type="button" class="fbtn" id="f-genre" aria-haspopup="dialog" aria-expanded="false"></button>
-      <button type="button" class="fbtn" id="f-modo" aria-haspopup="dialog" aria-expanded="false"></button>
-    </div>
     <p class="sr" id="total" aria-live="polite"></p>
     <section class="section" id="sec-top" aria-labelledby="t-top">
       <div class="sec-head"><div><h2 class="h2" id="t-top">São a sua cara</h2><p class="desc-lg muted" id="top-sub">Rolês que você provavelmente vai adorar!</p></div></div>
@@ -3678,7 +3684,7 @@ function renderMap(b){
   var w=mapEl.clientWidth,h=mapEl.clientHeight,vis=visH();
   mapEl.style.setProperty('--vis',vis+'px');mapEl.classList.toggle('low',vis<220);
   if(vis<140) return; // folha cobrindo o mapa: nada pra desenhar
-  var top=128,bottom=Math.max(top+120,vis-32),cx=w/2+view.px,cy=(top+bottom)/2+view.py;
+  var top=176,bottom=Math.max(top+120,vis-32),cx=w/2+view.px,cy=(top+bottom)/2+view.py;
   var R=Math.min(w*0.46,(bottom-top)/2+24);lastR=R;
   if(!radarEls){var r=document.getElementById('radar');r.innerHTML='<div class="area"></div><div class="sweep"></div><div class="pulse"></div><div class="pulse"></div><div class="pulse"></div>';radarEls=[].slice.call(r.children);}
   radarEls.forEach(function(el,i){var d=(i===0?R*2.2:R*2)+'px';el.style.left=cx+'px';el.style.top=cy+'px';el.style.width=d;el.style.height=d;});
