@@ -181,6 +181,14 @@ p,h1,h2,h3,h4{margin:0}
 .pin .pk .b2{transform:translate(8px,1px) rotate(10deg)}
 .pin .tt,.pin .mais{max-width:128px;text-align:center;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
 .pin .tt{margin-top:6px;font:700 13px/1.2 var(--body);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pin.local .pk img.f{border-radius:50%} /* estabelecimento: lugar único, foto redonda; rolês seguem quadrados */
+.pin .sl{position:absolute;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:1000px;border:2px solid #fff;color:#fff;font:700 11px/1 var(--body);box-shadow:0 2px 4px rgba(23,23,23,.25)}
+.pin .sl svg{width:11px;height:11px;flex:none}
+.pin .sl-r{top:-6px;right:-8px;background:#D10A87} /* tem rolê: nota musical (e quantos) */
+.pin .sl-p{bottom:-4px;right:-8px;background:#2E7D32} /* tem promoção hoje */
+.pin.mini .sl{min-width:16px;height:16px;padding:0 3px;font-size:9px;border-width:1.5px}
+.pin.mini .sl svg{width:9px;height:9px}
+.pin.mini .sl-r{top:-5px;right:-7px}.pin.mini .sl-p{bottom:-3px;right:-7px}
 .pin.vazio{opacity:.55} /* local sem rolê: mais apagado */
 .pin.vazio:hover,.pin.vazio:focus-visible{opacity:1}
 .pin.mini{width:40px;z-index:3;transform:translate(-50%,-50%)}
@@ -3767,8 +3775,8 @@ function renderMap(b){
   var byVenue={};all.forEach(function(e){var k=e.venueKey;if(!byVenue[k]) byVenue[k]=[];byVenue[k].push(e);});
   // um marcador por local: no modo Rolês, com a capa do rolê mais compatível; no modo Locais, com o local e a compatibilidade pelo gênero
   var marks={};
-  if(state.modo==='locais') (b.locais||locais()).forEach(function(l){marks[l.k]={vazio:!l.roles.length,lat:l.lat,lng:l.lng,img:l.img,imgs:[l.img].concat(l.roles.slice(0,2).map(function(e){return e.img;})),titulo:l.name,mais:l.roles.length?plural(l.roles.length,'rolê','rolês'):'',aff:l.aff,label:dTxt(l)+(l.aff!=null?' • '+l.aff+'%':''),count:0,
-    hot:l.roles.some(quenteAgora),aria:l.name+(l.genre?', '+l.genre:'')+(l.aff!=null?', '+l.aff+'% compatível':'')+', '+dTxt(l)+' '+deVoce()+(l.roles.some(quenteAgora)?', bombando':'')};});
+  if(state.modo==='locais') (b.locais||locais()).forEach(function(l){var np=promosDoLocal(l.k).length;marks[l.k]={local:true,nRoles:l.roles.length,promo:np>0,vazio:!l.roles.length,lat:l.lat,lng:l.lng,img:l.img,imgs:[l.img],titulo:l.name,mais:l.roles.length?plural(l.roles.length,'rolê','rolês'):'',aff:l.aff,label:dTxt(l)+(l.aff!=null?' • '+l.aff+'%':''),count:0,
+    hot:l.roles.some(quenteAgora),aria:l.name+(l.genre?', '+l.genre:'')+(l.roles.length?', '+plural(l.roles.length,'rolê','rolês'):', sem rolê agendado')+(np?', com promoção hoje':'')+(l.aff!=null?', '+l.aff+'% compatível':'')+', '+dTxt(l)+' '+deVoce()+(l.roles.some(quenteAgora)?', bombando':'')};});
   else Object.keys(byVenue).forEach(function(k){var arr=byVenue[k].slice().sort(state.profile?byTop:byList),e=arr[0];
     marks[k]={ev:e.id,lat:e.lat,lng:e.lng,img:e.img,imgs:arr.slice(0,3).map(function(x){return x.img;}),titulo:e.name,mais:arr.length>1?'Ver mais '+(arr.length-1):'',aff:e.aff,label:dTxt(e)+(e.aff!=null?' • '+e.aff+'%':''),count:arr.length,hot:arr.some(quenteAgora),aria:VENUES[k].name+', '+arr.length+(arr.length>1?' rolês':' rolê')+', '+dTxt(e)+' '+deVoce()+(arr.some(quenteAgora)?', bombando':'')};});
   var baseKm=state.area?(state.area.baseKm||AREA_KM):autoR;lastBaseKm=baseKm;
@@ -3804,13 +3812,14 @@ function renderMap(b){
     var tier=e.aff==null?'mid':e.aff>=80?'hi':e.aff>=60?'mid':'low';
     var size=tier==='hi'?56:tier==='mid'?44:34;
     var ims=e.imgs&&e.imgs.length?e.imgs:[e.img],atras=ims.slice(1,3);
-    var inner='<span class="pk">'+atras.map(function(src,i){return '<img class="b b'+(i+1)+'" src="'+src+'" alt="">';}).reverse().join('')+'<img class="f" src="'+ims[0]+'" alt=""></span>'+
+    var selos=e.local?(e.nRoles?'<span class="sl sl-r">'+ic('note','#fff',11)+(e.nRoles>1?'<b>'+e.nRoles+'</b>':'')+'</span>':'')+(e.promo?'<span class="sl sl-p">%</span>':''):'';
+    var inner=e.local?'<span class="pk">'+'<img class="f" src="'+ims[0]+'" alt="">'+selos+'</span><span class="tt">'+esc(e.titulo||'')+'</span>'+(e.mais?'<span class="mais">'+e.mais+'</span>':''):'<span class="pk">'+atras.map(function(src,i){return '<img class="b b'+(i+1)+'" src="'+src+'" alt="">';}).reverse().join('')+'<img class="f" src="'+ims[0]+'" alt=""></span>'+
       '<span class="tt">'+esc(e.titulo||'')+'</span>'+(e.mais?'<span class="mais">'+e.mais+'</span>':'');
     var el=pinEls[k];
     if(!el){el=document.createElement('button');el.type='button';el.setAttribute('data-venue',k);el.className='pin '+tier+(scan.seen[k]?'':' in');pinEls[k]=el;pinsEl.appendChild(el);}
     scan.seen[k]=1;
     if(el._inner!==inner){el.innerHTML=inner;el._inner=inner;el.className='pin '+tier+(el.classList.contains('in')?' in':'');}
-    el.setAttribute('aria-label',e.aria);if(e.ev!=null) el.setAttribute('data-ev',e.ev);else el.removeAttribute('data-ev');el.classList.toggle('mini',!!pt.mini);el.classList.toggle('vazio',!!e.vazio);
+    el.setAttribute('aria-label',e.aria);if(e.ev!=null) el.setAttribute('data-ev',e.ev);else el.removeAttribute('data-ev');el.classList.toggle('mini',!!pt.mini);el.classList.toggle('vazio',!!e.vazio);el.classList.toggle('local',!!e.local);
     el.style.left=pt.x+'px';el.style.top=pt.y+'px';el.hidden=free&&pt.out;keep[k]=1;
   });
   Object.keys(pinEls).forEach(function(k){if(!keep[k]){pinEls[k].remove();delete pinEls[k];}});
