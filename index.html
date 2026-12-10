@@ -1332,7 +1332,7 @@ html.home-on.busca-home .navbar{z-index:15} /* a Home (z 19) cobre a navbar enqu
 .secreto b{font-size:16px;font-weight:600}
 .secreto small{font-size:12px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:4px}
 .cupom-code{margin:16px 0;padding:16px;border:2px dashed var(--action);border-radius:var(--r-xsm);background:var(--action-subtle);text-align:center;font:700 24px/1.3 var(--display);letter-spacing:.08em;color:var(--action)}
-.prot-note{margin-top:12px;font-size:12px;color:var(--text-2)}
+.prot-note{display:none} /* sem textos sobre o protótipo na interface */
 .home-vazio{color:var(--text-2);font-size:14px}
 html.home-on .navbar{z-index:20}
 html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
@@ -2266,7 +2266,6 @@ html.ob-on{overflow:hidden}
   <p class="ob-ou"><span id="lg-ou">ou entre com</span></p>
   <div class="lg-sociais"><button type="button" class="lg-social" id="lg-google" data-social="google" aria-label="Entrar com Google"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></button><button type="button" class="lg-social" data-social="facebook" aria-label="Entrar com Facebook"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 19v-6.1h2l.3-2.4h-2.3V9c0-.7.2-1.2 1.2-1.2h1.2V5.7a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.8h-2v2.4h2V19h2.4z" fill="#fff"/></svg></button><button type="button" class="lg-social" data-social="apple" aria-label="Entrar com Apple"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#171717" d="M16.4 12.6c0-2.4 2-3.5 2-3.6a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.2-2.6a4 4 0 0 1-2.4-3.6zM14.1 5.6a4 4 0 0 0 .9-2.9 4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3z"/></svg></button></div>
   <p class="lg-pe"><span id="lg-pe-t">Não tem conta?</span> <button type="button" class="lg-link" id="lg-criar">Cadastre-se</button></p>
-  <p class="lg-nota">Protótipo: nenhum dado sai do seu navegador.</p>
   </div>
 </div></section>
 <section class="ob" id="ob" role="dialog" aria-modal="true" aria-labelledby="ob-t1" hidden>
@@ -3680,7 +3679,7 @@ function setLocation(p){
   }).then(null,function(){
     // sem o navegador do app: em Prudente, usa os rolês da demonstração a partir de onde você está
     if(inP){loc.slug='presidente-prudente-sp';loadSeq++;useDemo();render();startScan();geoMsg('');}
-    else{ME.you=false;render();geoMsg('<div class="city-msg"><h3 class="h6">Achamos você fora de Presidente Prudente</h3><p class="desc-lg muted">Pra ver os rolês da sua cidade, abra no app Claude para desktop ou troque a cidade na busca.</p></div>');}
+    else{ME.you=false;render();geoMsg('');}
   });
   if(p.src==='gps') watchMe();
 }
@@ -3902,10 +3901,10 @@ function tasteBar(){document.getElementById('taste').innerHTML='';renderGenre();
 function onboarding(){
   return '<div class="empty"><div class="art" aria-hidden="true"><span class="note" style="left:20%;top:22%">'+ic('note','#D10A87',24)+'</span><span class="note" style="right:22%;top:58%">'+ic('note','#D10A87',20)+'</span><div class="disc">'+ic('spotify',null,56)+'</div></div>'+
   '<h3 class="h5">Bora achar os rolês com a sua cara?</h3>'+
-  '<p class="desc-lg muted">Conecte seu Spotify e a gente compara o que você ouve com a agenda de Presidente Prudente. Cada rolê ganha uma nota de compatibilidade.</p>'+
+  '<p class="desc-lg muted">Conecte seu Spotify e a gente compara o que você ouve com a agenda de '+esc(state.city.name)+'. Cada rolê ganha uma nota de compatibilidade.</p>'+
   '<button type="button" class="btn social block" id="connect">'+ic('spotify',null,24)+'Continuar com o Spotify</button>'+
   '<button type="button" class="btn ghost md block" id="pick">Escolher meus gêneros</button>'+
-  '<p class="desc-sm muted">Simulação: nenhum dado sai do seu navegador.</p></div>';
+  '</div>';
 }
 function heroCard(e,pos,total){
   var d=e.date,going=!!state.going[e.id];
@@ -3982,7 +3981,7 @@ function renderLists(b){
     var open=moreOpen[g[0]],shown=open?items:items.slice(0,LIST_PAGE),left=items.length-shown.length;
     inner+='<div class="group"'+(any?'':' style="margin-top:0"')+'><div class="sec-head"><h3 class="h6">'+g[0]+'</h3><span class="desc-sm muted">'+g[1]+'</span></div><div class="list">'+shown.map(function(e){return evHtml(e);}).join('')+'</div>'+
       (left>0?'<button type="button" class="btn secondary md more-btn" data-more="'+esc(g[0])+'">Ver +'+left+'</button>':'')+'</div>';any=true;});
-  if(!any) inner+='<p class="desc-lg muted">'+(state.q?'Nada rolando por aqui com essa busca. Que tal limpar a busca?':!b.all.length?(state.when?'Nenhum rolê nessa data. Tenta outra.':state.area?'Nenhum rolê nesta região. Afaste o mapa pra ver mais.':'Nenhum rolê rolando por aqui agora.'):'Os outros rolês já estão lá em cima.')+'</p>';
+  if(!any&&(state.q||!b.all.length)) inner+='<p class="desc-lg muted">'+(state.q?'Nada rolando por aqui com essa busca. Que tal limpar a busca?':!b.all.length?(state.when?'Nenhum rolê nessa data. Tenta outra.':state.area?'Nenhum rolê nesta região. Afaste o mapa pra ver mais.':'Nenhum rolê rolando por aqui agora.'):'')+'</p>';
   sec.innerHTML=inner;main.appendChild(sec);
   sec.querySelectorAll('[data-more]').forEach(function(btn){btn.onclick=function(){moreOpen[btn.getAttribute('data-more')]=true;renderLists(buckets());};});
 }
@@ -4460,7 +4459,7 @@ function openAvisos(){
 document.getElementById('bell').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();openAvisos();});
 document.getElementById('nav-agenda').onclick=openAgenda;
 document.getElementById('nav-radar').onclick=function(){var estava=homeOpen||agOpen||cpOpen;if(!estava){window.scrollTo({top:0,behavior:'smooth'});return;}comSlide(function(){if(agOpen) closeAgenda();if(cpOpen) closeCupons();closeHome();window.scrollTo({top:0});});};
-[].forEach.call(document.querySelectorAll('[data-nav]'),function(b){b.onclick=function(){if(b.dataset.nav==='Cupom'){openCupons();return;}toast(b.dataset.nav+' fica fora deste protótipo. Aqui é só o Radar.');};});
+[].forEach.call(document.querySelectorAll('[data-nav]'),function(b){b.onclick=function(){if(b.dataset.nav==='Cupom'){openCupons();return;}toast('Em breve.');};});
 
 /* ---------- Agenda automática ----------
    Monta agendas com os rolês 60%+ a sua cara dos próximos 14 dias, sem horário batendo:
@@ -4860,7 +4859,7 @@ function openCeuPrevia(){
   var opts='<button type="button" class="ceu-op auto" data-ceu="auto" aria-pressed="'+(cur==='auto')+'"><b>Agora</b><span>Hora e previsão de verdade</span></button>';
   ['manha','tarde','noite'].forEach(function(p){['sol','chuva','frio','tempestade'].forEach(function(tp){var k=p+'-'+tp;
     opts+='<button type="button" class="ceu-op ceu '+p+' '+tp+'" data-ceu="'+k+'" aria-pressed="'+(cur===k)+'"><b>'+CEU_P[p]+'</b><span>'+CEU_T[tp]+'</span></button>';});});
-  openSheet('<p class="eyebrow">Prévia do protótipo</p><h2 class="h4" id="sheet-title">Como o céu muda</h2><p class="body-sm muted">O cartão da busca segue a hora do dia e a previsão do INMET. Toque numa combinação pra ver.</p><div class="ceu-ops">'+opts+'</div>','Como o céu muda');
+  openSheet('<p class="eyebrow">Prévia</p><h2 class="h4" id="sheet-title">Como o céu muda</h2><p class="body-sm muted">O cartão da busca segue a hora do dia e a previsão do INMET. Toque numa combinação pra ver.</p><div class="ceu-ops">'+opts+'</div>','Como o céu muda');
   document.querySelectorAll('.ceu-ops [data-ceu]').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-ceu');CEU_FORCADO=v==='auto'?null:{p:v.split('-')[0],t:v.split('-')[1]};closeSheet();renderCeu();renderMomento(visible().slice().sort(function(a,b){return a.date-b.date;}));};});
 }
 document.getElementById('hc-tempo').onclick=openCeuPrevia;
@@ -5580,12 +5579,12 @@ function renderEvScreen(e){
   // cardápio e vantagem: clicar ensina o motor (+5); resgatar a vantagem é conversão (+10)
   evsEl.querySelectorAll('[data-mt-menu]').forEach(function(b){b.onclick=function(){var c=cardap[+b.getAttribute('data-mt-menu')];
     Motor.trackUserInteraction(rM,'click_menu_or_promo',c.tags.filter(function(t){return /^(cerveja|gin|drinks|vinho)$/.test(t);}).map(function(t){return 'bebida:'+t;}));
-    toast(c.nome+' por '+prBRL(c.preco)+' no '+e.venue+'. Cardápio de exemplo do protótipo.');};});
+    toast(c.nome+' por '+prBRL(c.preco)+' no '+e.venue+'.');};});
   var mp=evsEl.querySelector('[data-mt-promo]');if(mp) mp.onclick=function(){Motor.trackUserInteraction(rM,'click_menu_or_promo',['promo:'+pro.gatilho].concat(pro.bebida?['bebida:'+pro.bebida]:[]));
     openSheet('<p class="eyebrow">Vantagem do clube • '+esc(e.venue)+'</p><h2 class="h3" id="sheet-title">'+esc(pro.txt)+'</h2><p class="desc-lg muted">Mostre o código no balcão na noite do rolê.</p><button type="button" class="btn primary lg block" id="mt-resgatar">Resgatar vantagem</button><p class="prot-note">Exemplo gerado para o protótipo: a vantagem não vale de verdade.</p>',pro.txt);
     document.getElementById('mt-resgatar').onclick=function(){Motor.trackUserInteraction(rM,'convert_action',['promo:'+pro.gatilho]);closeSheet();toast('Vantagem resgatada: código RA'+(100+hash(e.id)%900)+'.');};};
   evsEl.querySelectorAll('[data-mt-af]').forEach(function(b){b.onclick=function(){var a=vit.itens[+b.getAttribute('data-mt-af')];Motor.trackUserInteraction(rM,'click_menu_or_promo');
-    toast(a.n+' por '+prBRL(a.p)+'. Link de afiliado de exemplo do protótipo.');};});
+    toast(a.n+' por '+prBRL(a.p)+'.');};});
   document.getElementById('evs-share').onclick=function(){
     var txt=e.name+' • '+quandoCompleto(d)+' • '+e.venue;
     if(navigator.share){navigator.share({title:e.name,text:txt,url:site}).catch(function(){});return;}
@@ -6092,7 +6091,7 @@ function renderVenuePage(k){
 // todo lugar que abre um local (pins, Home, modo Locais, promoções) leva pra página do estabelecimento
 function openVenue(k){openVenuePage(k);}
 function connectSpotify(){
-  openSheet('<h2 class="h3" id="sheet-title">Conectando ao Spotify</h2><p class="desc-lg muted">Lendo seus artistas e gêneros mais ouvidos...</p><div class="spin" role="progressbar" aria-label="Carregando"></div><p class="desc-sm muted">Simulação para o protótipo.</p>','Conectando ao Spotify');
+  openSheet('<h2 class="h3" id="sheet-title">Conectando ao Spotify</h2><p class="desc-lg muted">Lendo seus artistas e gêneros mais ouvidos...</p><div class="spin" role="progressbar" aria-label="Carregando"></div>','Conectando ao Spotify');
   setTimeout(function(){
     var w=SPOTIFY_MOCK.weights;
     body.innerHTML='<p class="eyebrow">Spotify conectado</p><h2 class="h3" id="sheet-title">Seu gosto, em números</h2><p class="desc-lg muted">Com base nos últimos 6 meses de músicas.</p>'+
@@ -6363,7 +6362,7 @@ function cityFail(code,c,url,err){
   if(code==='nohost'||code==='server_not_connected'||code==='capability_disabled'||code==='not_granted'||code==='capability_removed')
     msg='<h3 class="h6">Não deu pra usar sua localização agora</h3><p class="desc-lg muted">Continuamos em '+esc(back)+'. Dá pra trocar de cidade na busca.</p>';
   else if(code==='cancelled'||code==='not_in_manifest'||code==='approval_required'||code==='consent_required')
-    msg='<h3 class="h6">A busca em '+esc(c.name)+' precisa da sua permissão</h3><p class="desc-lg muted">Libere o navegador do Claude para este app e tente de novo. Enquanto isso, seguimos em '+esc(back)+'.</p><div class="row">'+retry+link+'</div>';
+    msg='<h3 class="h6">Não deu pra carregar '+esc(c.name)+'</h3><p class="desc-lg muted">Seus rolês em '+esc(back)+' continuam aqui. Tente de novo em instantes.</p><div class="row">'+retry+link+'</div>';
   else if(code==='notfound'||code==='empty') return; // cidade sem rolê na agenda: sem aviso, segue na cidade atual
   else
     msg='<h3 class="h6">Não deu pra carregar '+esc(c.name)+'</h3><p class="desc-lg muted">O site do Rolê Agora não respondeu agora. Seus rolês em '+esc(back)+' continuam aqui. Tente de novo em instantes.</p><div class="row">'+retry+link+'</div>';
