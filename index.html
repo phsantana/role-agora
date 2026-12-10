@@ -984,6 +984,7 @@ html.screen-open{overflow:hidden}
 .toast{position:fixed;z-index:30;left:50%;bottom:calc(124px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);opacity:0;transition:all .2s;background:var(--text);color:var(--inverse);border-radius:var(--r-pill);padding:12px 16px 12px 24px;font-size:14px;display:flex;gap:var(--s-sm);align-items:center;width:max-content;max-width:min(382px,calc(100% - 48px));pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;touch-action:none;cursor:grab}
 .toast.arrastando{transition:none;cursor:grabbing}
+#toast-msg{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere} /* aviso em no máximo 2 linhas */
 .screen-open .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .toast button{flex:none;white-space:nowrap;border:0;background:transparent;color:#F28CCE;font-weight:600;padding:4px 8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -4425,13 +4426,13 @@ function renderAgenda(dir){
   var vm=document.getElementById('ag-mais');if(vm) vm.onclick=function(){agRecsTodos[selK]=1;renderAgenda();};
   agBody.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var e=findEvent(b.getAttribute('data-add'));if(!e) return;addToAgenda(e);render();};});
   agBody.querySelectorAll('[data-desc]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-desc'),e=findEvent(id);state.dismissed[id]=1;persist();render();
-    toast('Beleza, tiramos '+(e?e.name:'esse rolê')+' das recomendações.',function(){delete state.dismissed[id];persist();render();});};});
+    toast('Beleza, tiramos '+(e?nomeCurto(e.name):'esse rolê')+' das recomendações.',function(){delete state.dismissed[id];persist();render();});};});
   agBody.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){var ids=b.getAttribute('data-rm').split(','),snaps={},nomes=agendaItems(true).filter(function(x){return ids.indexOf(x.id)>=0;}).map(function(x){return x.name;});
     ids.forEach(function(id){snaps[id]=state.going[id];delete state.going[id];});persist();render();
     toast('Tiramos '+nomes.join(' + ')+' da sua agenda.',function(){ids.forEach(function(id){state.going[id]=snaps[id];});persist();render();});};});
 }
 function snapshotGoing(e){state.going[e.id]={name:e.name,venue:e.venue,bairro:e.bairro,genre:e.genre,date:e.date.toISOString(),noTime:!!e.date.noTime,dist:e.dist,aff:e.aff,city:state.city.name,img:(e.img&&e.img.indexOf('data:image/svg')===0)?e.img:null};}
-function addToAgenda(e){snapshotGoing(e);persist();toast(comNome('Bora! '+e.name+' entrou na sua agenda.'),openAgenda,'Ver agenda');setTimeout(checarLembretes,4500);}
+function addToAgenda(e){snapshotGoing(e);persist();toast(comNome('Bora! '+nomeCurto(e.name)+' entrou na sua agenda.'),openAgenda,'Ver agenda');setTimeout(checarLembretes,4500);}
 
 /* ---------- Avisos: rolês novos no radar e lembrete 1h antes ----------
    Web push de verdade não roda dentro do artifact (precisa de service worker e servidor de push).
@@ -4605,7 +4606,7 @@ function flyOut(dir,cb){var card=document.getElementById('hero');if(!card){cb();
   card.parentNode.querySelectorAll('.peek').forEach(function(p){var i=+p.className.match(/p(\d)/)[1];p.classList.remove('p'+i);p.classList.add('p'+(i-1));});
   setTimeout(cb,300);}
 function act(a,e,swiped){
-  if(a==='no'){flyOut(-1,function(){state.dismissed[e.id]=1;persist();render();toast('Beleza, '+e.name+' foi pra Rolês que você pode gostar.',function(){delete state.dismissed[e.id];persist();render();});});}
+  if(a==='no'){flyOut(-1,function(){state.dismissed[e.id]=1;persist();render();toast('Beleza, '+nomeCurto(e.name)+' foi pra Rolês que você pode gostar.',function(){delete state.dismissed[e.id];persist();render();});});}
   else if(a==='go'){flyOut(1,function(){state.dismissed[e.id]=1;addToAgenda(e);render();});}
   else if(a==='undo-go'){delete state.going[e.id];persist();render();toast('Pode deixar, tiramos da sua agenda.');}
 }
@@ -5472,7 +5473,7 @@ function homeTiles(w,h,scale,elId,osm){
     else if(k==='karaoke'){useSearch(homeBuscaTopo);applyQuery('karaokê');closeHome();window.scrollTo({top:0});}
     else verTudo();});
   homeEl.addEventListener('click',function(ev){var f=ev.target.closest('[data-fav]');if(!f) return;ev.stopPropagation();var id=f.getAttribute('data-fav'),e=findEvent(id);
-    if(state.going[id]){var snap=state.going[id];delete state.going[id];persist();render();renderHome();toast('Tiramos '+(e?e.name:'o rolê')+' da sua agenda.',function(){state.going[id]=snap;persist();render();renderHome();});}
+    if(state.going[id]){var snap=state.going[id];delete state.going[id];persist();render();renderHome();toast('Tiramos '+(e?nomeCurto(e.name):'o rolê')+' da sua agenda.',function(){state.going[id]=snap;persist();render();renderHome();});}
     else if(e){addToAgenda(e);render();renderHome();}},true);
   var irRadar=function(){closeHome();window.scrollTo({top:0});};
   document.getElementById('home-map').onclick=function(ev){var b=ev.target.closest('[data-home-venue]');if(b){openVenue(b.getAttribute('data-home-venue'));return;}irRadar();};
@@ -6148,6 +6149,8 @@ function openGenres(){
 
 /* ---------- Toast ---------- */
 var tEl=document.getElementById('toast'),tMsg=document.getElementById('toast-msg'),tAct=document.getElementById('toast-act'),tTimer=null;
+// nome de rolê dentro de aviso: corta em palavra inteira e põe reticências, pra frase caber em 2 linhas
+function nomeCurto(t,n){n=n||18;t=String(t||'').trim();if(t.length<=n) return t;var c=t.slice(0,n+1).replace(/\s+\S*$/,'').replace(/[\s\-–•,]+$/,'');return (c.length>=8?c:t.slice(0,n))+'…';}
 function toast(msg,undo,label){tMsg.textContent=msg;tAct.hidden=!undo;tAct.textContent=label||'Desfazer';tAct.onclick=function(){tEl.classList.remove('show');if(undo) undo();};tEl.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(function(){tEl.classList.remove('show');},4200);}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.map-cred');if(!b) return;e.stopPropagation();e.preventDefault();var ab=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(ab));clearTimeout(b._t);if(ab) b._t=setTimeout(function(){b.setAttribute('aria-expanded','false');},4000);},true);
 // arrastar o aviso pra baixo tira ele da tela (sem esperar os 4 segundos); soltar antes do ponto volta ao lugar
