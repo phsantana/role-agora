@@ -656,6 +656,90 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 @keyframes cpm-pulsa{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(-3deg) scale(1.06)}}
 @keyframes cpm-card{0%{opacity:0;transform:translateY(40px) scale(.85) rotate(4deg)}100%{opacity:1;transform:none}}
 @keyframes cpm-folha{0%{transform:translateY(100%)}100%{transform:none}}
+/* ---------- Home: carrossel de destaques (missão + rolê no bolso) ---------- */
+.nh-cars{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px}
+.nh-cars::-webkit-scrollbar{display:none}
+.nh-cars>.nh-ms{flex:0 0 calc(100% - 28px);scroll-snap-align:start;box-sizing:border-box}
+.nh-cars-dots{display:flex;justify-content:center;gap:6px;margin-top:-28px}
+.nh-cars-dots i{width:6px;height:6px;border-radius:50%;background:#F9CFE8;transition:all .2s}
+.nh-cars-dots i.on{width:16px;border-radius:1000px;background:#D10A87}
+.nh-cars-dots+.nh-sec{margin-top:-16px}
+.nh-orc .in{width:auto;right:24px}
+.nh-orc .rod p{width:auto;flex:1}
+.orc-mini{display:flex;gap:6px;height:28px;align-items:center}
+.orc-mini span{padding:2px 10px;border-radius:1000px;background:#FEF3FA;color:#D10A87;font:600 12px/1.5 var(--body)}
+.nh-orc h2{padding-right:64px}
+.orc-il{position:absolute;right:14px;top:12px;width:72px;height:56px;object-fit:contain;pointer-events:none}
+.nh-orc:focus-visible{outline:2px solid #D10A87;outline-offset:2px}
+/* drawer do valor */
+.orc-form{display:flex;flex-direction:column;gap:12px;padding-top:var(--s-sm)}
+.orc-valor{margin:0;font:700 32px/1.2 var(--display);color:#171717}
+.orc-form input[type=range]{--p:21%;-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer}
+.orc-form input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:1000px;background:linear-gradient(90deg,#D10A87 var(--p),#E5E5E5 var(--p))}
+.orc-form input[type=range]::-moz-range-track{height:6px;border-radius:1000px;background:linear-gradient(90deg,#D10A87 var(--p),#E5E5E5 var(--p))}
+.orc-form input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid #D10A87;box-shadow:0 2px 6px rgba(23,23,23,.2)}
+.orc-form input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #D10A87}
+.orc-rapido{display:flex;gap:8px}
+.orc-rapido button{flex:1;height:40px;border:1px solid #E5E5E5;border-radius:1000px;background:#fff;font:600 14px/1 var(--body);color:#171717;cursor:pointer}
+.orc-rapido button.on{border-color:#D10A87;background:#FEF3FA;color:#D10A87}
+.orc-lbl{margin:8px 0 0;font:600 14px/1.5 var(--body);color:#171717}
+.orc-seg{display:flex;gap:8px}
+.orc-seg button{flex:1;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:12px 16px;border:1.5px solid #E5E5E5;border-radius:20px;background:#fff;text-align:left;cursor:pointer;font:inherit}
+.orc-seg b{font:600 14px/1.4 var(--body);color:#171717}
+.orc-seg small{font:400 12px/1.4 var(--body);color:#737373}
+.orc-seg button[aria-checked=true]{border-color:#D10A87;background:#FEF3FA}
+.orc-seg button[aria-checked=true] b{color:#D10A87}
+.orc-form .btn{margin-top:8px}
+/* tela de resultados (referência: cabeçalho colorido, carrossel de cards grandes e detalhes embaixo) */
+.orc{background:#fff;overflow-y:auto;overscroll-behavior:contain}
+.orc-hd{flex:none;position:relative;padding-bottom:132px;color:#fff;background:linear-gradient(160deg,#E64AAF 0%,#D10A87 55%,#B00973 100%);border-radius:0 0 40px 40px}
+.orc-hd .rt-ib{background:rgba(255,255,255,.18)}
+.orc-t{margin:20px 24px 0;font:700 28px/1.2 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.orc-s{margin:8px 24px 0;font:400 16px/1.5 var(--body);color:rgba(255,255,255,.92)}
+.orc-s b{color:#FFC83D;font-weight:700}
+.orc-modo{display:flex;gap:4px;margin:16px 24px 0;padding:4px;border-radius:1000px;background:rgba(255,255,255,.18);width:max-content}
+.orc-modo button{height:32px;padding:0 14px;border:0;border-radius:1000px;background:transparent;color:#fff;font:600 13px/1 var(--body);cursor:pointer}
+.orc-modo button[aria-selected=true]{background:#fff;color:#D10A87}
+.orc-car{flex:none;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:-116px;padding:8px calc(50% - 130px) 16px;position:relative;z-index:1}
+.orc-car::-webkit-scrollbar{display:none}
+.orc-card{flex:0 0 260px;height:340px;position:relative;scroll-snap-align:center;border:0;padding:0;border-radius:28px;overflow:hidden;background:#F5F5F5;box-shadow:0 12px 28px rgba(23,23,23,.22);cursor:pointer;text-align:left;font:inherit}
+.orc-fotos{position:absolute;inset:0;display:grid;gap:2px}
+.orc-fotos.n2{grid-template-columns:1fr 1fr}.orc-fotos.n3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.orc-fotos.n3 img:first-child{grid-row:span 2}
+.orc-fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.orc-tot{position:absolute;top:14px;right:14px;padding:4px 12px;border-radius:1000px;background:#fff;color:#D10A87;font:700 14px/1.5 var(--body);box-shadow:0 2px 8px rgba(23,23,23,.18)}
+.orc-info{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:20px;background:#fff;box-shadow:0 4px 14px rgba(23,23,23,.12)}
+.orc-top{font:600 12px/1.5 var(--body);color:#E5A100;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orc-nm{font:700 16px/1.3 var(--display);color:#171717;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.orc-on{display:flex;align-items:center;gap:4px;font:400 12px/1.5 var(--body);color:#737373}
+.orc-dots{display:flex;justify-content:center;gap:6px;min-height:6px}
+.orc-dots i{width:6px;height:6px;border-radius:50%;background:#F9CFE8;transition:all .2s}
+.orc-dots i.on{width:16px;border-radius:1000px;background:#D10A87}
+.orc-det{padding:16px 24px max(24px,env(safe-area-inset-bottom,0px))}
+.orc-resumo{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:#FEF3FA}
+.orc-resumo>div:first-child{display:flex;align-items:baseline;justify-content:space-between}
+.orc-resumo small{font:400 12px/1.5 var(--body);color:#525252}
+.orc-resumo b{font:700 22px/1.2 var(--display);color:#D10A87}
+.orc-barra{height:6px;border-radius:1000px;background:#F9CFE8;overflow:hidden}
+.orc-barra span{display:block;height:100%;border-radius:inherit;background:#D10A87;transition:width .4s ease}
+.orc-lista{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column}
+.orc-li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0F0F0}
+.orc-th{flex:none;width:48px;height:48px;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.orc-th img{width:80%;height:80%;object-fit:contain}.orc-th img.f{width:100%;height:100%;object-fit:cover}
+.orc-ico{flex:none;width:48px;height:48px;border-radius:14px;background:#F5F5F5;color:#525252;display:grid;place-items:center}
+.orc-li.cp .orc-ico{background:#E9F5E7}
+.orc-li.cp .orc-pr{color:#2E7D32}
+.orc-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.orc-tx b{font:600 14px/1.4 var(--body);color:#171717;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.orc-tx small{font:400 12px/1.5 var(--body);color:#737373}
+.orc-pr{flex:none;font:600 14px/1.4 var(--body);color:#171717}
+.orc-parada{display:flex;flex-direction:column;padding:16px 0 4px}
+.orc-parada span{display:flex;align-items:center;gap:8px;font:700 16px/1.3 var(--display);color:#171717}
+.orc-parada i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#D10A87;color:#fff;font:700 12px/1 var(--body);font-style:normal}
+.orc-parada small{font:400 12px/1.5 var(--body);color:#E5A100}
+.orc-acoes{display:flex;gap:8px;margin-top:20px}
+.orc-acoes .btn{flex:1;min-width:0}
+@media (prefers-reduced-motion:no-preference){.orc.on .orc-card{animation:sobe-pop .6s cubic-bezier(.34,1.56,.64,1) .15s both}.orc.on .orc-det{animation:sobe .5s cubic-bezier(.2,.8,.2,1) .3s both}}
 .rt-av{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
 .rt-av label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;line-height:1.5}
 .rt-av input{width:20px;height:20px;accent-color:#D10A87}
@@ -2414,10 +2498,17 @@ html.ob-on{overflow:hidden}
       </div>
     </div>
     <div class="nh-body">
+      <div class="nh-cars" id="nh-cars" aria-label="Destaques">
       <div class="nh-ms" id="nh-ms"><div class="in"><div><span class="ate" id="nh-ms-ate"></span><h2>Missão da semana</h2></div>
         <div class="nh-prog" id="nh-prog" role="img"></div>
         <div class="rod"><p>Complete missões e ganhe seu drink favorito.</p><button type="button" class="nh-go" aria-label="Ver missões"><span class="nh-ic" style="width:16px;height:16px" aria-hidden="true"><span style="inset:0"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJEaXJlY2lvbmFpcy9zZXRhLWRpYWdvbmFsLWRpcmVpdGEtY2ltYSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMS4zMjg3IDMuOTYyMjZMMy41MTc1IDExLjc3MzVMNC4yMjQ2MSAxMi40ODA1TDEyLjAzNTggNC42NjkzN0wxMS4zMjg3IDMuOTYyMjZaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMi4yNjY3IDEwLjQ3OTdIMTEuMjY2N1Y0LjczMzA3SDUuNTIwMDJWMy43MzMwN0gxMi4yNjY3VjEwLjQ3OTdaIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></span></span></button></div></div>
         <span class="nh-presente" aria-hidden="true"><span style="inset:32.87% 8.39% 44.2% 74.3%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjU2Ljc2NDgiIGhlaWdodD0iNDEuNTAxNCIgdmlld0JveD0iMCAwIDU2Ljc2NDggNDEuNTAxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTUyLjI5NDMgNDEuNTAxNEg0LjQ3MDU3QzMuMjg1MyA0MS41MDAxIDIuMTQ4OTcgNDEuMDI5MiAxLjMxMDg2IDQwLjE5MjJDMC40NzI3NTEgMzkuMzU1MSAwLjAwMTMxMTM4IDM4LjIyMDIgMCAzNy4wMzY0VjQuNDY0OTdDMC4wMDEzMTEzOCAzLjI4MTE5IDAuNDcyNzUxIDIuMTQ2MjcgMS4zMTA4NiAxLjMwOTIxQzIuMTQ4OTcgMC40NzIxNDYgMy4yODUzIDAuMDAxMzA5NzQgNC40NzA1NyAwSDUyLjI5NDNDNTMuNDc5NSAwLjAwMTMwOTc0IDU0LjYxNTkgMC40NzIxNDYgNTUuNDU0IDEuMzA5MjFDNTYuMjkyMSAyLjE0NjI3IDU2Ljc2MzUgMy4yODExOSA1Ni43NjQ4IDQuNDY0OTdWMzcuMDM2NEM1Ni43NjM0IDM4LjIyMDEgNTYuMjkyIDM5LjM1NSA1NS40NTM5IDQwLjE5MkM1NC42MTU4IDQxLjAyOTEgNTMuNDc5NSA0MS41IDUyLjI5NDMgNDEuNTAxNFoiIGZpbGw9IiNGOUMzRTYiLz4KPC9zdmc+Cg==" alt=""></span><span style="inset:14.92% 9.07% 73.04% 82.43%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3Ljg1OSIgaGVpZ2h0PSIyMS44MDM3IiB2aWV3Qm94PSIwIDAgMjcuODU5IDIxLjgwMzciIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDE0LjM3NjhDMCAxNC4zNzY4IDE4LjM5NTkgLTguMTQ0NzMgMjMuMzkzMyAzLjE4ODRDMjguMzkwNyAxNC41MjE1IDI3Ljg0MTEgMTguNjU0NiAyNy44NDExIDE4LjY1NDZDMjcuODQxMSAxOC42NTQ2IDEyLjEzMDEgMjQuMTQyNiAxLjE1MzE0IDIwLjYyODlMMCAxNC4zNzY4WiIgZmlsbD0iI0UxMTQxMCIvPgo8L3N2Zz4K" alt=""></span><span style="inset:14.92% 16.86% 73.04% 74.64%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3Ljg1OTQiIGhlaWdodD0iMjEuODAzNyIgdmlld0JveD0iMCAwIDI3Ljg1OTQgMjEuODAzNyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTI3Ljg1OTQgMTQuMzc2OEMyNy44NTk0IDE0LjM3NjggOS40NjM0OSAtOC4xNDQ3MyA0LjQ2NjA5IDMuMTg4NEMtMC41MzEyOTkgMTQuNTIxNSAwLjAxNzgyNTEgMTguNjU0NiAwLjAxNzgyNTEgMTguNjU0NkMwLjAxNzgyNTEgMTguNjU0NiAxNS43Mjg4IDI0LjE0MjYgMjYuNzA1OCAyMC42Mjg5TDI3Ljg1OTQgMTQuMzc2OFoiIGZpbGw9IiNFMTE0MTAiLz4KPC9zdmc+Cg==" alt=""></span><span style="inset:26.73% 7.32% 62.73% 73.17%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjY0IiBoZWlnaHQ9IjE5LjA4MzMiIHZpZXdCb3g9IjAgMCA2NCAxOS4wODMzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNNTkuNTI5NCAxOS4wODMzSDQuNDcwNTdDMy4yODUzIDE5LjA4MiAyLjE0ODk3IDE4LjYxMTIgMS4zMTA4NiAxNy43NzQxQzAuNDcyNzUxIDE2LjkzNzEgMC4wMDEzMTEzOCAxNS44MDIxIDAgMTQuNjE4NFY0LjQ2NDk2QzAuMDAxMzExMzggMy4yODExOCAwLjQ3Mjc1MSAyLjE0NjI2IDEuMzEwODYgMS4zMDkyQzIuMTQ4OTcgMC40NzIxNCAzLjI4NTMgMC4wMDEzMDk3NCA0LjQ3MDU3IDBINTkuNTI5NEM2MC43MTQ3IDAuMDAxMzA5NzQgNjEuODUxMSAwLjQ3MjE0IDYyLjY4OTIgMS4zMDkyQzYzLjUyNzMgMi4xNDYyNiA2My45OTg3IDMuMjgxMTggNjQgNC40NjQ5NlYxNC42MTg0QzYzLjk5ODcgMTUuODAyMSA2My41MjczIDE2LjkzNzEgNjIuNjg5MiAxNy43NzQxQzYxLjg1MTEgMTguNjExMiA2MC43MTQ3IDE5LjA4MiA1OS41Mjk0IDE5LjA4MzNaIiBmaWxsPSIjRjlDM0U2Ii8+Cjwvc3ZnPgo=" alt=""></span><span style="inset:26.32% 15.46% 44.3% 81.03%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExLjUwMTQiIGhlaWdodD0iNTMuMTczOSIgdmlld0JveD0iMCAwIDExLjUwMTQgNTMuMTczOSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTExLjUwMTQgMEgwVjUzLjE3MzlIMTEuNTAxNFYwWiIgZmlsbD0iI0UxMTQxMCIvPgo8L3N2Zz4K" alt=""></span></span></div>
+      <div class="nh-ms nh-orc" id="nh-orc" role="button" tabindex="0" aria-label="Rolê no bolso: diga quanto quer gastar e a gente monta seu rolê"><div class="in"><div><span class="ate">Rolê no bolso</span><h2>Quanto quer gastar?</h2></div>
+        <div class="orc-mini" aria-hidden="true"><span>R$ 50</span><span>R$ 80</span><span>R$ 120</span></div>
+        <div class="rod"><p>Diga o valor e a gente monta tudo: lugar, pedido e até o Uber.</p><span class="nh-go" aria-hidden="true"><span class="nh-ic" style="width:16px;height:16px"><span style="inset:0"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJEaXJlY2lvbmFpcy9zZXRhLWRpYWdvbmFsLWRpcmVpdGEtY2ltYSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMS4zMjg3IDMuOTYyMjZMMy41MTc1IDExLjc3MzVMNC4yMjQ2MSAxMi40ODA1TDEyLjAzNTggNC42NjkzN0wxMS4zMjg3IDMuOTYyMjZaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMi4yNjY3IDEwLjQ3OTdIMTEuMjY2N1Y0LjczMzA3SDUuNTIwMDJWMy43MzMwN0gxMi4yNjY3VjEwLjQ3OTdaIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></span></span></span></div></div>
+        <img class="orc-il" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MTMuMDM5IiBoZWlnaHQ9IjY0NC42IiB2aWV3Qm94PSIwIDAgODEzLjAzOSA2NDQuNiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwNC40MiAtMjAxLjA4NCkiPjxwYXRoIGQ9Ik0xNzQuNDQ3LDc1LjQ4NGE2Ni4zNzksNjYuMzc5LDAsMSwxLDg2LjI2Niw2My4zNDRsLTkuOSw3Ljk3NCwxNy43NjcsNjIuMTg1LTIwLjcsMTQuNjQ2LTY1LjQxNy01NC41MTRzMTQuMTMyLTE4LDIxLjcxMS0zOC4zYTY2LjMwNyw2Ni4zMDcsMCwwLDEtMjkuNzI4LTU1LjMzOFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNC40MiAyMzQuMzE2KSIgZmlsbD0iIzlmNjE2YSIvPjxwYXRoIGQ9Ik00NzAuOTg5LDI0NS41NTYsNDIzLjQzMSw0MTAuODIxbC00OC4wOTUtMzMuMzc5LDU2LjY3Ni0xNDQuMTkxYy00Ljk0My05LjE1NC02LjE3MS0yMS4xODUtMi40MTctMzMuMDc4LDYuNTY5LTIwLjgwOSwyNS44NTUtMzMuMjcxLDQzLjA3Ni0yNy44MzVzMjUuODU3LDI2LjcxMiwxOS4yODgsNDcuNTIxYy0zLjc1NCwxMS44OTMtMTEuNjY4LDIxLjAzOC0yMC45NywyNS43WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA0LjQyIDIzNC4zMTYpIiBmaWxsPSIjOWY2MTZhIi8+PHJlY3Qgd2lkdGg9IjE3MS41NTIiIGhlaWdodD0iMTk5LjgwNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzQ1LjEzOCA1NDUuMTI4KSIgZmlsbD0iIzlmNjE2YSIvPjxwYXRoIGQ9Ik0xMzAuMTg2LDQzNS42MDgsOTEuMjc0LDU1My44NDlsLTIuMzE4LDU2LjUzNkgzNzYuNjY1TDMyMS4xNzcsNDM1LjYwOFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNC40MiAyMzQuMzE2KSIgZmlsbD0iIzA5MDgxNCIvPjxwYXRoIGQ9Ik00MzEuOTQ4LDYxMS4zNjdIMzIuNTExYTIuNTM5LDIuNTM5LDAsMCwxLDAtNS4wMjNINDMxLjk0OGEyLjUzMywyLjUzMywwLDAsMSwwLDUuMDIzWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA0LjQyIDIzNC4zMTYpIiBmaWxsPSIjY2NjIi8+PHBhdGggZD0iTTE5OC4zLDE1MS40ODRsLTQwLjc4MSw5My4xMyw0LjAzNSwxNjAuMDU5SDI5OS4zODlsNC4zMjctMTY5LjgzNC01MS4xNzItNzguODc0WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA0LjQyIDIzNC4zMTYpIiBmaWxsPSIjRDEwQTg3Ii8+PHBhdGggZD0iTTExNi4zNzEsMTg4LjU0M3MtMTEuOTM5LDM0Mi40NzEtNDQsMzk4Ljk4N2MwLDAsNDQuMyw3LjcyLDU1LjU3LTguMjQ3czU0LjcyNy0xMjIuMjcxLDU1LjItMTQ1LjgxMywxNC4wODYtMjgyLjEsMTQuMDg2LTI4Mi4xbC04MC44NTgsMzcuMTczWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA0LjQyIDIzNC4zMTYpIiBmaWxsPSIjZTZlNmU2Ii8+PHBhdGggZD0iTTI0OC45NDQsMTY1LjM3N2wzLjYtOS40MTEsOTEuNDA3LDM2LjNTMzM5LjY4Niw1MzQuNTE0LDM3Ni42OSw1NjkuMWMwLDAtNjEuODItMi45NDktNjMuODczLTQuMzY1cy00Ni45MzQtMTc4LjM5Mi00Ni45MzQtMTc4LjM5MiwyMS4zOTUtODEuOTg2LDIzLjA0Ni0xMTYuOTkzLTM5Ljk4Ni0xMDMuOTctMzkuOTg2LTEwMy45N1oiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNC40MiAyMzQuMzE2KSIgZmlsbD0iI2U2ZTZlNiIvPjxwYXRoIGQ9Ik0zMjAuNzU4LDE5OC45NTZsMjMuMTkzLTYuNjkxLDUzLjMyOSwxMDgsMjIuODU1LTU5LjE1NUw0NzYuNiwyNTcuMjQ3cy0yNS42NjYsMTY2LjU2Mi02NC40NjksMTU3LjYtOTEuMzc1LTEwMC40MjgtOTEuMzc1LTEwMC40MjhWMTk4Ljk1NloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNC40MiAyMzQuMzE2KSIgZmlsbD0iI2U2ZTZlNiIvPjxwYXRoIGQ9Ik05Mi4xMyw1MjguNzc1LDE0LjMsNDE1LjYyN2wzNS43ODEtMzEuNDgsNzMuMTM5LDEyMy4xNDZjOS40ODYsMS41ODIsMTguOTY3LDcuNTA4LDI1LjUyMiwxNi45OTMsMTEuNDY4LDE2LjYsOS42MzEsMzcuNzQ0LTQuMSw0Ny4yMzVTMTEwLjQ2OCw1NzUuMjUzLDk5LDU1OC42NTdjLTYuNTU0LTkuNDg1LTguNzQ0LTIwLjQ0OS02Ljg3LTI5Ljg4MloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNC40MiAyMzQuMzE2KSIgZmlsbD0iIzlmNjE2YSIvPjxwYXRoIGQ9Ik0xMzAuMTg2LDE5OC4wOTFsLTEzLjgxNS05LjU0OUwzLjM2MSw0MDJzLTkuMTczLDEyLjg3MiwyLjc5MiwzMy42MTFTNzkuNTQ1LDUxOS44Niw3OS41NDUsNTE5Ljg2bDQ4LjQtMjcuMzM3LTQ5LjMtOTEuODcsNDYuNDY2LTgwLjM3NCw1LjA3MS0xMjIuMTg3WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA0LjQyIDIzNC4zMTYpIiBmaWxsPSIjZTZlNmU2Ii8+PHBhdGggZD0iTTM2MS40MzEsMTkuNDgzYzE0Ljg0NCw1LjIxNiwyMy4zMzcsOC4yLDMxLjExOCwxNS43LDEzLjE0MSwxMi42NjEsMTUuMzExLDI5LjU4LDE3LjMyNSw0NS4zLDEuNTc3LDEyLjMsMy42MTYsMjguMi0zLjYsNDYuMzY4LTIuNDU4LDYuMi0xNC4zODIsMzMuODIyLTM3LjIsMzcuMzEyLTQuNDgxLjY4Ni0xNSwuODY1LTExLjk3LTEuMzc0LDI4LjA2Ny0yMC43Miw0MC4wNDUtMzMuMjI5LDM5LjA2NC02NS4xNjQtLjYxMS0xOS44NDQtMzAuOTMxLTQxLjI2Ny00OC45MzMtNDUuMTE3YTMwLjY2MSwzMC42NjEsMCwwLDAtMjQuOTExLDUuOGMtMTUuMTMxLDEyLjQyMi0xNC40ODcsNjMuNzktMzAuNDQzLDc0LjUyNy02LjU2Miw0LjQxNy0yLjE5MS0yNi42Ny02LjgxMy0yMS42MjktOS4xMjIsOS45NDYtMy4yNzIsMjUuMTY4LTEuNjMxLDMwLjk3OSw3Ljc3NiwyNy41MTgsMTUuOTIyLDcuMTY4LDIzLjUwOSwzMC42NjYsNC4wODQsMTIuNjMzLTMxLjk0MSwyNS43NTktNTAuOTUyLDI5LjM0LTE4Ljc0MywzLjUzMS0yNi44MjIsMTMuNzUyLTE2Ljk3NCw1LjU2Ni0yNi40OTQtMTEuMTE5LDI4LjYtNDYuNjI3LDMxLjA3NS01Ni42OTEsMy41MzktMTQuMzgyLTExLjE1Ni0yMC41MTQtMTQuMS00My4yLTIuMDEzLTE1LjUxNC0zLjQyOC0zNy43LDIuMDU0LTUxLjkyNSw1LjE3Mi0xMy40MzEsOS42NjQtMjUuMDg4LDIxLjQxNi0zNS42NTlDMjgyLjI5NCwxNy43NDcsMzA1LjA3OS40ODksMzI5LjI0LDBjMTEuMTIzLS4yMjMsMTkuMywxNC45NDEsMzIuMTkyLDE5LjQ3NGgwWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEzLjc3OSAyMDEuMDg4KSIgZmlsbD0iIzA5MDgxNCIvPjxwYXRoIGQ9Ik01NjIuMzE2LDU0Mi4yYy0uMTI2LDAtLjI1MiwwLS4zOC0uMDA5YTkuMDUxLDkuMDUxLDAsMCwxLTcuNDI5LTUuMDI1LDExOC43MzIsMTE4LjczMiwwLDAsMC0yMS45NzEtMjguM2MtNS4xNTYtNC45LTEwLjU0NC05LjQ1OS0xNS43NTUtMTMuODY3LTEzLjQ0Mi0xMS4zNjctMjYuMS0yMi4wNzMtMzMuMTI5LTM2Ljg2Ni0xNS4zMjEtMzIuMjU3LDIuNzIyLTc3LjE4NSwyOC41LTk3LjMzNCwyOC45MTItMjIuNiw2Ni45NC0yNi4xNDMsMTAzLjcyOS0yNi42MDdxNS43MzUtLjA3MiwxMS40NzctLjA3MmgwYTkyNS42MjQsOTI1LjYyNCwwLDAsMSwxOTcuNjIxLDIxLjQ5YzIxLjY3Nyw0Ljc1Niw0NC4zNjgsMTAuNTgzLDYyLjYsMjQuNzI0LDE4LjEyNiwxNC4wNTcsMjkuMTQzLDM2LjE5MywyOC4wNjgsNTYuNC0xLjU2OSwyOS40OTMtMjcuODU4LDUxLjUzMS01MS44LDU3LjI5Mi0yMi44MTcsNS40ODctNDYuNTIsMS43NzktNzEuNjE0LTIuMTQ4LTUuNTQtLjg2Ni0xMS4yNjgtMS43NjMtMTYuOTMyLTIuNTQyLTYxLjU2LTguNDYyLTE3Ny4yLDE3LjYyMS0xODIuMSwxOC43MzVsLTQuODU0LDEuMTA1TDU2OS41MTksNTM4YTguNjIxLDguNjIxLDAsMCwxLTcuMiw0LjIwOFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwMS43NDEgLTEyMy44MTUpIiBmaWxsPSIjRDEwQTg3Ii8+PHBhdGggZD0iTTc3LjM1NC0xNC43NzZhMTguNjkxLDE4LjY5MSwwLDAsMS05LjI3OC0yLjI4MywxNi41MDgsMTYuNTA4LDAsMCwxLTYuNDQyLTYuNDksMjAuMSwyMC4xLDAsMCwxLTIuMzU2LTkuOTc1di0xLjQ0MkEyMC4yLDIwLjIsMCwwLDEsNjEuNjM1LTQ0Ljk5LDE2LjY3NSwxNi42NzUsMCwwLDEsNjguMDc3LTUxLjVhMTguNTM3LDE4LjUzNywwLDAsMSw5LjI3OC0yLjMwN0ExOC42MzQsMTguNjM0LDAsMCwxLDg2LjY4LTUxLjVhMTYuODQxLDE2Ljg0MSwwLDAsMSw2LjQ2Niw2LjUxNCwyMC4wMzUsMjAuMDM1LDAsMCwxLDIuMzgsMTAuMDIzdjEuNDQyYTE5LjkzMywxOS45MzMsMCwwLDEtMi4zOCw5Ljk3NSwxNi42NzEsMTYuNjcxLDAsMCwxLTYuNDY2LDYuNDlBMTguNzksMTguNzksMCwwLDEsNzcuMzU0LTE0Ljc3NlptLTUyLjAxNC0zNC45YTE4LjY5MSwxOC42OTEsMCwwLDEtOS4yNzgtMi4yODMsMTYuNTA4LDE2LjUwOCwwLDAsMS02LjQ0Mi02LjQ5LDIwLjEsMjAuMSwwLDAsMS0yLjM1Ni05Ljk3NXYtMS40NDJBMjAuMiwyMC4yLDAsMCwxLDkuNjIxLTc5Ljg5LDE2LjY3NSwxNi42NzUsMCwwLDEsMTYuMDYzLTg2LjRhMTguNTM3LDE4LjUzNywwLDAsMSw5LjI3OC0yLjMwN0ExOC42MzQsMTguNjM0LDAsMCwxLDM0LjY2Ny04Ni40YTE2Ljg0MSwxNi44NDEsMCwwLDEsNi40NjYsNi41MTQsMjAuMDM1LDIwLjAzNSwwLDAsMSwyLjM4LDEwLjAyM3YxLjQ0MmExOS45MzMsMTkuOTMzLDAsMCwxLTIuMzgsOS45NzUsMTYuNjcxLDE2LjY3MSwwLDAsMS02LjQ2Niw2LjQ5QTE4Ljc5LDE4Ljc5LDAsMCwxLDI1LjM0MS00OS42NzdaTTIwLjYzLTE1LjkzLDY5Ljg1NS04Ny41NTdIODIuMTYyTDMyLjkzNi0xNS45M1ptNC43MTEtNDQuNzA3YTQuODc4LDQuODc4LDAsMCwwLDMuOTY2LTEuODUxcTEuNTE0LTEuODUxLDEuNTE0LTUuOTM3di0xLjQ0MnEwLTQuMTM0LTEuNTE0LTYuMDU3YTQuODA4LDQuODA4LDAsMCwwLTMuOTY2LTEuOTIzLDQuNyw0LjcsMCwwLDAtMy44OTQsMS45MjNxLTEuNDksMS45MjMtMS40OSw2LjA1N3YxLjQ0MnEwLDQuMDg2LDEuNDksNS45MzdBNC43NjEsNC43NjEsMCwwLDAsMjUuMzQxLTYwLjYzN1ptNTIuMDE0LDM0LjlhNC44NzgsNC44NzgsMCwwLDAsMy45NjYtMS44NTFxMS41MTQtMS44NTEsMS41MTQtNS45Mzd2LTEuNDQycTAtNC4xMzQtMS41MTQtNi4wNTdhNC44MDgsNC44MDgsMCwwLDAtMy45NjYtMS45MjMsNC43LDQuNywwLDAsMC0zLjg5NCwxLjkyM3EtMS40OSwxLjkyMy0xLjQ5LDYuMDU3djEuNDQycTAsNC4wODYsMS40OSw1LjkzN0E0Ljc2MSw0Ljc2MSwwLDAsMCw3Ny4zNTQtMjUuNzM3WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0Ny4yMTIgMzQzKSIgZmlsbD0iI2ZmZiIvPjwvZz48L3N2Zz4=" alt="" aria-hidden="true"></div>
+      </div>
+      <div class="nh-cars-dots" id="nh-cars-dots" aria-hidden="true"><i class="on"></i><i></i></div>
       <section class="nh-sec" id="nh-cats-s" aria-labelledby="nh-cats-t"><h2 class="nh-h" id="nh-cats-t">Categorias</h2><div class="nh-cats" id="nh-cats" role="group" aria-labelledby="nh-cats-t"></div></section>
       <section class="nh-sec" id="nh-pv-s" aria-labelledby="nh-pv-t"><h2 class="nh-h" id="nh-pv-t">Para você</h2><div class="nh-pvw"><div class="nh-pvr" id="nh-pvr"></div><div class="nh-dots" id="nh-dots" aria-hidden="true"></div></div></section>
       <section class="nh-sec" id="nh-gostar" aria-labelledby="nh-gostar-t"><h2 class="nh-h" id="nh-gostar-t">Rolês que você pode gostar</h2><div class="nh-chips" id="nh-chips" role="group" aria-label="Escolher gênero"></div><div class="nh-grid" id="nh-grid"></div><div class="nh-gdots" id="nh-gdots" aria-hidden="true"></div></section>
@@ -2504,6 +2595,14 @@ html.ob-on{overflow:hidden}
     <div class="cpm-card"><img id="cpm-logo" alt=""><div><p class="cpm-de">Enviado por</p><p class="cpm-local" id="cpm-local"></p><p class="cpm-ate" id="cpm-ate"></p></div></div></div>
   <div class="cpm-sheet"><h2 class="cpm-h" id="cpm-t">Isso é pra você!</h2><p class="cpm-d" id="cpm-d"></p>
     <button type="button" class="btn primary lg block" id="cpm-pegar">Aceitar presente</button><button type="button" class="btn ghost lg block" id="cpm-recusar">Agora não</button></div>
+</section>
+<section class="rt orc" id="orc" role="dialog" aria-modal="true" aria-labelledby="orc-t" hidden>
+  <div class="orc-hd"><header class="rt-top"><button type="button" class="rt-ib" id="orc-voltar" aria-label="Voltar"></button><span class="rt-esp"></span><button type="button" class="rt-ib" id="orc-editar" aria-label="Trocar o valor"></button></header>
+    <h2 class="orc-t" id="orc-t">Seu rolê</h2><p class="orc-s" id="orc-s"></p>
+    <div class="orc-modo" role="tablist" aria-label="Tipo de rolê"><button type="button" role="tab" data-orc-modo="um">1 lugar só</button><button type="button" role="tab" data-orc-modo="varios">Vários lugares</button></div></div>
+  <div class="orc-car" id="orc-car" aria-label="Opções de rolê"></div>
+  <div class="orc-dots" id="orc-dots" aria-hidden="true"></div>
+  <div class="orc-det" id="orc-det" aria-live="polite"></div>
 </section>
 <button type="button" class="motor-sim" id="motor-sim" aria-label="Simulador de contexto"></button>
 <nav class="navbar" id="navbar" aria-label="Menu principal">
@@ -5374,6 +5473,7 @@ function nhMissoes(){
     if(t.closest('#nh-bell')){openAvisos();return;}
     if(t.closest('#nh-city')){abrirBuscaCidade();return;}
     if(t.closest('#nh-mapa')){closeHome();window.scrollTo({top:0});return;}
+    if(t.closest('#nh-orc')){orcPerguntar();return;}
     if(t.closest('#nh-ms')) nhMissoes();
   });
   var g=document.getElementById('nh-grid'),tg;
@@ -6921,6 +7021,157 @@ function cpmFechar(){clearInterval(cpmTimer);rtFechar(document.getElementById('c
   document.getElementById('cpm-recusar').onclick=cpmFechar;
 })();
 
+/* ---------- Rolê no bolso: a pessoa diz quanto quer gastar e o Rolê Agora monta o rolê inteiro ----------
+   Lugar que mais dá match (perto, com rolê hoje e a cara dela), deslocamento (a pé ou Uber estimado, ida e volta),
+   o pedido que chega o mais perto possível do valor (cardápio + promoções do dia) e, se ajudar, um cupom do lugar.
+   Modo "1 lugar" ou "vários lugares" (rolê itinerante, 2 ou 3 paradas pertinho uma da outra). */
+var ORC={valor:80,modo:'um',planos:[],i:0};
+try{var _o=JSON.parse(localStorage.getItem('radar-orc')||'null');if(_o){ORC.valor=_o.valor||80;ORC.modo=_o.modo==='varios'?'varios':'um';}}catch(e){}
+function orcGrava(){try{localStorage.setItem('radar-orc',JSON.stringify({valor:ORC.valor,modo:ORC.modo}));}catch(e){}}
+function reais(n){return 'R$ '+(Math.round(n*100)/100).toFixed(2).replace('.',',');}
+function reaisCurto(n){return 'R$ '+Math.round(n);}
+// deslocamento estimado: a pé até 1,2 km; acima disso, Uber (~R$ 6 + R$ 2,20 por km)
+function orcDesloc(d){if(d<=1.2) return {modo:'walk',custo:0,min:Math.max(2,Math.ceil(d*1000/80)),km:d};return {modo:'car',custo:Math.round(6+2.2*d),min:Math.ceil(d*2.4+3),km:d};}
+// lugares candidatos: com cardápio, na cidade, ordenados por match (gosto + rolê hoje + promoção − distância)
+function orcCands(){
+  var u=state.profile?triboUsuario():null,ini=new Date(+NOW-2*36e5),fim=addDays(dayStart(NOW),1);fim.setHours(6);
+  return Object.keys(VENUES).map(function(k){var v=VENUES[k];if(!v||v.lat==null||!temCardapio(v)) return null;if(!state.city.live&&km(DEMO_ME,v)>RADIUS_KM) return null;
+    var d=km(ME,v),a=compatLocal(k,u),aff=a?a.pct:60;
+    var ev=events.filter(function(e){return e.venueKey===k&&!jaPassou(e)&&e.date>=ini&&e.date<fim;}).sort(function(x,y){return x.date-y.date;})[0]||null;
+    var np=promosDoLocal(k).length;
+    return {k:k,v:v,d:d,aff:aff,ev:ev,score:aff+(ev?18:0)+(np?4:0)-d*7};
+  }).filter(Boolean).sort(function(a,b){return b.score-a.score;});
+}
+// cardápio do lugar (respeita quem não bebe) + promoções do dia como itens
+function orcMenu(c){
+  var r=Motor.descreverRole({id:'v-'+c.k,name:c.v.name,venueKey:c.k,venue:c.v.name,genre:generoDoLocal(c.k),date:NOW,dist:c.d},c.v);
+  var pb=Motor.perfilBebida(Motor.perfil),dest=Motor.destaquesCardapio(r,Motor.perfil,MOTOR_CTX||motorContexto()).map(function(x){return x.nome;});
+  var it=Motor.cardapioCompleto(r).filter(function(x){return !(pb==='nao'&&Motor.alcoolico(x.tags||[]));}).map(function(x){return {nome:x.nome,preco:x.preco,tags:x.tags||[],dest:dest.indexOf(x.nome)>=0};});
+  promosDoLocal(c.k).forEach(function(p){if(p.p>0) it.push({nome:p.t,preco:p.p,de:p.de,promo:true,il:p.il,tags:[],dest:true});});
+  return it.sort(function(a,b){return (b.dest-a.dest)||(a.preco-b.preco);});
+}
+// o pedido que chega mais perto do teto, sem passar (mochila em passos de R$ 0,50; até 2 de cada, promoção 1 vez)
+function orcPedido(itens,teto){
+  var W=Math.floor(teto*2);if(W<=0) return {itens:[],sub:0};
+  var copias=[];[0,1].forEach(function(n){itens.forEach(function(x,i){if(n===0||!x.promo) copias.push(i);});});
+  var de=new Array(W+1);de[0]={s:-1};
+  copias.forEach(function(i,ci){var w=Math.round(itens[i].preco*2);if(w<=0||w>W) return;for(var s=W;s>=w;s--) if(!de[s]&&de[s-w]) de[s]={s:s-w,ci:ci};});
+  var best=W;while(best>0&&!de[best]) best--;
+  var q={},s=best;while(s>0){var p=de[s];q[copias[p.ci]]=(q[copias[p.ci]]||0)+1;s=p.s;}
+  var out=Object.keys(q).map(function(i){var x=itens[i];return {nome:x.nome,preco:x.preco,qtd:q[i],promo:!!x.promo,de:x.de,tags:x.tags,il:x.il};});
+  return {itens:out,sub:out.reduce(function(t,x){return t+x.preco*x.qtd;},0)};
+}
+// cupons do lugar que dá pra usar na conta (valor fixo ou %), com mínimo
+function orcCupons(k){return cuponsDoLocal(k).map(function(c){var v=c[1],m=/(\d+)%/.exec(v),f=/R\$\s*(\d+)/.exec(v),min=/M[íi]nimo R\$\s*(\d+)/.exec(c[2]);
+  if(m) return {pct:+m[1]/100,min:0,txt:m[1]+'% de desconto na conta'};if(f) return {fixo:+f[1],min:min?+min[1]:0,txt:'Cupom de R$ '+f[1]+' na conta'};return null;}).filter(Boolean);}
+// uma parada: pedido o mais perto do valor; se um cupom do lugar deixa pedir mais, ele entra
+function orcParada(c,verba){
+  var itens=orcMenu(c),p0=orcPedido(itens,verba),melhor={itens:p0.itens,sub:p0.sub,cupom:null,desc:0};
+  orcCupons(c.k).forEach(function(cp){var teto=cp.fixo?verba+cp.fixo:verba/(1-cp.pct),p=orcPedido(itens,teto);if(p.sub<cp.min) return;
+    var desc=cp.fixo?Math.min(cp.fixo,p.sub):Math.round(p.sub*cp.pct*100)/100;if(p.sub-desc>verba+.001) return;
+    if(p.sub>melhor.sub+2) melhor={itens:p.itens,sub:p.sub,cupom:cp,desc:desc};});
+  melhor.pago=melhor.sub-melhor.desc;melhor.c=c;return melhor;
+}
+function orcPlanoUm(c,B){
+  var ida=orcDesloc(c.d),volta=orcDesloc(c.d),tr=ida.custo+volta.custo,verba=B-tr;if(verba<10) return null;
+  var p=orcParada(c,verba);if(!p.itens.length) return null;
+  return {tipo:'um',paradas:[p],trechos:[{de:'Você',para:c.v.name,t:ida},{de:c.v.name,para:'Casa',t:volta}],transp:tr,total:p.pago+tr,score:c.score};
+}
+function orcPlanoVarios(lista,B){
+  var pts=[{lat:ME.lat,lng:ME.lng,nome:'Você'}].concat(lista.map(function(c){return {lat:c.v.lat,lng:c.v.lng,nome:c.v.name};}));pts.push({lat:ME.lat,lng:ME.lng,nome:'Casa'});
+  var trechos=[],tr=0;for(var i=0;i<pts.length-1;i++){var t=orcDesloc(km(pts[i],pts[i+1]));tr+=t.custo;trechos.push({de:pts[i].nome,para:pts[i+1].nome,t:t});}
+  var verba=(B-tr)/lista.length;if(verba<10) return null;
+  var par=lista.map(function(c){return orcParada(c,verba);});if(par.some(function(p){return !p.itens.length;})) return null;
+  return {tipo:'varios',paradas:par,trechos:trechos,transp:tr,total:par.reduce(function(t,p){return t+p.pago;},0)+tr,score:lista.reduce(function(t,c){return t+c.score;},0)/lista.length};
+}
+function orcMontar(){
+  var B=ORC.valor,cs=orcCands(),out=[];
+  if(ORC.modo==='um'){cs.slice(0,10).forEach(function(c){var p=orcPlanoUm(c,B);if(p) out.push(p);});out=out.slice(0,4);}
+  else{var n=B>=140?3:2,vistos={};
+    cs.slice(0,6).forEach(function(c0){var rota=[c0];
+      while(rota.length<n){var ult=rota[rota.length-1],prox=cs.filter(function(c){return rota.indexOf(c)<0&&km(ult.v,c.v)<=2.5;}).sort(function(a,b){return (b.score-km(ult.v,b.v)*6)-(a.score-km(ult.v,a.v)*6);})[0];if(!prox) break;rota.push(prox);}
+      if(rota.length<2) return;var chave=rota.map(function(c){return c.k;}).sort().join('|');if(vistos[chave]) return;vistos[chave]=1;
+      var p=orcPlanoVarios(rota,B);if(p) out.push(p);});
+    out=out.sort(function(a,b){return b.score-a.score;}).slice(0,3);}
+  ORC.planos=out;ORC.i=0;
+}
+/* --- drawer: quanto quer gastar e se é 1 lugar ou vários --- */
+function orcPerguntar(depois){
+  var v0=ORC.valor;
+  openSheet('<h2 class="h4" id="sheet-title">Quanto você quer gastar?</h2>'+
+    '<div class="orc-form"><p class="orc-valor" id="orc-valor" aria-live="polite"></p>'+
+    '<input type="range" id="orc-r" min="20" max="300" step="5" value="'+v0+'" aria-label="Quanto você quer gastar">'+
+    '<div class="orc-rapido" role="group" aria-label="Valores rápidos">'+[50,80,120,200].map(function(n){return '<button type="button" data-orc-v="'+n+'">R$ '+n+'</button>';}).join('')+'</div>'+
+    '<p class="orc-lbl">Como vai ser o rolê?</p><div class="orc-seg" role="radiogroup" aria-label="Como vai ser o rolê">'+
+      '<button type="button" role="radio" data-orc-m="um"><b>1 lugar só</b><small>Tudo num lugar</small></button>'+
+      '<button type="button" role="radio" data-orc-m="varios"><b>Vários lugares</b><small>Rolê itinerante</small></button></div>'+
+    '<button type="button" class="btn primary lg block" id="orc-ir">Montar meu rolê</button></div>','Quanto você quer gastar?');
+  var rg=document.getElementById('orc-r');
+  function mostra(){ORC.valor=+rg.value;document.getElementById('orc-valor').textContent='Até R$ '+ORC.valor;rg.style.setProperty('--p',((ORC.valor-20)/280*100)+'%');
+    document.querySelectorAll('[data-orc-v]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-orc-v')===ORC.valor);});
+    document.querySelectorAll('[data-orc-m]').forEach(function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-orc-m')===ORC.modo));});}
+  rg.addEventListener('input',mostra);mostra();
+  document.querySelectorAll('[data-orc-v]').forEach(function(b){b.onclick=function(){rg.value=b.getAttribute('data-orc-v');mostra();};});
+  document.querySelectorAll('[data-orc-m]').forEach(function(b){b.onclick=function(){ORC.modo=b.getAttribute('data-orc-m');mostra();};});
+  document.getElementById('orc-ir').onclick=function(){orcGrava();closeSheet();setTimeout(function(){orcAbrir();if(depois) depois();},250);};
+}
+/* --- tela de resultados (referência: cabeçalho colorido, carrossel de cards grandes e detalhes embaixo) --- */
+var orcEl=document.getElementById('orc');
+function orcFotos(p){return p.paradas.map(function(x){return vfoto(x.c.k)||ph(x.c.v.name,generoDoLocal(x.c.k));});}
+function orcCard(p,i){
+  var f=orcFotos(p),c0=p.paradas[0].c,ev=p.tipo==='um'?c0.ev:null;
+  var topo=p.tipo==='um'?(ev?'Hoje • '+hora(ev.date)+' • '+esc(nomeCurto(ev.name,22)):'Aberto pra você hoje'):p.paradas.length+' paradas • rolê itinerante';
+  var nome=p.tipo==='um'?esc(c0.v.name):p.paradas.map(function(x){return esc(x.c.v.name);}).join(' → ');
+  var onde=p.tipo==='um'?(c0.v.bairro?esc(c0.v.bairro)+' • ':'')+distTxt(c0.d):'Começa a '+distTxt(c0.d)+' de você';
+  return '<button type="button" class="orc-card" data-orc-i="'+i+'" aria-label="Opção '+(i+1)+': '+nome.replace(/<[^>]+>/g,'')+', total '+reais(p.total)+'">'+
+    '<span class="orc-fotos n'+f.length+'">'+f.map(function(s){return '<img src="'+s+'" alt="">';}).join('')+'</span>'+
+    '<span class="orc-tot">'+reaisCurto(p.total)+'</span>'+
+    '<span class="orc-info"><span class="orc-top">'+topo+'</span><span class="orc-nm">'+nome+'</span><span class="orc-on">'+ic('pin','#E64AAF',14)+onde+'</span></span></button>';
+}
+function orcIcTransp(m){return m==='car'?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M5 11h14"/></svg>'
+  :'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3"/><path d="M8 11l3-3 3 2 3 1"/><path d="M11 8l1 7"/></svg>';}
+function orcTrecho(t){return '<li class="orc-li tr"><span class="orc-ico">'+orcIcTransp(t.t.modo)+'</span><span class="orc-tx"><b>'+(t.t.modo==='car'?'Uber':'A pé')+' até '+esc(t.para==='Casa'?'em casa':t.para)+'</b><small>'+t.t.min+' min • '+distTxt(t.t.km)+(t.t.modo==='car'?' • estimativa':'')+'</small></span><span class="orc-pr">'+(t.t.custo?reais(t.t.custo):'Grátis')+'</span></li>';}
+function orcItem(x){var il=FG_ILU[x.il?(PR_IL[x.il]||PR_IL.drink)[1]:fgIluMenu(x.tags)]||FG_ILU.comer,foto=FG_FOTO[x.nome];
+  return '<li class="orc-li"><span class="orc-th" style="background:'+(foto?'#F5F5F5':il[0])+'"><img src="'+(foto||il[1])+'" alt=""'+(foto?' class="f"':'')+'></span><span class="orc-tx"><b>'+(x.qtd>1?x.qtd+'× ':'')+esc(x.nome)+'</b><small>'+(x.promo?'Promoção de hoje • ':'')+reais(x.preco)+(x.qtd>1?' cada':'')+'</small></span><span class="orc-pr">'+reais(x.preco*x.qtd)+'</span></li>';}
+function orcDetalhe(){
+  var el=document.getElementById('orc-det'),p=ORC.planos[ORC.i];if(!p){el.innerHTML='';return;}
+  var h='<div class="orc-resumo"><div><small>Total estimado</small><b>'+reais(p.total)+'</b></div><div class="orc-barra" aria-hidden="true"><span style="width:'+Math.min(100,p.total/ORC.valor*100)+'%"></span></div><small class="orc-sobra">'+(ORC.valor-p.total>=1?'Sobram '+reais(ORC.valor-p.total)+' dos seus '+reaisCurto(ORC.valor):'Usando os seus '+reaisCurto(ORC.valor)+' certinho')+'</small></div>';
+  h+='<ul class="orc-lista">'+orcTrecho(p.trechos[0]);
+  p.paradas.forEach(function(x,j){
+    h+='<li class="orc-parada"><span>'+(p.tipo==='varios'?'<i>'+(j+1)+'</i>':'')+'O que pedir no '+esc(x.c.v.name)+'</span>'+(x.c.ev?'<small>'+esc(nomeCurto(x.c.ev.name,26))+' • '+hora(x.c.ev.date)+'</small>':'')+'</li>';
+    h+=x.itens.map(orcItem).join('');
+    if(x.cupom) h+='<li class="orc-li cp"><span class="orc-ico">'+fgIc('tag',18,'#2E7D32')+'</span><span class="orc-tx"><b>'+esc(x.cupom.txt)+'</b><small>Cupom do lugar, já aplicado</small></span><span class="orc-pr">−'+reais(x.desc)+'</span></li>';
+    h+=orcTrecho(p.trechos[j+1]);
+  });
+  h+='</ul><div class="orc-acoes">'+(p.paradas.length===1?'<button type="button" class="btn primary lg block" data-orc-local="'+p.paradas[0].c.k+'">Ver o lugar</button>':p.paradas.map(function(x){return '<button type="button" class="btn secondary lg" data-orc-local="'+x.c.k+'">'+esc(nomeCurto(x.c.v.name,14))+'</button>';}).join(''))+'</div>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-orc-local]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-orc-local');rtFechar(orcEl);setTimeout(function(){openVenuePage(k);},200);};});
+  document.querySelectorAll('#orc-dots i').forEach(function(d,j){d.classList.toggle('on',j===ORC.i);});
+}
+function orcRender(){
+  var n=ORC.planos.length;
+  document.getElementById('orc-t').textContent='Seu rolê com R$ '+ORC.valor;
+  document.getElementById('orc-s').innerHTML=n?'Achamos <b>'+plural(n,ORC.modo==='um'?'opção':'roteiro',ORC.modo==='um'?'opções':'roteiros')+'</b> pra você':'Com esse valor ainda não deu pra montar um rolê. Que tal aumentar um pouquinho?';
+  document.querySelectorAll('[data-orc-modo]').forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-orc-modo')===ORC.modo));});
+  var car=document.getElementById('orc-car');car.innerHTML=ORC.planos.map(orcCard).join('');car.scrollLeft=0;
+  document.getElementById('orc-dots').innerHTML=n>1?ORC.planos.map(function(){return '<i></i>';}).join(''):'';
+  car.querySelectorAll('[data-orc-i]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-orc-i');if(i!==ORC.i){b.scrollIntoView({behavior:reduceMotion?'auto':'smooth',inline:'center',block:'nearest'});}};});
+  orcDetalhe();
+}
+function orcAbrir(){orcMontar();orcRender();if(orcEl.hidden) rtAbrir(orcEl);orcEl.scrollTop=0;}
+(function(){
+  document.getElementById('orc-voltar').innerHTML=rtIc('voltar');document.getElementById('orc-editar').innerHTML=rtIc('ajustes');
+  document.getElementById('orc-voltar').onclick=function(){rtFechar(orcEl);};
+  document.getElementById('orc-editar').onclick=function(){orcPerguntar();};
+  document.querySelectorAll('[data-orc-modo]').forEach(function(b){b.onclick=function(){var m=b.getAttribute('data-orc-modo');if(m===ORC.modo) return;ORC.modo=m;orcGrava();orcAbrir();};});
+  var car=document.getElementById('orc-car'),tc;
+  car.addEventListener('scroll',function(){clearTimeout(tc);tc=setTimeout(function(){var c=car.querySelector('.orc-card');if(!c) return;var i=Math.round(car.scrollLeft/(c.offsetWidth+16));i=Math.max(0,Math.min(ORC.planos.length-1,i));if(i!==ORC.i){ORC.i=i;orcDetalhe();}},90);});
+})();
+
+// carrossel de destaques da Home: pontinhos acompanham o card e Enter/Espaço abrem o rolê no bolso
+(function(){var c=document.getElementById('nh-cars'),d=document.getElementById('nh-cars-dots'),t;if(!c||!d) return;
+  c.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var k=c.children[0];if(!k) return;var i=Math.round(c.scrollLeft/(k.offsetWidth+12));[].forEach.call(d.children,function(x,j){x.classList.toggle('on',j===i);});},60);});
+  var o=document.getElementById('nh-orc');if(o) o.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();orcPerguntar();}});})();
 /* --- disparo aleatório (simulação de tempo real) --- */
 var RT_FEITO={};
 function rtAgendar(ms){setTimeout(rtTentar,ms);}
