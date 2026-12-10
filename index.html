@@ -612,6 +612,8 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .cpm-barra{width:200px;height:8px;border-radius:1000px;background:rgba(255,255,255,.3);overflow:hidden}
 .cpm-barra span{display:block;height:100%;border-radius:inherit;background:#fff;transition:width 1s linear}
 .cpm-tempo{margin:0;font:400 12px/1.5 var(--body)}
+.cpm-eye{margin:0 0 -4px;padding:4px 12px;border-radius:1000px;background:rgba(255,255,255,.2);font:600 14px/1.5 var(--body);letter-spacing:.2px}
+.cpm-de{margin:0 0 2px;font:400 12px/1.5 var(--body);color:#525252}
 .cpm-tempo b{font-weight:700}
 .cpm-card{margin-top:20px;width:100%;max-width:312px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:24px;border-radius:var(--r-lg);background:#fff;color:#171717;box-shadow:0 8px 24px rgba(23,23,23,.12)}
 .cpm-card img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:#F5F5F5}
@@ -635,6 +637,7 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
   .nov.on .nov-d{animation:sobe .5s cubic-bezier(.2,.8,.2,1) .6s both}
   .nov.on .nov-acoes{animation:sobe .5s cubic-bezier(.2,.8,.2,1) .75s both}
   .nov.on #nov-mostrar{animation:cutuca 2.4s ease-in-out 2s infinite}
+  .cpm.on .cpm-eye{animation:sobe-pop .5s cubic-bezier(.34,1.56,.64,1) 0s both}
   .cpm.on .cpm-off{animation:cpm-carimbo .7s cubic-bezier(.34,1.56,.64,1) .1s both,cpm-pulsa 1.6s ease-in-out 1.2s infinite}
   .cpm.on .cpm-barra,.cpm.on .cpm-tempo{animation:sobe .4s cubic-bezier(.2,.8,.2,1) .45s both}
   .cpm.on .cpm-card{animation:cpm-card .7s cubic-bezier(.34,1.56,.64,1) .55s both}
@@ -2497,10 +2500,10 @@ html.ob-on{overflow:hidden}
   </div>
 </section>
 <section class="rt cpm" id="cpm" role="dialog" aria-modal="true" aria-labelledby="cpm-t" hidden>
-  <div class="cpm-topo"><p class="cpm-off" id="cpm-off"></p><div class="cpm-barra" aria-hidden="true"><span id="cpm-barra"></span></div><p class="cpm-tempo" id="cpm-tempo" aria-live="off"></p>
-    <div class="cpm-card"><img id="cpm-logo" alt=""><div><p class="cpm-local" id="cpm-local"></p><p class="cpm-ate" id="cpm-ate"></p></div></div></div>
-  <div class="cpm-sheet"><h2 class="cpm-h" id="cpm-t">Quer pegar este cupom?</h2><p class="cpm-d" id="cpm-d"></p>
-    <button type="button" class="btn primary lg block" id="cpm-pegar">Pegar cupom</button><button type="button" class="btn ghost lg block" id="cpm-recusar">Recusar</button></div>
+  <div class="cpm-topo"><p class="cpm-eye">Um presente só pra você</p><p class="cpm-off" id="cpm-off"></p><div class="cpm-barra" aria-hidden="true"><span id="cpm-barra"></span></div><p class="cpm-tempo" id="cpm-tempo" aria-live="off"></p>
+    <div class="cpm-card"><img id="cpm-logo" alt=""><div><p class="cpm-de">Enviado por</p><p class="cpm-local" id="cpm-local"></p><p class="cpm-ate" id="cpm-ate"></p></div></div></div>
+  <div class="cpm-sheet"><h2 class="cpm-h" id="cpm-t">Isso é pra você!</h2><p class="cpm-d" id="cpm-d"></p>
+    <button type="button" class="btn primary lg block" id="cpm-pegar">Aceitar presente</button><button type="button" class="btn ghost lg block" id="cpm-recusar">Agora não</button></div>
 </section>
 <button type="button" class="motor-sim" id="motor-sim" aria-label="Simulador de contexto"></button>
 <nav class="navbar" id="navbar" aria-label="Menu principal">
@@ -6899,13 +6902,14 @@ function cpmSortear(){var ks=Object.keys(VENUES).filter(function(k){var v=VENUES
 function cpmAbrir(c){CPM=c||cpmSortear();if(!CPM) return false;var v=VENUES[CPM.k],ateTxt=CPM.ate.getHours()===0&&!CPM.ate.getMinutes()?'a meia-noite':'às '+hora(CPM.ate);
   document.getElementById('cpm-off').textContent=CPM.off+'% OFF';
   document.getElementById('cpm-logo').src=vfoto(CPM.k);document.getElementById('cpm-local').textContent=v.name;
-  document.getElementById('cpm-ate').textContent='Chegue até '+ateTxt+' para usar o cupom.';
-  document.getElementById('cpm-d').textContent=v.name+' está te oferecendo esse descontão. Bora aceitar?';
+  document.getElementById('cpm-ate').textContent='Separado só pra você. Vale até '+ateTxt+'.';
+  var ola=document.getElementById('nh-ola'),pn=primeiroNome()||((ola&&ola.textContent.match(/^Olá, ([^!]+)!/))||[])[1]||'';document.getElementById('cpm-t').textContent=pn?pn+', isso é pra você!':'Isso é pra você!';
+  document.getElementById('cpm-d').textContent=v.name+' escolheu você a dedo pra ganhar esse desconto. É um convite pra você aparecer por lá.';
   var fim=Date.now()+CPM_SEG*1000,barra=document.getElementById('cpm-barra'),tempo=document.getElementById('cpm-tempo');
   barra.style.transition='none';barra.style.width='100%';
   var tic=function(){var r=Math.max(0,Math.ceil((fim-Date.now())/1000));tempo.innerHTML='Disponível por <b>'+r+(r===1?' segundo':' segundos')+'</b>';
     barra.style.transition='';barra.style.width=(100*Math.max(0,fim-Date.now()-1000)/(CPM_SEG*1000))+'%';
-    if(r<=0){cpmFechar();toast('O cupom do '+v.name+' expirou. Fica pra próxima!');}};
+    if(r<=0){cpmFechar();toast('O presente do '+v.name+' expirou. Fica pra próxima!');}};
   rtAbrir(document.getElementById('cpm'));clearInterval(cpmTimer);tic();cpmTimer=setInterval(tic,1000);
   setTimeout(function(){document.getElementById('cpm-pegar').focus({preventScroll:true});},60);return true;}
 function cpmFechar(){clearInterval(cpmTimer);rtFechar(document.getElementById('cpm'));}
