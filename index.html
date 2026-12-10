@@ -145,6 +145,22 @@ p,h1,h2,h3,h4{margin:0}
 .map-cred .i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font:700 11px/1 var(--body);font-style:normal}
 .map-cred .tx{display:none;white-space:nowrap;padding-right:6px}
 .map-cred[aria-expanded=true] .tx{display:inline}
+/* slider de distância do radar */
+.dist{padding:var(--s-sm) 0 0}
+.dist-v{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+.dist-v b{font:600 20px/1.3 var(--heading,var(--body));color:var(--text)}
+.dist-v .fopt-n{flex:none;padding:4px 12px;border-radius:1000px;background:#FEF3FA;color:#D10A87;font:600 14px/1.4 var(--body)}
+.dist input[type=range]{--p:100%;-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:16px 0 4px;background:transparent;cursor:pointer}
+.dist input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:1000px;background:linear-gradient(90deg,#D10A87 var(--p),#E5E5E5 var(--p))}
+.dist input[type=range]::-moz-range-track{height:6px;border-radius:1000px;background:linear-gradient(90deg,#D10A87 var(--p),#E5E5E5 var(--p))}
+.dist input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid #D10A87;box-shadow:0 2px 6px rgba(23,23,23,.2)}
+.dist input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #D10A87;box-shadow:0 2px 6px rgba(23,23,23,.2)}
+.dist input[type=range]:focus-visible{outline:2px solid #D10A87;outline-offset:4px;border-radius:8px}
+.dist-esc{display:flex;justify-content:space-between;font:400 12px/1.5 var(--body);color:var(--text-2)}
+.dist-esc span:nth-child(2){position:relative;left:12%}
+.dist-acts{display:flex;gap:8px;margin-top:var(--s-m)}
+.dist-acts .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px}
+.scrim.leve{background:rgba(23,23,23,.08)}
 .map-cred.map-cred{padding:0 3px;line-height:1;pointer-events:auto;background:rgba(255,255,255,.85)}
 .map.dragging{cursor:grabbing}
 
@@ -4053,19 +4069,38 @@ function whenLabel(){var k=whenKey();if(k==='custom') return capt(whenText().rep
 /* ---------- Distância: raio do radar em volta de você (o mapa se ajusta pra mostrar o círculo inteiro) ---------- */
 var DIST_OPTS=[1,3,5,10,20];
 function distKm(){var a=state.area;return a&&a.dist?a.r:null;}
-function kmTxt(k){return k<1?String(k).replace('.',','):String(k);}
-function renderDist(){var k=distKm(),t=k?'Até '+kmTxt(k)+' km':'Distância';fbtn(document.getElementById('f-dist'),t,!!k,'Distância: '+(k?'até '+kmTxt(k)+' km de você':'qualquer distância')+'. Trocar a distância');}
+function kmTxt(k){return String(k).replace('.',',');}
+function raioTxt(k){return k<1?'Até '+Math.round(k*1000)+' m':'Até '+kmTxt(k)+' km';}
+function renderDist(){var k=distKm(),t=k?raioTxt(k):'Distância';fbtn(document.getElementById('f-dist'),t,!!k,'Distância: '+(k?'até '+kmTxt(k)+' km de você':'qualquer distância')+'. Trocar a distância');}
 document.getElementById('f-dist').onclick=function(){
-  var k=distKm(),cur=k?String(k):'all';
+  var btn=this,k0=distKm();
   // total de rolês em cada raio, com os outros filtros (busca, data e gênero)
   var base=events.filter(function(e){return !jaPassou(e)&&matchesQuery(e)&&inWhen(e)&&inGenre(e);});
   var conta=function(r){return r==null?base.length:base.filter(function(e){return km(ME,e)<=r;}).length;};
-  var opts=[{v:'all',t:'Qualquer distância',n:conta(null)}].concat(DIST_OPTS.map(function(r){return {v:String(r),t:'Até '+kmTxt(r)+' km',n:conta(r)};}));
-  openFiltro(this,'Até onde você topa ir?',opts,cur,function(v){
-    view.zoom=1;view.px=0;view.py=0;
-    if(v==='all') state.area=null;else{var r=+v;state.area={lat:ME.lat,lng:ME.lng,r:r,baseKm:r,dist:true};}
-    moreOpen={};render();if(typeof startScan==='function') startScan();
-  });
+  // escala que cresce devagar no começo (500 m, 1 km, 1,5 km...) e mais rápido no fim (até 20 km)
+  var MIN=.5,MAX=20,P2K=function(p){var k=MIN*Math.pow(MAX/MIN,p/100);return k<5?Math.round(k*2)/2:Math.round(k);},K2P=function(k){return Math.round(100*Math.log(k/MIN)/Math.log(MAX/MIN));};
+  var p0=k0?K2P(k0):100;
+  // folha de resultados abaixada: o mapa inteiro fica à mostra pra ver o zoom mudando junto com o slider
+  if(!wide()&&window.scrollY>0) window.scrollTo(0,0);
+  openSheet('<h2 class="h4" id="sheet-title">Até onde você topa ir?</h2>'+
+    '<div class="dist"><div class="dist-v"><b id="dist-km"></b><span class="fopt-n" id="dist-n"></span></div>'+
+    '<input type="range" id="dist-r" min="0" max="100" step="1" value="'+p0+'" aria-labelledby="sheet-title">'+
+    '<div class="dist-esc" aria-hidden="true"><span>500 m</span><span>5 km</span><span>20 km</span></div>'+
+    '<div class="dist-acts"><button type="button" class="btn ghost lg" id="dist-todos">Qualquer distância</button><button type="button" class="btn primary lg" id="dist-ok"></button></div></div>','Até onde você topa ir?');
+  btn.setAttribute('aria-expanded','true');scrim.classList.add('leve');
+  sheetOnClose=function(){btn.setAttribute('aria-expanded','false');scrim.classList.remove('leve');if(typeof startScan==='function') startScan();};
+  var rg=document.getElementById('dist-r'),raf=0;
+  function aplica(r){view.zoom=1;view.px=0;view.py=0;state.area=r==null?null:{lat:ME.lat,lng:ME.lng,r:r,baseKm:r,dist:true};moreOpen={};render();}
+  function mostra(){var p=+rg.value,todos=p>=100,r=todos?null:P2K(p),n=conta(r);
+    document.getElementById('dist-km').textContent=todos?'Qualquer distância':raioTxt(r);
+    document.getElementById('dist-n').textContent=plural(n,'rolê','rolês');
+    document.getElementById('dist-ok').textContent=n?'Ver '+plural(n,'rolê','rolês'):'Nenhum rolê';
+    rg.setAttribute('aria-valuetext',(todos?'Qualquer distância':'até '+(r<1?'500 metros':kmTxt(r)+' km'))+', '+plural(n,'rolê','rolês'));
+    rg.style.setProperty('--p',p+'%');
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){aplica(r);});}
+  rg.addEventListener('input',mostra);mostra();
+  document.getElementById('dist-todos').onclick=function(){rg.value=100;mostra();setTimeout(closeSheet,150);};
+  document.getElementById('dist-ok').onclick=function(){closeSheet();};
 };
 function renderWhen(){var t=whenLabel();fbtn(document.getElementById('f-when'),t,!!state.when,'Data: '+t+'. Trocar a data');}
 document.getElementById('f-when').onclick=function(){
