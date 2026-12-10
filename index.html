@@ -927,7 +927,8 @@ html.screen-open{overflow:hidden}
 .ag .rm:hover{background:var(--bg-default)}
 .ag .hour{font-family:var(--display);font-weight:700;font-size:16px}
 .toast{position:fixed;z-index:30;left:50%;bottom:calc(124px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);opacity:0;transition:all .2s;background:var(--text);color:var(--inverse);border-radius:var(--r-pill);padding:12px 16px 12px 24px;font-size:14px;display:flex;gap:var(--s-sm);align-items:center;width:max-content;max-width:min(382px,calc(100% - 48px));pointer-events:none}
-.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;touch-action:none;cursor:grab}
+.toast.arrastando{transition:none;cursor:grabbing}
 .screen-open .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .toast button{flex:none;white-space:nowrap;border:0;background:transparent;color:#F28CCE;font-weight:600;padding:4px 8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -6057,6 +6058,18 @@ function openGenres(){
 /* ---------- Toast ---------- */
 var tEl=document.getElementById('toast'),tMsg=document.getElementById('toast-msg'),tAct=document.getElementById('toast-act'),tTimer=null;
 function toast(msg,undo,label){tMsg.textContent=msg;tAct.hidden=!undo;tAct.textContent=label||'Desfazer';tAct.onclick=function(){tEl.classList.remove('show');if(undo) undo();};tEl.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(function(){tEl.classList.remove('show');},4200);}
+// arrastar o aviso pra baixo tira ele da tela (sem esperar os 4 segundos); soltar antes do ponto volta ao lugar
+(function(){
+  var y0=null,dy=0,t0=0,id=null;
+  function some(){tEl.classList.remove('arrastando');tEl.style.transition='transform .18s ease-in,opacity .18s ease-in';tEl.style.transform='translate(-50%,'+(dy+120)+'px)';tEl.style.opacity='0';clearTimeout(tTimer);
+    setTimeout(function(){tEl.classList.remove('show');tEl.style.transition='none';tEl.style.transform='';tEl.style.opacity='';void tEl.offsetWidth;tEl.style.transition='';},200);}
+  tEl.addEventListener('pointerdown',function(e){if(!tEl.classList.contains('show')||e.target.closest('button')) return;y0=e.clientY;dy=0;t0=Date.now();id=e.pointerId;tEl.setPointerCapture(id);tEl.classList.add('arrastando');clearTimeout(tTimer);});
+  tEl.addEventListener('pointermove',function(e){if(y0==null||e.pointerId!==id) return;dy=Math.max(-8,e.clientY-y0);tEl.style.transform='translate(-50%,'+dy+'px)';tEl.style.opacity=String(Math.max(.2,1-dy/140));});
+  function solta(e){if(y0==null||e.pointerId!==id) return;y0=null;var rapido=dy>12&&dy/Math.max(1,Date.now()-t0)>.5;
+    if(dy>44||rapido) return some();
+    tEl.classList.remove('arrastando');tEl.style.transform='';tEl.style.opacity='';tTimer=setTimeout(function(){tEl.classList.remove('show');},2500);}
+  tEl.addEventListener('pointerup',solta);tEl.addEventListener('pointercancel',solta);
+})();
 
 /* ---------- Busca e eventos globais ---------- */
 var q=document.getElementById('q'),qc=document.getElementById('qclear');
