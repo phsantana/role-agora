@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-07",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-07T18:31)",
+ "coletado": "2026-12-12",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-12T07:07)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -932,6 +932,19 @@
     "MPB"
    ],
    "nota": 4.7
+  },
+  "presidente_prudente": {
+   "name": "Presidente Prudente",
+   "bairro": "",
+   "lat": -22.1207836,
+   "lng": -51.3873199,
+   "slug": "presidente-prudente-presidente-prudente-sp",
+   "genero": "Performance",
+   "generosTop": [
+    "Performance",
+    "Infantil",
+    "MPB"
+   ]
   }
  },
  "generos": {
@@ -1011,7 +1024,8 @@
    "r0d5aa017": "Rock",
    "r3e586b00": "Blues",
    "r506fb753": "Rock",
-   "r0bf2b0e9": "Rock"
+   "r0bf2b0e9": "Rock",
+   "r2f1e6214": "Rock"
   },
   "overdrive_music_bar": {
    "antigo8": "Rock",
@@ -1217,7 +1231,10 @@
    "r7187c6d2": "Pop",
    "re29bf5fb": "Eletrônica",
    "r626fa2cb": "Pagode",
-   "rec0a6597": "Eletrônica"
+   "rec0a6597": "Eletrônica",
+   "r2a53e187": "Pagode",
+   "rbf029085": "Pagode",
+   "r7c47671e": "Eletrônica"
   },
   "vo_laura_gourmet": {
    "r56e0e4a0": "Sertanejo",
@@ -1283,7 +1300,10 @@
    "r2a38ec99": "Sertanejo",
    "r657cb132": "Samba",
    "r96f86ae4": "Sertanejo",
-   "r21565974": "Sertanejo"
+   "r21565974": "Sertanejo",
+   "r72688f0e": "Samba",
+   "ra9b48295": "Flashback",
+   "ra49d2cca": "Sertanejo"
   },
   "o_beco_bar": {
    "r1bc80066": "Pop Rock",
@@ -1323,107 +1343,23 @@
   },
   "cat_sesi_de_presidente_prudente": {
    "r78312a91": "Evento Cultural"
+  },
+  "presidente_prudente": {
+   "r622b9baa": "Infantil",
+   "r15033251": "MPB",
+   "rfc738e5d": "Performance",
+   "rb3e0203e": "Performance"
   }
  },
  "rows": [
   [
-   "ra043ee2e",
-   "Japa Nk",
-   "ibiza_lounge_bar",
-   "Eletrônica",
-   "2026-12-07",
-   "21:00",
-   "japa-nk",
-   1708130
-  ],
-  [
-   "r4920cbd6",
-   "Rogick",
-   "ibiza_lounge_bar",
-   "Eletrônica",
-   "2026-12-07",
-   "22:00",
-   "rogick",
-   12825
-  ],
-  [
-   "r6b4b34cb",
-   "Maysa Napoleao",
-   "ibiza_lounge_bar",
-   "Eletrônica",
-   "2026-12-07",
-   "22:00",
-   "maysa-napoleao",
-   15421
-  ],
-  [
-   "r917bc63d",
-   "Gui Serinoli",
-   "cult_bar",
-   "Pop Rock",
-   "2026-12-10",
-   "20:00",
-   "gui-serinoli",
-   0
-  ],
-  [
-   "r7187c6d2",
-   "Ari",
-   "quinta_aula",
-   "Pop",
-   "2026-12-11",
-   "18:30",
-   "ari",
-   1272
-  ],
-  [
-   "rec0a6597",
-   "Gustavo Borges",
-   "quinta_aula",
-   "Eletrônica",
-   "2026-12-11",
-   "18:30",
-   "gustavo-borges",
-   6475
-  ],
-  [
-   "r89d5cee2",
-   "Jussara Ayala",
-   "cult_bar",
-   "Pop",
-   "2026-12-11",
-   "20:00",
-   "jussara-ayala",
-   0
-  ],
-  [
-   "r52ba18b6",
-   "Chico Malakian",
-   "fabrica_gastrobar",
-   "Rock",
-   "2026-12-11",
-   "22:00",
-   "chico-malakian",
-   136434
-  ],
-  [
-   "r6364c34a",
-   "Linkin Park Cover América",
-   "fabrica_gastrobar",
-   "Rock",
-   "2026-12-11",
-   "22:00",
-   "linkin-park-cover-america",
-   42203
-  ],
-  [
-   "r9ef2c682",
-   "Show Liga Joe Em Presidente Prudente",
-   "tenis_clube",
-   "evento",
+   "r622b9baa",
+   "Badalu Musical",
+   "presidente_prudente",
+   "Infantil",
    "2026-12-12",
-   "00:00",
-   "show-liga-joe-em-presidente-prudente",
+   "11:00",
+   "badalu-musical",
    0
   ],
   [
@@ -1444,7 +1380,7 @@
    "2026-12-12",
    "12:00",
    "soul-do-samba",
-   6593
+   6602
   ],
   [
    "rf7f7a908",
@@ -1457,13 +1393,123 @@
    2330
   ],
   [
-   "r8bd0f4b6",
-   "Va Idosas Em Presidente Prudente",
-   "teatro_cesar_cava",
+   "r72688f0e",
+   "Sambadô",
+   "choperia_colina_bancarios",
+   "Samba",
+   "2026-12-12",
+   "15:00",
+   "sambado",
+   1756
+  ],
+  [
+   "r15033251",
+   "Anderson Chizzolini",
+   "presidente_prudente",
+   "MPB",
+   "2026-12-12",
+   "16:00",
+   "anderson-chizzolini",
+   2648
+  ],
+  [
+   "r9ef2c682",
+   "Show Liga Joe Em Presidente Prudente — Pop Rock",
+   "tenis_clube",
    "evento",
-   "2026-12-19",
-   "00:00",
-   "va-idosas-em-presidente-prudente",
+   "2026-12-12",
+   "19:00",
+   "show-liga-joe-em-presidente-prudente-pop-rock",
+   0
+  ],
+  [
+   "r25f7daa4",
+   "Pagode da Gé — Pagode",
+   "bar_da_onca",
+   "evento",
+   "2026-12-12",
+   "20:00",
+   "pagode-da-ge-pagode",
+   0
+  ],
+  [
+   "ra9b48295",
+   "Fabricio Soares",
+   "choperia_colina_bancarios",
+   "Flashback",
+   "2026-12-12",
+   "20:30",
+   "fabricio-soares",
+   3082
+  ],
+  [
+   "r2f1e6214",
+   "Fator 90",
+   "valete_bar",
+   "Rock",
+   "2026-12-12",
+   "21:00",
+   "fator-90",
+   0
+  ],
+  [
+   "ra49d2cca",
+   "Ze Renato & Rafael Oficial",
+   "choperia_colina_bancarios",
+   "Sertanejo",
+   "2026-12-13",
+   "12:30",
+   "ze-renato-rafael-oficial",
+   2073
+  ],
+  [
+   "rfc738e5d",
+   "Seu Cocó",
+   "presidente_prudente",
+   "Performance",
+   "2026-12-13",
+   "16:00",
+   "seu-coco",
+   0
+  ],
+  [
+   "r2a53e187",
+   "Eu Topo",
+   "quinta_aula",
+   "Pagode",
+   "2026-12-13",
+   "17:00",
+   "eu-topo",
+   464
+  ],
+  [
+   "rbf029085",
+   "Nego Dan",
+   "quinta_aula",
+   "Pagode",
+   "2026-12-13",
+   "17:00",
+   "nego-dan",
+   0
+  ],
+  [
+   "r7c47671e",
+   "Maysa Napoleao",
+   "quinta_aula",
+   "Eletrônica",
+   "2026-12-17",
+   "18:30",
+   "maysa-napoleao",
+   15441
+  ],
+  [
+   "rb3e0203e",
+   "Grupo Rosa dos Ventos",
+   "presidente_prudente",
+   "Performance",
+   "2026-12-17",
+   "20:30",
+   "grupo-rosa-dos-ventos",
    0
   ],
   [
@@ -1474,7 +1520,7 @@
    "2026-12-19",
    "12:00",
    "soul-do-samba",
-   6593
+   6602
   ],
   [
    "r3f93d94b",
@@ -1495,6 +1541,16 @@
    "12:00",
    "berta-tofanelli",
    2330
+  ],
+  [
+   "r8bd0f4b6",
+   "Va Idosas Em Presidente Prudente — Espetáculo",
+   "teatro_cesar_cava",
+   "evento",
+   "2026-12-19",
+   "20:00",
+   "va-idosas-em-presidente-prudente-espetaculo",
+   0
   ],
   [
    "r2a38ec99",
@@ -1650,6 +1706,11 @@
   "japa-nk": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/dc81b003-e465-43d0-af8e-2ea3e61139b4/1779314444984-yajhgl.webp",
   "gustavo-borges": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/085a23ee-1d79-46f1-9011-869dfab39094/1796275365974-qr26r2.webp",
   "reis-e-fiori": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/eb25c0b9-7ebb-4348-a1d9-4c00a7d246ae/1779154864315-7veeng.webp",
-  "rogick": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/f8eadba3-62a8-478f-92af-6bb6d0316cfd/1796535389247-9rf9j6.webp"
+  "rogick": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/f8eadba3-62a8-478f-92af-6bb6d0316cfd/1796535389247-9rf9j6.webp",
+  "sambado": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/71767d31-b682-4214-b331-7efb8ed3a965/1779124523225-oswnmf.webp",
+  "anderson-chizzolini": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/a4336b71-4408-44d7-bffd-02bdaa40aeb0/1779124478077-cazz25.webp",
+  "fabricio-soares": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/814c656a-2bbf-47e4-becf-a752390e6cbf/1797049666670-n77uxu.webp",
+  "ze-renato-rafael-oficial": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/1ae10d98-3c68-421e-9fbf-527575e9c494/1781412509506-hpwpyp.webp",
+  "eu-topo": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/5de675f7-207b-4940-b597-c304fa7e1bcf/1797049114573-7ihahv.webp"
  }
 }
