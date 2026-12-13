@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-12",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-12T07:38)",
+ "coletado": "2026-12-13",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-13T16:30)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -702,7 +702,7 @@
    "generosTop": [
     "Teatro",
     "MPB",
-    "Rock"
+    "Forró"
    ],
    "avaliacoes": 2284,
    "nota": 4.8
@@ -948,6 +948,56 @@
     "Infantil",
     "MPB"
    ]
+  },
+  "brown_clube": {
+   "name": "Brown Clube",
+   "bairro": "Jardim dos Pioneiros",
+   "lat": -22.1394626,
+   "lng": -51.4066616,
+   "slug": "brown-clube-presidente-prudente-sp",
+   "tipo": "Ponto de interesse",
+   "genero": "Discotecagem",
+   "generosTop": [
+    "Discotecagem"
+   ]
+  },
+  "green_lounge_bar": {
+   "name": "Green Lounge & Bar",
+   "bairro": "Vila Malaman",
+   "lat": -22.1220918,
+   "lng": -51.402746,
+   "slug": "green-lounge-bar-presidente-prudente-sp",
+   "tipo": "Bar",
+   "genero": "Samba",
+   "generosTop": [
+    "Samba",
+    "Pagode"
+   ]
+  },
+  "hb_garden": {
+   "name": "HB GARDEN",
+   "bairro": "Vila Brasil",
+   "lat": -22.133102,
+   "lng": -51.374939,
+   "slug": "hb-garden-presidente-prudente-sp",
+   "tipo": "Salão de festas",
+   "genero": "Festival de Música",
+   "generosTop": [
+    "Festival de Música",
+    "Pagode"
+   ]
+  },
+  "ipanema_clube_de_presidente_prudente": {
+   "name": "Ipanema Clube de Presidente Prudente",
+   "bairro": "Uep6-S.1",
+   "lat": -22.1327361,
+   "lng": -51.3753672,
+   "slug": "ipanema-clube-de-presidente-prudente-presidente-prudente-sp",
+   "tipo": "Casa noturna",
+   "genero": "Festival de Música",
+   "generosTop": [
+    "Festival de Música"
+   ]
   }
  },
  "generos": {
@@ -1031,7 +1081,9 @@
    "r3e586b00": "Blues",
    "r506fb753": "Rock",
    "r0bf2b0e9": "Rock",
-   "r2f1e6214": "Rock"
+   "r2f1e6214": "Rock",
+   "ra369cd5b": "Rock",
+   "rab4989c8": "Rock"
   },
   "overdrive_music_bar": {
    "antigo8": "Rock",
@@ -1222,7 +1274,8 @@
    "r444c3195": "Samba",
    "r7ccccb98": "Samba",
    "r63cc2b8a": "Pagode",
-   "r64d870f2": "Sertanejo"
+   "r64d870f2": "Sertanejo",
+   "rdf20fbff": "Samba"
   },
   "cult_bar": {
    "antigo48": "Rock",
@@ -1304,7 +1357,8 @@
    "r3fb9374d": "Sertanejo",
    "rc5c7a9ef": "Sertanejo",
    "r3ce223b2": "Sertanejo",
-   "ra489ffe2": "Sertanejo"
+   "ra489ffe2": "Sertanejo",
+   "r84d2b5ef": "Sertanejo"
   },
   "dg_espetaria": {
    "r2a432d92": "Rock",
@@ -1384,269 +1438,19 @@
   },
   "ume_brasa_e_mar": {
    "r09276436": "Rock"
+  },
+  "green_lounge_bar": {
+   "r1b576566": "Samba",
+   "r4ca59b6e": "Pagode",
+   "r8d93429c": "Samba",
+   "ra0f512e0": "Samba",
+   "ra0fb8536": "Samba"
+  },
+  "brown_clube": {
+   "ra9fa72d8": "Discotecagem"
   }
  },
  "rows": [
-  [
-   "r622b9baa",
-   "Badalu Musical",
-   "presidente_prudente",
-   "Infantil",
-   "2026-12-12",
-   "11:00",
-   "badalu-musical",
-   0
-  ],
-  [
-   "r03edcad7",
-   "Elly Guimaraes",
-   "varanda_boa_vista",
-   "Samba",
-   "2026-12-12",
-   "12:00",
-   "elly-guimaraes",
-   6483
-  ],
-  [
-   "rbf595231",
-   "Soul do Samba",
-   "varanda_boa_vista",
-   "Samba",
-   "2026-12-12",
-   "12:00",
-   "soul-do-samba",
-   6601
-  ],
-  [
-   "rf7f7a908",
-   "Berta Tofanelli",
-   "varanda_boa_vista",
-   "Brasilidades",
-   "2026-12-12",
-   "12:00",
-   "berta-tofanelli",
-   2330
-  ],
-  [
-   "r42e327b4",
-   "Giovani Damazio",
-   "o_exquina_bar",
-   "Sertanejo",
-   "2026-12-12",
-   "14:00",
-   "giovani-damazio",
-   3189
-  ],
-  [
-   "r72688f0e",
-   "Sambadô",
-   "choperia_colina_bancarios",
-   "Samba",
-   "2026-12-12",
-   "15:00",
-   "sambado",
-   1756
-  ],
-  [
-   "r7bd9c2cc",
-   "Wilson Ferreira",
-   "cat_sesi_de_presidente_prudente",
-   "Dança",
-   "2026-12-12",
-   "15:00",
-   "wilson-ferreira",
-   0
-  ],
-  [
-   "r15033251",
-   "Anderson Chizzolini",
-   "presidente_prudente",
-   "MPB",
-   "2026-12-12",
-   "16:00",
-   "anderson-chizzolini",
-   2648
-  ],
-  [
-   "rf9dd5a3a",
-   "Zilvan",
-   "estacao_foodpark",
-   "Reggae",
-   "2026-12-12",
-   "18:00",
-   "zilvan",
-   2568
-  ],
-  [
-   "rf8a9da53",
-   "No Way Back",
-   "overdrive_music_bar",
-   "Rock",
-   "2026-12-12",
-   "18:30",
-   "no-way-back",
-   197
-  ],
-  [
-   "r1ae24b55",
-   "Fábio Henrique E Samuel",
-   "agrobar",
-   "Sertanejo",
-   "2026-12-12",
-   "19:00",
-   "fabio-henrique-e-samuel",
-   1053
-  ],
-  [
-   "r2baa69e0",
-   "Be Ogata",
-   "sal_grosso_choperia_e_petiscaria",
-   "Pop Rock",
-   "2026-12-12",
-   "19:00",
-   "be-ogata",
-   2699
-  ],
-  [
-   "r9ef2c682",
-   "Show Liga Joe Em Presidente Prudente — Pop Rock",
-   "tenis_clube",
-   "evento",
-   "2026-12-12",
-   "19:00",
-   "show-liga-joe-em-presidente-prudente-pop-rock",
-   0
-  ],
-  [
-   "r25f7daa4",
-   "Pagode da Gé — Pagode",
-   "bar_da_onca",
-   "evento",
-   "2026-12-12",
-   "20:00",
-   "pagode-da-ge-pagode",
-   0
-  ],
-  [
-   "r7c5f2896",
-   "Elly Guimaraes",
-   "restaurante_estrela_gourmet",
-   "Samba",
-   "2026-12-12",
-   "20:00",
-   "elly-guimaraes",
-   6483
-  ],
-  [
-   "rccced84d",
-   "Somzera",
-   "alphaville_bar_e_petiscaria",
-   "Brasilidades",
-   "2026-12-12",
-   "20:00",
-   "somzera",
-   716
-  ],
-  [
-   "r4bbf8a5a",
-   "Acústico Dos Meninos",
-   "o_exquina_bar",
-   "Brasilidades",
-   "2026-12-12",
-   "20:30",
-   "acustico-dos-meninos",
-   977
-  ],
-  [
-   "ra9b48295",
-   "Fabricio Soares",
-   "choperia_colina_bancarios",
-   "Flashback",
-   "2026-12-12",
-   "20:30",
-   "fabricio-soares",
-   3082
-  ],
-  [
-   "r2f1e6214",
-   "Fator 90",
-   "valete_bar",
-   "Rock",
-   "2026-12-12",
-   "21:00",
-   "fator-90",
-   0
-  ],
-  [
-   "r1357c1ff",
-   "Samba Do Caixa",
-   "villa_18_container_bar",
-   "Samba",
-   "2026-12-12",
-   "21:30",
-   "samba-do-caixa",
-   97
-  ],
-  [
-   "r9234574b",
-   "Pagode Do Nova",
-   "villa_18_container_bar",
-   "Pagode",
-   "2026-12-12",
-   "21:30",
-   "pagode-do-nova",
-   5464
-  ],
-  [
-   "r2654dc82",
-   "Biel Gama",
-   "new_york_lounge_nyl",
-   "Eletrônica",
-   "2026-12-12",
-   "23:00",
-   "biel-gama",
-   0
-  ],
-  [
-   "rcb254500",
-   "Rafael Lucas",
-   "new_york_lounge_nyl",
-   "Discotecagem",
-   "2026-12-12",
-   "23:00",
-   "rafael-lucas",
-   1967
-  ],
-  [
-   "rceca6dab",
-   "Dj Zampieri",
-   "new_york_lounge_nyl",
-   "Eletrônica",
-   "2026-12-12",
-   "23:00",
-   "dj-zampieri",
-   6956
-  ],
-  [
-   "r4e5c1161",
-   "Lucas Purga",
-   "alphaville_bar_e_petiscaria",
-   "Sertanejo",
-   "2026-12-13",
-   "12:00",
-   "lucas-purga",
-   972
-  ],
-  [
-   "ra49d2cca",
-   "Ze Renato & Rafael Oficial",
-   "choperia_colina_bancarios",
-   "Sertanejo",
-   "2026-12-13",
-   "12:30",
-   "ze-renato-rafael-oficial",
-   2073
-  ],
   [
    "r890283e3",
    "Denis Araujo",
@@ -1728,6 +1532,26 @@
    6601
   ],
   [
+   "r84d2b5ef",
+   "Robson Reis",
+   "arapuca_bar",
+   "Sertanejo",
+   "2026-12-13",
+   "20:30",
+   "robson-reis",
+   11172
+  ],
+  [
+   "rdf20fbff",
+   "Soul do Samba",
+   "bar_da_onca",
+   "Samba",
+   "2026-12-14",
+   "20:00",
+   "soul-do-samba",
+   6601
+  ],
+  [
    "r7c47671e",
    "Maysa Napoleao",
    "quinta_aula",
@@ -1745,6 +1569,16 @@
    "2026-12-17",
    "20:30",
    "grupo-rosa-dos-ventos",
+   0
+  ],
+  [
+   "reebafa6b",
+   "Baile Helipa Edição de Natal: música, Presidente Prudente — Festival de Música",
+   "ipanema_clube_de_presidente_prudente",
+   "evento",
+   "2026-12-18",
+   "23:30",
+   "baile-helipa-edicao-de-natal-musica-presidente-prudente-festival-de-musica",
    0
   ],
   [
@@ -1778,6 +1612,56 @@
    2330
   ],
   [
+   "r1b576566",
+   "THAIS ALMEIDA E NATHALIA",
+   "green_lounge_bar",
+   "Samba",
+   "2026-12-19",
+   "18:00",
+   "thais-almeida-e-nathalia",
+   0
+  ],
+  [
+   "r4ca59b6e",
+   "Tropa do Rafa",
+   "green_lounge_bar",
+   "Pagode",
+   "2026-12-19",
+   "18:00",
+   "tropa-do-rafa",
+   2720
+  ],
+  [
+   "r8d93429c",
+   "DJ NATAN",
+   "green_lounge_bar",
+   "Samba",
+   "2026-12-19",
+   "18:00",
+   "dj-natan",
+   0
+  ],
+  [
+   "ra0f512e0",
+   "DJ KORSHE",
+   "green_lounge_bar",
+   "Samba",
+   "2026-12-19",
+   "18:00",
+   "dj-korshe",
+   0
+  ],
+  [
+   "ra0fb8536",
+   "DJ FRENESI",
+   "green_lounge_bar",
+   "Samba",
+   "2026-12-19",
+   "18:00",
+   "dj-frenesi",
+   0
+  ],
+  [
    "r8bd0f4b6",
    "Va Idosas Em Presidente Prudente — Espetáculo",
    "teatro_cesar_cava",
@@ -1785,6 +1669,26 @@
    "2026-12-19",
    "20:00",
    "va-idosas-em-presidente-prudente-espetaculo",
+   0
+  ],
+  [
+   "ra369cd5b",
+   "Gran Verano",
+   "valete_bar",
+   "Rock",
+   "2026-12-19",
+   "20:00",
+   "gran-verano",
+   3302
+  ],
+  [
+   "rab4989c8",
+   "Better Fly",
+   "valete_bar",
+   "Rock",
+   "2026-12-19",
+   "20:00",
+   "better-fly",
    0
   ],
   [
@@ -1806,6 +1710,26 @@
    "20:00",
    "fabricio-soares",
    3082
+  ],
+  [
+   "ra9fa72d8",
+   "Dj Will",
+   "brown_clube",
+   "Discotecagem",
+   "2026-12-19",
+   "23:00",
+   "dj-will",
+   9112
+  ],
+  [
+   "rcf99eba7",
+   "Fagulha Faz Festa - FFF8: música, Presidente Prudente — Festival de Eletrônico",
+   "new_york_lounge_nyl",
+   "evento",
+   "2026-12-19",
+   "23:00",
+   "fagulha-faz-festa-fff8-musica-presidente-prudente-festival-de-eletronico",
+   0
   ],
   [
    "r2a38ec99",
@@ -1836,6 +1760,16 @@
    "21:00",
    "cocktail-jam",
    3605
+  ],
+  [
+   "rf23fc6ec",
+   "Ressaca do Peru: música, Presidente Prudente — Festival de Música",
+   "hb_garden",
+   "evento",
+   "2026-12-26",
+   "23:00",
+   "ressaca-do-peru-musica-presidente-prudente-festival-de-musica",
+   0
   ],
   [
    "re26aec18",
@@ -2012,6 +1946,8 @@
   "rafael-lucas": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/50675264-d7d7-40e8-b352-d038971932c0/1780539377727-os1qgl.webp",
   "dz6": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/14c78552-5403-41de-8e9d-bc41da055125/1779155457439-9rtsea.webp",
   "matheus-e-turelli": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/adffa1d1-0194-478e-abe1-08b1bd654844/1797071804226-52tqrp.webp",
-  "pedro-sanchez-e-thiago": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/9848aa87-1c06-4444-8071-edf5189f41d4/1797071801759-aecx6d.webp"
+  "pedro-sanchez-e-thiago": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/9848aa87-1c06-4444-8071-edf5189f41d4/1797071801759-aecx6d.webp",
+  "gran-verano": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/5c4255e9-1aa2-4966-a5ee-b492c73c7c45/1779198667173-0fgxri.webp",
+  "dj-will": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/6e8dd3bd-a257-405e-b70e-78f780d3f5ff/1784952442168-z8t7p9.webp"
  }
 }
