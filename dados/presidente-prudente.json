@@ -1,6 +1,6 @@
 {
  "coletado": "2026-12-13",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-13T16:30)",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-13T16:35)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -1499,7 +1499,8 @@
    "2026-12-13",
    "17:00",
    "nego-dan",
-   0
+   0,
+   "ev-bf029085"
   ],
   [
    "r6be8adca",
@@ -1509,7 +1510,8 @@
    "2026-12-13",
    "18:00",
    "3nos",
-   0
+   0,
+   "ev-6be8adca"
   ],
   [
    "ra22c9b52",
@@ -1669,7 +1671,8 @@
    "2026-12-19",
    "20:00",
    "va-idosas-em-presidente-prudente-espetaculo",
-   0
+   0,
+   "ev-8bd0f4b6"
   ],
   [
    "ra369cd5b",
