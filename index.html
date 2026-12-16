@@ -5401,15 +5401,15 @@ function grupoDe(genero){
 function nhIcGrupo(s){var a=NH_GG[s];return '<span class="nh-ic" style="width:24px;height:24px" aria-hidden="true"><span style="inset:'+a[1]+'"><img src="'+a[0]+'" alt=""></span></span>';}
 var nhGen=null,nhPvIdx=0;
 function nhTodos(){return events.filter(function(e){return e.venueKey&&!jaPassou(e);});}
-function nhBase(){return nhTodos();}
-// dias da semana: a mesma faixa da agenda; tocar num dia abre os rolês dele
+function nhBase(){var l=nhTodos();if(!nhSemDia) return l;var k=dkey(nhSemDia);return l.filter(function(e){return dkey(e.date)===k;});} // dia escolhido na faixa da Home filtra as seções
+// dias da semana: a mesma faixa da agenda; tocar num dia filtra a Home por ele (tocar de novo volta a todos os dias)
 var nhSemDia=null;
 function renderNhSemana(){
   var faixa=document.getElementById('nh-sem-faixa'),x=faixa.scrollLeft,hoje=dayStart(NOW),ini=addDays(hoje,-hoje.getDay()),por=rolesPorDia(),marc={},ult=hoje;
   if(!CLIMA.dias&&state.city.slug) loadClima();
   agendaItems().forEach(function(e){var k=dkey(e.date);(marc[k]=marc[k]||[]).push(e);});
   for(var k in por) if(por[k][0].date>ult) ult=por[k][0].date;
-  ult=dayStart(ult);var fim=addDays(ult,6-ult.getDay()),dias=[],h='',sel=dkey(nhSemDia||hoje);
+  ult=dayStart(ult);var fim=addDays(ult,6-ult.getDay()),dias=[],h='',sel=nhSemDia?dkey(nhSemDia):'';
   for(var d=ini;d<=fim;d=addDays(d,1)){dias.push(d);var kd=dkey(d);h+=diaHtml(d,marc[kd],(por[kd]||[]).length,kd===sel);}
   faixa.innerHTML=h;faixa.scrollLeft=x;
   var pv=document.getElementById('nh-sem-prev'),nx=document.getElementById('nh-sem-next');
@@ -5417,7 +5417,9 @@ function renderNhSemana(){
   var mes=function(){var i=idx();mesFaixa(dias.slice(i,i+7),document.getElementById('nh-sem-mes'));pv.disabled=i<=0;nx.disabled=i+7>=dias.length;};
   var vai=function(n){faixa.scrollTo({left:Math.max(0,Math.min(dias.length-7,idx()+n))*passo(),behavior:reduceMotion?'auto':'smooth'});};
   pv.onclick=function(){vai(-7);};nx.onclick=function(){vai(7);};faixa.onscroll=mes;mes();
-  faixa.querySelectorAll('[data-day]').forEach(function(b){b.onclick=function(){var d=new Date(+b.getAttribute('data-day'));nhSemDia=d;renderNhSemana();abrirDia(d,false,function(){nhSemDia=null;renderNhSemana();});};});
+  faixa.querySelectorAll('[data-day]').forEach(function(b){if(b.getAttribute('aria-pressed')==='true') b.setAttribute('aria-label',b.getAttribute('aria-label')+'. Tocar de novo mostra todos os dias');
+    b.onclick=function(){var d=new Date(+b.getAttribute('data-day'));nhSemDia=nhSemDia&&dkey(nhSemDia)===dkey(d)?null:d;nhPvIdx=0;nhGen=null;nhFix=null;renderNh();
+      ['nh-pvr','nh-perto','nh-fds','nh-grid','nh-chips'].forEach(function(id){var x=document.getElementById(id);if(x) x.scrollLeft=0;});nhDots(document.getElementById('nh-pvr').children.length,0);};});
 }
 function nhUnico(l){var v={};return l.filter(function(e){var k=norm(e.name);if(v[k]) return false;v[k]=1;return true;});}
 function nhDia(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');}
@@ -5428,7 +5430,7 @@ function nhAgendados(){var hoje=dayStart(NOW);return Object.keys(state.going).fi
 function nhFeita(k){if(k==='agenda') return nhAgendados()>0;if(k==='lugar') return Object.keys(FAV_LOCAIS).length>0;try{return !!localStorage.getItem('radar-cupom-pego');}catch(e){return false;}}
 function nhAte(){var h=dayStart(NOW);return addDays(h,(7-h.getDay())%7);}
 function nhPvLista(){
-  var lim=+NOW+7*864e5,base=nhBase().filter(function(e){return +e.date<lim&&!e.meu&&!cansado(e);}); // o rolê que a pessoa criou não é recomendação
+  var lim=nhSemDia?Infinity:+NOW+7*864e5,base=nhBase().filter(function(e){return +e.date<lim&&!e.meu&&!cansado(e);}); // o rolê que a pessoa criou não é recomendação
   var pts=function(e){return (e.scH||0)-(semFotoHc(e)?15:0);} // score do motor na Home;
   return nhUnico(base.sort(function(a,b){return pts(b)-pts(a)||(a.date-b.date);})).slice(0,5);
 }
@@ -5585,7 +5587,7 @@ function renderNh(){
   renderNhGostar(base);
   renderNhPromos();renderNhCardapio();
   var perto=rebaixar(nhUnico(base.slice().sort(function(a,b){return (a.dist-b.dist)||(a.date-b.date);})).slice(0,10),fadRole);
-  document.getElementById('nh-perto').innerHTML=perto.map(tileHtml).join('')||'<p class="nh-vazio">Nenhum rolê por perto agora.</p>';
+  document.getElementById('nh-perto').innerHTML=perto.map(tileHtml).join('')||'<p class="nh-vazio">'+(nhSemDia?'Nenhum rolê neste dia.':'Nenhum rolê por perto agora.')+'</p>';
   var fds=rebaixar(nhUnico(base.filter(function(e){var d=dayDiff(e.date),w=e.date.getDay();return d<=7&&(w===5||w===6||w===0);}).sort(byList)).slice(0,10),fadRole);
   document.getElementById('nh-fds-s').hidden=!fds.length;
   document.getElementById('nh-fds').innerHTML=fds.map(tileHtml).join('');
