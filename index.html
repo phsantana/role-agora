@@ -715,9 +715,7 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .nov-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:24px 24px 0}
 .nov-chip{display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:1000px;background:#F5F5F5;color:#525252;font:400 12px/1.5 var(--body);max-width:100%}
 .nov-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nov-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding-top:24px;min-height:16px}
-.nov-dots i{width:8px;height:8px;border-radius:50%;background:#F9CFE8}
-.nov-dots i.on{width:16px;height:16px;background:#D10A87}
+.nov-dots{display:flex;justify-content:center;align-items:center;gap:6px;padding-top:24px;min-height:16px}
 .nov-botoes{margin-top:auto;display:flex;gap:8px;padding:24px 24px max(24px,env(safe-area-inset-bottom,0px))}
 .nov-botoes .btn{flex:1 1 0;min-width:0}
 .nov-botoes svg{width:16px;height:16px}
@@ -776,8 +774,10 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .nh-cars::-webkit-scrollbar{display:none}
 .nh-cars>.nh-ms{flex:0 0 calc(100% - 28px);scroll-snap-align:start;box-sizing:border-box}
 .nh-cars-dots{display:flex;justify-content:center;gap:6px;margin-top:-28px}
-.nh-cars-dots i{width:6px;height:6px;border-radius:50%;background:#F9CFE8;transition:all .2s}
-.nh-cars-dots i.on{width:16px;border-radius:1000px;background:#D10A87}
+/* indicador de carrossel padrão (todas as telas): bolinha 6px rosa claro; a atual vira pílula 16px rosa */
+.nov-dots i,.nh-cars-dots i,.orc-dots i,.nh-dots i,.nh-gdots i,.hh-dots button,.it-dot{display:block;flex:none;width:6px;height:6px;padding:0;border:0;border-radius:1000px;background:#F9CFE8;transition:width .2s,background .2s}
+.nov-dots i.on,.nh-cars-dots i.on,.orc-dots i.on,.nh-dots i.on,.nh-gdots i.on,.hh-dots button[aria-current],.it-dot[aria-selected=true]{width:16px;background:#D10A87}
+.hh-dots button,.it-dot{cursor:pointer}
 .nh-cars-dots+.nh-sec{margin-top:-16px}
 .nh-orc .in{width:auto;right:24px}
 .nh-orc .rod p{width:auto;flex:1}
@@ -828,8 +828,6 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .orc-nm{font:700 16px/1.3 var(--display);color:#171717;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .orc-on{display:flex;align-items:center;gap:4px;font:400 12px/1.5 var(--body);color:#737373}
 .orc-dots{display:flex;justify-content:center;gap:6px;min-height:6px}
-.orc-dots i{width:6px;height:6px;border-radius:50%;background:#F9CFE8;transition:all .2s}
-.orc-dots i.on{width:16px;border-radius:1000px;background:#D10A87}
 .orc-det{padding:16px 24px max(24px,env(safe-area-inset-bottom,0px))}
 .orc-resumo{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:#FEF3FA}
 .orc-resumo>div:first-child{display:flex;align-items:baseline;justify-content:space-between}
@@ -1449,9 +1447,7 @@ html.home-on.busca-home .navbar{z-index:15} /* a Home (z 19) cobre a navbar enqu
 .hh-dest b{font-family:var(--display);font-size:20px;line-height:1.3;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hh-dest span span{font-size:12px}
 .hh-dest img{width:96px;height:96px;border-radius:var(--r-xsm);object-fit:cover;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.hh-dots{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:16px;margin-top:8px}
-.hh-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#fff;opacity:.6;cursor:pointer}
-.hh-dots button[aria-current]{width:16px;height:16px;opacity:1}
+.hh-dots{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px}
 /* atalho de cupons: botão verde redondo com o número em selo vermelho (Figma 1682:61049) */
 .hh-cupons{position:relative;flex:none;margin-left:auto;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;cursor:pointer}
 .hh-cupons .n{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 4px;border-radius:var(--r-pill);background:var(--live);color:#fff;font-size:12px;font-weight:600;line-height:24px;text-align:center}
@@ -1724,9 +1720,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .nh-pv .tx{position:absolute;z-index:1;left:24px;right:24px;bottom:32px;display:flex;flex-direction:column;gap:2px}
 .nh-pv small{font:400 12px/1.5 var(--body);color:rgba(255,255,255,.88);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nh-pv b{font:700 18px/1.3 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.nh-dots{position:absolute;z-index:2;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;pointer-events:none}
-.nh-dots img{display:block;width:8px;height:8px}
-.nh-dots img.on{width:16px;height:16px}
+.nh-dots{position:absolute;z-index:2;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
 .nh-chips{display:flex;gap:8px;margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 .nh-chip{flex:none;display:flex;align-items:center;justify-content:center;padding:8px 16px;border:1px solid #F5F5F5;border-radius:1000px;background:#F5F5F5;color:#525252;font:400 12px/1.5 var(--body);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .nh-chip[aria-pressed=true]{background:#D10A87;border-color:#D10A87;color:#fff;font-weight:700}
@@ -1744,9 +1738,7 @@ html.home-on .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .nh-nm{font:600 14px/1.5 var(--body);color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nh-meta{display:flex;align-items:center;gap:4px;min-width:0;font:400 12px/1.5 var(--body);color:#525252}
 .nh-meta>span:last-child{flex:1 0 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nh-gdots{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px}
-.nh-gdots img{display:block;width:8px;height:8px}
-.nh-gdots img.on{width:16px;height:16px}
+.nh-gdots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
 .nh-mapa{position:relative;height:144px;border-radius:var(--r-lg);overflow:hidden;background:#E5E5E5;cursor:pointer;isolation:isolate;transition:transform .12s ease}
 .nh-mapa:active{transform:scale(.99)}
 .nh-mapa .mt{position:absolute;inset:0;isolation:isolate}
@@ -2374,9 +2366,7 @@ html.it-on{overflow:hidden}
 .it-slide.on{opacity:1;transform:none;visibility:visible}
 .it-h{margin:0;font:700 24px/1.3 var(--display);color:#fff}
 .it-p{margin:8px auto 0;max-width:300px;font:400 14px/1.5 var(--body);color:rgba(255,255,255,.8)}
-.it-dots{display:flex;align-items:center;gap:8px;margin:8px 0 24px}
-.it-dot{width:8px;height:8px;padding:0;border:0;border-radius:var(--r-pill);background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s ease,background .3s ease}
-.it-dot[aria-selected=true]{width:24px;background:var(--action)}
+.it-dots{display:flex;align-items:center;gap:6px;margin:8px 0 24px}
 .it-dot:focus-visible,.it-sem:focus-visible,.intro .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .it-sem{display:flex;align-items:center;gap:4px;margin-top:12px;padding:12px 16px;border:0;border-radius:var(--r-pill);background:none;color:#fff;font:600 14px/1.5 var(--body);cursor:pointer}
 .it-sem:hover{background:rgba(255,255,255,.08)}
@@ -5458,7 +5448,7 @@ function nhGeneros(base){
 }
 function nhLi(e){return '<button type="button" class="nh-li" data-nh-ev="'+e.id+'" aria-label="'+esc(e.name)+', '+esc(nhOnde(e))+', '+quando(e.date)+'">'+skImg(e)+'<span class="tx"><span class="nh-nm">'+esc(e.name)+'</span>'+nhMeta(e)+'</span></button>';}
 function nhCard(e){return '<button type="button" class="nh-card" data-nh-ev="'+e.id+'" aria-label="'+esc(e.name)+', '+esc(nhOnde(e))+', '+quando(e.date)+'">'+skImg(e)+'<span class="tx"><span class="nh-nm">'+esc(e.name)+'</span><span class="nh-meta">'+nhIc('cal',12)+'<span>'+esc(nhQuando(e))+'</span></span></span></button>';}
-function nhGdots(n,i){document.getElementById('nh-gdots').innerHTML=n>1?Array.apply(null,{length:n}).map(function(_,k){return '<img'+(k===i?' class="on" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSImIzE5NTsmIzEyOTt0b21vcy9Eb3QiPgo8Y2lyY2xlIGlkPSJDaGVja2VkPVRydWUiIGN4PSI4IiBjeT0iOCIgcj0iOCIgZmlsbD0iI0QxMEE4NyIvPgo8L2c+Cjwvc3ZnPgo="':' src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDggOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMTk1OyYjMTI5O3RvbW9zL0RvdCI+CjxjaXJjbGUgaWQ9IkNoZWNrZWQ9RmFsc2UiIG9wYWNpdHk9IjAuNCIgY3g9IjQiIGN5PSI0IiByPSI0IiBmaWxsPSIjRDEwQTg3Ii8+CjwvZz4KPC9zdmc+Cg=="')+' alt="">';}).join(''):'';}
+function nhGdots(n,i){document.getElementById('nh-gdots').innerHTML=n>1?Array.apply(null,{length:n}).map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>';}).join(''):'';}
 var NH_TODOS='Todos';
 function renderNhGostar(base){base=base.filter(function(e){return !e.meu;});
   // "Todos" (primeiro e padrão): os rolês de todos os gêneros dos chips, ou seja, o que mais tem a ver com a pessoa
@@ -5474,7 +5464,7 @@ function renderNhGostar(base){base=base.filter(function(e){return !e.meu;});
   var g=document.getElementById('nh-grid'),sl=nhFix?g.scrollLeft:0;g.innerHTML=cols||'<p class="nh-vazio">Nenhum rolê desse gênero agora.</p>';g.scrollLeft=sl;nhGdots(Math.ceil(it.length/2),0);motorObservar();
   document.getElementById('nh-gostar').hidden=!gs.length;
 }
-function nhDots(n,i){var d=document.getElementById('nh-dots');d.innerHTML=n>1?Array.apply(null,{length:n}).map(function(_,k){return '<img'+(k===i?' class="on" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSImIzE5NTsmIzEyOTt0b21vcy9Eb3QiPgo8Y2lyY2xlIGlkPSJDaGVja2VkPVRydWUiIGN4PSI4IiBjeT0iOCIgcj0iOCIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K"':' src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDggOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMTk1OyYjMTI5O3RvbW9zL0RvdCI+CjxjaXJjbGUgaWQ9IkNoZWNrZWQ9RmFsc2UiIG9wYWNpdHk9IjAuNCIgY3g9IjQiIGN5PSI0IiByPSI0IiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo="')+' alt="">';}).join(''):'';}
+function nhDots(n,i){var d=document.getElementById('nh-dots');d.innerHTML=n>1?Array.apply(null,{length:n}).map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>';}).join(''):'';}
 /* ---------- Mapa minimalista de "Pertinho de você": dados do OpenStreetMap (blocos vetoriais do OpenFreeMap), sem nenhum texto ----------
    Desenha só ruas, áreas verdes e água num canvas. Prudente vem embutida (mapa_sem_texto.py → data/mapa/prudente.json);
    nas outras cidades os blocos são buscados direto no OpenFreeMap e lidos aqui (formato Mapbox Vector Tile). */
