@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-13",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-13T16:35)",
+ "coletado": "2026-12-17",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-17T19:51)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -998,6 +998,14 @@
    "generosTop": [
     "Festival de Música"
    ]
+  },
+  "burburinho_bar": {
+   "name": "Burburinho Bar",
+   "bairro": "Jardim Caiçara",
+   "lat": -22.1293445,
+   "lng": -51.4011588,
+   "slug": "burburinho-bar",
+   "foto": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/venues/31a7d435-26ed-40e4-bb65-91b4a4037df6/1797193761810-vp9d2c.webp"
   }
  },
  "generos": {
@@ -1031,7 +1039,8 @@
    "r9f8be50a": "Sertanejo",
    "rc73569ad": "Sertanejo",
    "r400ffa53": "Encontros e Palestras",
-   "r1ae24b55": "Sertanejo"
+   "r1ae24b55": "Sertanejo",
+   "r204bb005": "Sertanejo"
   },
   "varanda_boa_vista": {
    "antigo2": "Sertanejo",
@@ -1116,7 +1125,9 @@
    "r1357c1ff": "Samba",
    "r9234574b": "Pagode",
    "ra22c9b52": "Pagode",
-   "rfb64f125": "Samba"
+   "rfb64f125": "Samba",
+   "r2a090d87": "Pagode",
+   "r5935fcf8": "Samba"
   },
   "seu_bastiao_pub": {
    "antigo12": "Eletrônica",
@@ -1160,7 +1171,9 @@
    "reaa2de67": "Brasilidades",
    "r460458e4": "Sertanejo",
    "r4c8114b8": "Sertanejo",
-   "r55021a42": "Eletrônica"
+   "r55021a42": "Eletrônica",
+   "r12669d25": "Eletrônica",
+   "r4aecca97": "Sertanejo"
   },
   "fabrica_gastrobar": {
    "antigo15": "Rock",
@@ -1179,7 +1192,8 @@
    "r52ba18b6": "Rock",
    "r6364c34a": "Rock",
    "r890ef37e": "Axé",
-   "rd4c87411": "Rock"
+   "rd4c87411": "Rock",
+   "r737d0889": "Rock"
   },
   "new_york_lounge_nyl": {
    "antigo16": "Discotecagem",
@@ -1275,7 +1289,9 @@
    "r7ccccb98": "Samba",
    "r63cc2b8a": "Pagode",
    "r64d870f2": "Sertanejo",
-   "rdf20fbff": "Samba"
+   "rdf20fbff": "Samba",
+   "r55503e60": "Samba",
+   "rba9aeaad": "Pagode"
   },
   "cult_bar": {
    "antigo48": "Rock",
@@ -1289,7 +1305,8 @@
    "r2e6fde41": "Pop Rock",
    "rf6296119": "Rock",
    "r917bc63d": "Pop Rock",
-   "r89d5cee2": "Pop"
+   "r89d5cee2": "Pop",
+   "r65b676bb": "Rock"
   },
   "quinta_aula": {
    "rb1ca2ffe": "Pop",
@@ -1304,7 +1321,8 @@
    "rec0a6597": "Eletrônica",
    "r2a53e187": "Pagode",
    "rbf029085": "Pagode",
-   "r7c47671e": "Eletrônica"
+   "r7c47671e": "Eletrônica",
+   "r081baa51": "Pop"
   },
   "vo_laura_gourmet": {
    "r56e0e4a0": "Sertanejo",
@@ -1319,7 +1337,8 @@
    "rbc93d4cf": "Encontros e Palestras",
    "rc5b602ea": "Sertanejo",
    "rcbbd209c": "Sertanejo",
-   "r638ce6cd": "Sertanejo"
+   "r638ce6cd": "Sertanejo",
+   "r72a157d0": "Sertanejo"
   },
   "sesc_thermas": {
    "r620d9408": "Teatro",
@@ -1344,7 +1363,8 @@
    "r9f39b084": "Sertanejo",
    "r84f55ed6": "Sertanejo",
    "rf9dd5a3a": "Reggae",
-   "r6be8adca": "Reggae"
+   "r6be8adca": "Reggae",
+   "r3b287f0d": "Rock"
   },
   "bar_da_12": {
    "rc898dd65": "Forró",
@@ -1430,7 +1450,8 @@
   "o_exquina_bar": {
    "r42e327b4": "Sertanejo",
    "r4bbf8a5a": "Brasilidades",
-   "r890283e3": "Sertanejo"
+   "r890283e3": "Sertanejo",
+   "rb5c43ad3": "Country"
   },
   "prudentina_chopperia_e_petiscaria": {
    "rae3e4b0a": "Pagode",
@@ -1452,106 +1473,14 @@
  },
  "rows": [
   [
-   "r890283e3",
-   "Denis Araujo",
-   "o_exquina_bar",
-   "Sertanejo",
-   "2026-12-13",
-   "14:00",
-   "denis-araujo",
-   19222
-  ],
-  [
-   "r788a4189",
-   "Fabricio Soares",
-   "sal_grosso_choperia_e_petiscaria",
-   "Flashback",
-   "2026-12-13",
-   "16:00",
-   "fabricio-soares",
-   3082
-  ],
-  [
-   "rfc738e5d",
-   "Seu Cocó",
-   "presidente_prudente",
-   "Performance",
-   "2026-12-13",
-   "16:00",
-   "seu-coco",
+   "r081baa51",
+   "Bruno José",
+   "quinta_aula",
+   "Pop",
+   "2026-12-17",
+   "18:30",
+   "bruno-jose",
    0
-  ],
-  [
-   "r2a53e187",
-   "Eu Topo",
-   "quinta_aula",
-   "Pagode",
-   "2026-12-13",
-   "17:00",
-   "eu-topo",
-   464
-  ],
-  [
-   "rbf029085",
-   "Nego Dan",
-   "quinta_aula",
-   "Pagode",
-   "2026-12-13",
-   "17:00",
-   "nego-dan",
-   0,
-   "ev-bf029085"
-  ],
-  [
-   "r6be8adca",
-   "3nós",
-   "estacao_foodpark",
-   "Reggae",
-   "2026-12-13",
-   "18:00",
-   "3nos",
-   0,
-   "ev-6be8adca"
-  ],
-  [
-   "ra22c9b52",
-   "Qdahorapp",
-   "villa_18_container_bar",
-   "Pagode",
-   "2026-12-13",
-   "20:00",
-   "qdahorapp",
-   540
-  ],
-  [
-   "rfb64f125",
-   "Soul do Samba",
-   "villa_18_container_bar",
-   "Samba",
-   "2026-12-13",
-   "20:00",
-   "soul-do-samba",
-   6601
-  ],
-  [
-   "r84d2b5ef",
-   "Robson Reis",
-   "arapuca_bar",
-   "Sertanejo",
-   "2026-12-13",
-   "20:30",
-   "robson-reis",
-   11172
-  ],
-  [
-   "rdf20fbff",
-   "Soul do Samba",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-14",
-   "20:00",
-   "soul-do-samba",
-   6601
   ],
   [
    "r7c47671e",
@@ -1564,6 +1493,36 @@
    15441
   ],
   [
+   "r55503e60",
+   "Samba E Suor",
+   "bar_da_onca",
+   "Samba",
+   "2026-12-17",
+   "20:00",
+   "samba-e-suor",
+   2318
+  ],
+  [
+   "rb5c43ad3",
+   "Suy Correia",
+   "o_exquina_bar",
+   "Country",
+   "2026-12-17",
+   "20:00",
+   "suy-correia",
+   10081
+  ],
+  [
+   "r72a157d0",
+   "Diego Costta",
+   "vo_laura_gourmet",
+   "Sertanejo",
+   "2026-12-17",
+   "20:30",
+   "diego-costta",
+   11692
+  ],
+  [
    "rb3e0203e",
    "Grupo Rosa dos Ventos",
    "presidente_prudente",
@@ -1572,6 +1531,56 @@
    "20:30",
    "grupo-rosa-dos-ventos",
    0
+  ],
+  [
+   "r204bb005",
+   "Bruna Michelle",
+   "agrobar",
+   "Sertanejo",
+   "2026-12-18",
+   "20:00",
+   "bruna-michelle",
+   7831
+  ],
+  [
+   "rba9aeaad",
+   "Grupo TeDeJota",
+   "bar_da_onca",
+   "Pagode",
+   "2026-12-18",
+   "20:00",
+   "grupo-tedejota",
+   16525
+  ],
+  [
+   "r2a090d87",
+   "Grupo Batukada Nossa",
+   "villa_18_container_bar",
+   "Pagode",
+   "2026-12-18",
+   "21:30",
+   "grupo-batukada-nossa",
+   6311
+  ],
+  [
+   "r12669d25",
+   "DJ Misper",
+   "seu_bastiao_pub",
+   "Eletrônica",
+   "2026-12-18",
+   "22:00",
+   "dj-misper",
+   1927
+  ],
+  [
+   "r4aecca97",
+   "Lucas & Kaike",
+   "seu_bastiao_pub",
+   "Sertanejo",
+   "2026-12-18",
+   "22:00",
+   "lucas-kaike",
+   591
   ],
   [
    "reebafa6b",
@@ -1664,6 +1673,16 @@
    0
   ],
   [
+   "r65b676bb",
+   "Level 30",
+   "cult_bar",
+   "Rock",
+   "2026-12-19",
+   "20:00",
+   "level-30",
+   190
+  ],
+  [
    "r8bd0f4b6",
    "Va Idosas Em Presidente Prudente — Espetáculo",
    "teatro_cesar_cava",
@@ -1715,6 +1734,26 @@
    3082
   ],
   [
+   "r5935fcf8",
+   "Nós Somos Do Interior",
+   "villa_18_container_bar",
+   "Samba",
+   "2026-12-19",
+   "21:30",
+   "nos-somos-do-interior",
+   0
+  ],
+  [
+   "r737d0889",
+   "Cavernous",
+   "fabrica_gastrobar",
+   "Rock",
+   "2026-12-19",
+   "22:00",
+   "cavernous",
+   1804
+  ],
+  [
    "ra9fa72d8",
    "Dj Will",
    "brown_clube",
@@ -1753,6 +1792,17 @@
    "14:00",
    "galo",
    1366
+  ],
+  [
+   "r3b287f0d",
+   "Raiz Urbana",
+   "estacao_foodpark",
+   "Rock",
+   "2026-12-20",
+   "18:00",
+   "raiz-urbana",
+   0,
+   "ev-3b287f0d"
   ],
   [
    "r09276436",
@@ -1951,6 +2001,7 @@
   "matheus-e-turelli": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/adffa1d1-0194-478e-abe1-08b1bd654844/1797071804226-52tqrp.webp",
   "pedro-sanchez-e-thiago": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/9848aa87-1c06-4444-8071-edf5189f41d4/1797071801759-aecx6d.webp",
   "gran-verano": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/5c4255e9-1aa2-4966-a5ee-b492c73c7c45/1779198667173-0fgxri.webp",
-  "dj-will": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/6e8dd3bd-a257-405e-b70e-78f780d3f5ff/1784952442168-z8t7p9.webp"
+  "dj-will": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/6e8dd3bd-a257-405e-b70e-78f780d3f5ff/1784952442168-z8t7p9.webp",
+  "level-30": "https://wasuztoskiwrfeyiofgl.supabase.co/storage/v1/object/public/event-images/artists/15392cd2-d611-4902-a71d-fce9ce97aaf4/1774116640147-50abrg.webp"
  }
 }
