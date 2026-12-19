@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-17",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-17T19:51)",
+ "coletado": "2026-12-19",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-19T20:54)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -587,8 +587,7 @@
    "tipo": "Centro cultural",
    "genero": "Bloco de rua",
    "generosTop": [
-    "Bloco de rua",
-    "Teatro"
+    "Bloco de rua"
    ],
    "avaliacoes": 141,
    "nota": 4.8
@@ -1127,7 +1126,8 @@
    "ra22c9b52": "Pagode",
    "rfb64f125": "Samba",
    "r2a090d87": "Pagode",
-   "r5935fcf8": "Samba"
+   "r5935fcf8": "Samba",
+   "ra600e3b1": "Pagode"
   },
   "seu_bastiao_pub": {
    "antigo12": "Eletrônica",
@@ -1173,7 +1173,8 @@
    "r4c8114b8": "Sertanejo",
    "r55021a42": "Eletrônica",
    "r12669d25": "Eletrônica",
-   "r4aecca97": "Sertanejo"
+   "r4aecca97": "Sertanejo",
+   "r1e78b8c8": "Sertanejo"
   },
   "fabrica_gastrobar": {
    "antigo15": "Rock",
@@ -1322,7 +1323,9 @@
    "r2a53e187": "Pagode",
    "rbf029085": "Pagode",
    "r7c47671e": "Eletrônica",
-   "r081baa51": "Pop"
+   "r081baa51": "Pop",
+   "r45b0d25e": "Pop",
+   "r47d98e9b": "Pagode"
   },
   "vo_laura_gourmet": {
    "r56e0e4a0": "Sertanejo",
@@ -1378,7 +1381,8 @@
    "rc5c7a9ef": "Sertanejo",
    "r3ce223b2": "Sertanejo",
    "ra489ffe2": "Sertanejo",
-   "r84d2b5ef": "Sertanejo"
+   "r84d2b5ef": "Sertanejo",
+   "r0a1d4153": "Sertanejo"
   },
   "dg_espetaria": {
    "r2a432d92": "Rock",
@@ -1473,156 +1477,6 @@
  },
  "rows": [
   [
-   "r081baa51",
-   "Bruno José",
-   "quinta_aula",
-   "Pop",
-   "2026-12-17",
-   "18:30",
-   "bruno-jose",
-   0
-  ],
-  [
-   "r7c47671e",
-   "Maysa Napoleao",
-   "quinta_aula",
-   "Eletrônica",
-   "2026-12-17",
-   "18:30",
-   "maysa-napoleao",
-   15441
-  ],
-  [
-   "r55503e60",
-   "Samba E Suor",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-17",
-   "20:00",
-   "samba-e-suor",
-   2318
-  ],
-  [
-   "rb5c43ad3",
-   "Suy Correia",
-   "o_exquina_bar",
-   "Country",
-   "2026-12-17",
-   "20:00",
-   "suy-correia",
-   10081
-  ],
-  [
-   "r72a157d0",
-   "Diego Costta",
-   "vo_laura_gourmet",
-   "Sertanejo",
-   "2026-12-17",
-   "20:30",
-   "diego-costta",
-   11692
-  ],
-  [
-   "rb3e0203e",
-   "Grupo Rosa dos Ventos",
-   "presidente_prudente",
-   "Performance",
-   "2026-12-17",
-   "20:30",
-   "grupo-rosa-dos-ventos",
-   0
-  ],
-  [
-   "r204bb005",
-   "Bruna Michelle",
-   "agrobar",
-   "Sertanejo",
-   "2026-12-18",
-   "20:00",
-   "bruna-michelle",
-   7831
-  ],
-  [
-   "rba9aeaad",
-   "Grupo TeDeJota",
-   "bar_da_onca",
-   "Pagode",
-   "2026-12-18",
-   "20:00",
-   "grupo-tedejota",
-   16525
-  ],
-  [
-   "r2a090d87",
-   "Grupo Batukada Nossa",
-   "villa_18_container_bar",
-   "Pagode",
-   "2026-12-18",
-   "21:30",
-   "grupo-batukada-nossa",
-   6311
-  ],
-  [
-   "r12669d25",
-   "DJ Misper",
-   "seu_bastiao_pub",
-   "Eletrônica",
-   "2026-12-18",
-   "22:00",
-   "dj-misper",
-   1927
-  ],
-  [
-   "r4aecca97",
-   "Lucas & Kaike",
-   "seu_bastiao_pub",
-   "Sertanejo",
-   "2026-12-18",
-   "22:00",
-   "lucas-kaike",
-   591
-  ],
-  [
-   "reebafa6b",
-   "Baile Helipa Edição de Natal: música, Presidente Prudente — Festival de Música",
-   "ipanema_clube_de_presidente_prudente",
-   "evento",
-   "2026-12-18",
-   "23:30",
-   "baile-helipa-edicao-de-natal-musica-presidente-prudente-festival-de-musica",
-   0
-  ],
-  [
-   "r0afb8bb3",
-   "Soul do Samba",
-   "varanda_boa_vista",
-   "Samba",
-   "2026-12-19",
-   "12:00",
-   "soul-do-samba",
-   6601
-  ],
-  [
-   "r3f93d94b",
-   "Elly Guimaraes",
-   "varanda_boa_vista",
-   "Samba",
-   "2026-12-19",
-   "12:00",
-   "elly-guimaraes",
-   6483
-  ],
-  [
-   "r7ca6b3db",
-   "Berta Tofanelli",
-   "varanda_boa_vista",
-   "Brasilidades",
-   "2026-12-19",
-   "12:00",
-   "berta-tofanelli",
-   2330
-  ],
-  [
    "r1b576566",
    "THAIS ALMEIDA E NATHALIA",
    "green_lounge_bar",
@@ -1630,7 +1484,7 @@
    "2026-12-19",
    "18:00",
    "thais-almeida-e-nathalia",
-   0
+   16250
   ],
   [
    "r4ca59b6e",
@@ -1650,7 +1504,7 @@
    "2026-12-19",
    "18:00",
    "dj-natan",
-   0
+   22642
   ],
   [
    "ra0f512e0",
@@ -1660,7 +1514,7 @@
    "2026-12-19",
    "18:00",
    "dj-korshe",
-   0
+   5881
   ],
   [
    "ra0fb8536",
@@ -1670,7 +1524,17 @@
    "2026-12-19",
    "18:00",
    "dj-frenesi",
-   0
+   7831
+  ],
+  [
+   "r45b0d25e",
+   "Dj Barakaty",
+   "quinta_aula",
+   "Pop",
+   "2026-12-19",
+   "18:30",
+   "dj-barakaty",
+   1566
   ],
   [
    "r65b676bb",
@@ -1711,7 +1575,7 @@
    "2026-12-19",
    "20:00",
    "better-fly",
-   0
+   1530
   ],
   [
    "rae3e4b0a",
@@ -1734,6 +1598,16 @@
    3082
   ],
   [
+   "r0a1d4153",
+   "Sidnei Guri",
+   "arapuca_bar",
+   "Sertanejo",
+   "2026-12-19",
+   "21:00",
+   "sidnei-guri",
+   4241
+  ],
+  [
    "r5935fcf8",
    "Nós Somos Do Interior",
    "villa_18_container_bar",
@@ -1742,6 +1616,16 @@
    "21:30",
    "nos-somos-do-interior",
    0
+  ],
+  [
+   "r1e78b8c8",
+   "João Marcelo e Juliano",
+   "seu_bastiao_pub",
+   "Sertanejo",
+   "2026-12-19",
+   "22:00",
+   "joao-marcelo-e-juliano",
+   31044
   ],
   [
    "r737d0889",
@@ -1794,6 +1678,16 @@
    1366
   ],
   [
+   "r47d98e9b",
+   "Eu Topo",
+   "quinta_aula",
+   "Pagode",
+   "2026-12-20",
+   "17:00",
+   "eu-topo",
+   464
+  ],
+  [
    "r3b287f0d",
    "Raiz Urbana",
    "estacao_foodpark",
@@ -1803,6 +1697,16 @@
    "raiz-urbana",
    0,
    "ev-3b287f0d"
+  ],
+  [
+   "ra600e3b1",
+   "Grupo TeDeJota",
+   "villa_18_container_bar",
+   "Pagode",
+   "2026-12-20",
+   "20:00",
+   "grupo-tedejota",
+   16525
   ],
   [
    "r09276436",
@@ -2002,6 +1906,12 @@
   "pedro-sanchez-e-thiago": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/9848aa87-1c06-4444-8071-edf5189f41d4/1797071801759-aecx6d.webp",
   "gran-verano": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/5c4255e9-1aa2-4966-a5ee-b492c73c7c45/1779198667173-0fgxri.webp",
   "dj-will": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/6e8dd3bd-a257-405e-b70e-78f780d3f5ff/1784952442168-z8t7p9.webp",
-  "level-30": "https://wasuztoskiwrfeyiofgl.supabase.co/storage/v1/object/public/event-images/artists/15392cd2-d611-4902-a71d-fce9ce97aaf4/1774116640147-50abrg.webp"
+  "level-30": "https://wasuztoskiwrfeyiofgl.supabase.co/storage/v1/object/public/event-images/artists/15392cd2-d611-4902-a71d-fce9ce97aaf4/1774116640147-50abrg.webp",
+  "thais-almeida-e-nathalia": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/a6e05001-8338-4073-9665-856fe3d5d49d/1797656572234-ml9u0n.webp",
+  "dj-natan": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/2b53a220-d6aa-4397-815a-221d7eecac78/1797654677465-9nabz2.webp",
+  "dj-korshe": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/8c94a408-1e90-4715-82ab-e6a34ca7565f/1797653862741-x7epi9.webp",
+  "dj-frenesi": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/8bfae733-e13e-4ce8-9700-3953b03c2897/1797656559108-ld9jys.webp",
+  "better-fly": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/0cfe7cca-d302-4a06-83e3-10733f217801/1797653496019-s3x14g.webp",
+  "sidnei-guri": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/e227bb38-69c4-4b82-ae14-8cae9d8ed25d/1779134088705-hfywvk.webp"
  }
 }
