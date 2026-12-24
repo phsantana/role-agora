@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-19",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-19T20:54)",
+ "coletado": "2026-12-24",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-24T19:17)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -185,8 +185,7 @@
    "tipo": "Bar",
    "genero": "Karaokê",
    "generosTop": [
-    "Karaokê",
-    "Rock"
+    "Karaokê"
    ],
    "areaExterna": true,
    "avaliacoes": 34,
@@ -255,7 +254,8 @@
    "genero": "Rock",
    "generosTop": [
     "Rock",
-    "Pop Rock"
+    "Pop Rock",
+    "Nu Metal"
    ],
    "avaliacoes": 13,
    "nota": 4.8
@@ -396,11 +396,11 @@
    "tipo": "Restaurante",
    "avaliacoes": 28,
    "nota": 4.6,
-   "genero": "Pop Rock",
+   "genero": "Flashback",
    "generosTop": [
+    "Flashback",
     "Pop Rock",
-    "Rock",
-    "Brasilidades"
+    "Rock"
    ]
   },
   "choperia_cristim": {
@@ -495,7 +495,8 @@
    "genero": "Pop Rock",
    "generosTop": [
     "Pop Rock",
-    "Rock"
+    "Rock",
+    "Sertanejo"
    ],
    "avaliacoes": 870,
    "nota": 4.6
@@ -511,8 +512,8 @@
    "genero": "Sertanejo",
    "generosTop": [
     "Sertanejo",
-    "Pagode",
-    "Eletrônica"
+    "Flashback",
+    "Pagode"
    ],
    "areaExterna": true,
    "avaliacoes": 33,
@@ -849,8 +850,8 @@
    "genero": "Sertanejo",
    "generosTop": [
     "Sertanejo",
-    "Reggae",
-    "Rock"
+    "Rock",
+    "Reggae"
    ],
    "nota": 4.9,
    "tipo": null
@@ -887,6 +888,7 @@
    "genero": "Sertanejo",
    "generosTop": [
     "Sertanejo",
+    "Rock",
     "Samba"
    ]
   },
@@ -971,7 +973,9 @@
    "generosTop": [
     "Samba",
     "Pagode"
-   ]
+   ],
+   "avaliacoes": 7,
+   "nota": 5
   },
   "hb_garden": {
    "name": "HB GARDEN",
@@ -996,7 +1000,9 @@
    "genero": "Festival de Música",
    "generosTop": [
     "Festival de Música"
-   ]
+   ],
+   "avaliacoes": 48,
+   "nota": 4.2
   },
   "burburinho_bar": {
    "name": "Burburinho Bar",
@@ -1005,6 +1011,20 @@
    "lng": -51.4011588,
    "slug": "burburinho-bar",
    "foto": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/venues/31a7d435-26ed-40e4-bb65-91b4a4037df6/1797193761810-vp9d2c.webp"
+  },
+  "o_burburinho_bar": {
+   "name": "O Burburinho Bar",
+   "bairro": "Jardim Caiçara",
+   "lat": -22.1293445,
+   "lng": -51.4011588,
+   "slug": "o-burburinho-bar",
+   "foto": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/venues/31a7d435-26ed-40e4-bb65-91b4a4037df6/1797193761810-vp9d2c.webp",
+   "genero": "Sertanejo",
+   "generosTop": [
+    "Sertanejo",
+    "Samba",
+    "Discotecagem"
+   ]
   }
  },
  "generos": {
@@ -1039,7 +1059,9 @@
    "rc73569ad": "Sertanejo",
    "r400ffa53": "Encontros e Palestras",
    "r1ae24b55": "Sertanejo",
-   "r204bb005": "Sertanejo"
+   "r204bb005": "Sertanejo",
+   "rfb34845a": "Sertanejo",
+   "r4eb2c68b": "Sertanejo"
   },
   "varanda_boa_vista": {
    "antigo2": "Sertanejo",
@@ -1080,7 +1102,9 @@
    "re8ac9a2d": "Sertanejo",
    "rd3914fdd": "Sertanejo",
    "rccced84d": "Brasilidades",
-   "r4e5c1161": "Sertanejo"
+   "r4e5c1161": "Sertanejo",
+   "re98df402": "Sertanejo",
+   "r7b39d60f": "Sertanejo"
   },
   "valete_bar": {
    "antigo7": "Discotecagem",
@@ -1100,7 +1124,8 @@
    "r4ee2903a": "Rock",
    "r30336207": "Pop Rock",
    "rf8a9da53": "Rock",
-   "re26aec18": "Rock"
+   "re26aec18": "Rock",
+   "r45dc644c": "Nu Metal"
   },
   "villa_18_container_bar": {
    "antigo10": "Pagode",
@@ -1174,7 +1199,14 @@
    "r55021a42": "Eletrônica",
    "r12669d25": "Eletrônica",
    "r4aecca97": "Sertanejo",
-   "r1e78b8c8": "Sertanejo"
+   "r1e78b8c8": "Sertanejo",
+   "r59f62c4c": "Sertanejo",
+   "r7c8cf82e": "Discotecagem",
+   "r8175de55": "Sertanejo",
+   "r8a885cdf": "Sertanejo",
+   "r91378add": "Eletrônica",
+   "re683b1ba": "Sertanejo",
+   "rfdfd7c3e": "Pagode"
   },
   "fabrica_gastrobar": {
    "antigo15": "Rock",
@@ -1222,7 +1254,13 @@
    "r75505395": "Discotecagem",
    "r2654dc82": "Eletrônica",
    "rcb254500": "Discotecagem",
-   "rceca6dab": "Eletrônica"
+   "rceca6dab": "Eletrônica",
+   "r1ff519f2": "Eletrônica",
+   "r30700df3": "Pop",
+   "r938b619d": "Pop",
+   "ra41edfc6": "Discotecagem",
+   "rc4953c63": "MPB",
+   "rd5f7d893": "Eletrônica"
   },
   "tacchino_ristorante": {
    "antigo23": "Pop Rock",
@@ -1249,7 +1287,8 @@
    "r4920cbd6": "Eletrônica",
    "r6b4b34cb": "Eletrônica",
    "r01416ea5": "Sertanejo",
-   "r98f23680": "Sertanejo"
+   "r98f23680": "Sertanejo",
+   "rd4397cbb": "Funk"
   },
   "bar_da_onca": {
    "antigo35": "Pagode",
@@ -1325,7 +1364,10 @@
    "r7c47671e": "Eletrônica",
    "r081baa51": "Pop",
    "r45b0d25e": "Pop",
-   "r47d98e9b": "Pagode"
+   "r47d98e9b": "Pagode",
+   "r10af99fa": "Pagode",
+   "r83c854cb": "Pagode",
+   "r33754c28": "Pop"
   },
   "vo_laura_gourmet": {
    "r56e0e4a0": "Sertanejo",
@@ -1367,7 +1409,8 @@
    "r84f55ed6": "Sertanejo",
    "rf9dd5a3a": "Reggae",
    "r6be8adca": "Reggae",
-   "r3b287f0d": "Rock"
+   "r3b287f0d": "Rock",
+   "r1b0a5cbe": "Rock"
   },
   "bar_da_12": {
    "rc898dd65": "Forró",
@@ -1416,7 +1459,8 @@
   "jardim_suinga": {
    "r1ce66177": "MPB",
    "r44ab4757": "MPB",
-   "r75f65968": "MPB"
+   "r75f65968": "MPB",
+   "r6ec9f7fb": "Sertanejo"
   },
   "sal_grosso_choperia_e_petiscaria": {
    "r4f2ca1c5": "Brasilidades",
@@ -1439,7 +1483,8 @@
   },
   "restaurante_estrela_gourmet": {
    "r08000ac8": "Sertanejo",
-   "r7c5f2896": "Samba"
+   "r7c5f2896": "Samba",
+   "r70a16fca": "Rock"
   },
   "cat_sesi_de_presidente_prudente": {
    "r78312a91": "Evento Cultural",
@@ -1455,7 +1500,11 @@
    "r42e327b4": "Sertanejo",
    "r4bbf8a5a": "Brasilidades",
    "r890283e3": "Sertanejo",
-   "rb5c43ad3": "Country"
+   "rb5c43ad3": "Country",
+   "r277d19b1": "Samba",
+   "r2c010343": "Sertanejo",
+   "r5d138aeb": "Sertanejo",
+   "r2545412d": "Sertanejo"
   },
   "prudentina_chopperia_e_petiscaria": {
    "rae3e4b0a": "Pagode",
@@ -1473,250 +1522,288 @@
   },
   "brown_clube": {
    "ra9fa72d8": "Discotecagem"
+  },
+  "o_burburinho_bar": {
+   "r628e6c7a": "Samba",
+   "r444218c5": "Discotecagem",
+   "rbd3a7ec0": "Sertanejo"
+  },
+  "tenis_clube": {
+   "r68b742d8": "Sertanejo"
   }
  },
  "rows": [
   [
-   "r1b576566",
-   "THAIS ALMEIDA E NATHALIA",
-   "green_lounge_bar",
-   "Samba",
-   "2026-12-19",
-   "18:00",
-   "thais-almeida-e-nathalia",
-   16250
-  ],
-  [
-   "r4ca59b6e",
-   "Tropa do Rafa",
-   "green_lounge_bar",
+   "r10af99fa",
+   "Eu Topo",
+   "quinta_aula",
    "Pagode",
-   "2026-12-19",
-   "18:00",
-   "tropa-do-rafa",
-   2720
+   "2026-12-24",
+   "17:00",
+   "eu-topo",
+   506
   ],
   [
-   "r8d93429c",
-   "DJ NATAN",
-   "green_lounge_bar",
-   "Samba",
-   "2026-12-19",
-   "18:00",
-   "dj-natan",
-   22642
+   "r83c854cb",
+   "Caso à Parte",
+   "quinta_aula",
+   "Pagode",
+   "2026-12-24",
+   "17:00",
+   "caso-a-parte",
+   26183
   ],
   [
-   "ra0f512e0",
-   "DJ KORSHE",
-   "green_lounge_bar",
-   "Samba",
-   "2026-12-19",
-   "18:00",
-   "dj-korshe",
-   5881
-  ],
-  [
-   "ra0fb8536",
-   "DJ FRENESI",
-   "green_lounge_bar",
-   "Samba",
-   "2026-12-19",
-   "18:00",
-   "dj-frenesi",
-   7831
-  ],
-  [
-   "r45b0d25e",
+   "r33754c28",
    "Dj Barakaty",
    "quinta_aula",
    "Pop",
-   "2026-12-19",
+   "2026-12-24",
    "18:30",
    "dj-barakaty",
    1566
   ],
   [
-   "r65b676bb",
-   "Level 30",
-   "cult_bar",
-   "Rock",
-   "2026-12-19",
-   "20:00",
-   "level-30",
-   190
-  ],
-  [
-   "r8bd0f4b6",
-   "Va Idosas Em Presidente Prudente — Espetáculo",
-   "teatro_cesar_cava",
-   "evento",
-   "2026-12-19",
-   "20:00",
-   "va-idosas-em-presidente-prudente-espetaculo",
-   0,
-   "ev-8bd0f4b6"
-  ],
-  [
-   "ra369cd5b",
-   "Gran Verano",
-   "valete_bar",
-   "Rock",
-   "2026-12-19",
-   "20:00",
-   "gran-verano",
-   3302
-  ],
-  [
-   "rab4989c8",
-   "Better Fly",
-   "valete_bar",
-   "Rock",
-   "2026-12-19",
-   "20:00",
-   "better-fly",
-   1530
-  ],
-  [
-   "rae3e4b0a",
-   "Grupo Batukada Nossa",
-   "prudentina_chopperia_e_petiscaria",
-   "Pagode",
-   "2026-12-19",
-   "20:00",
-   "grupo-batukada-nossa",
-   6311
-  ],
-  [
-   "rda7c2ebe",
-   "Fabricio Soares",
-   "prudentina_chopperia_e_petiscaria",
-   "Flashback",
-   "2026-12-19",
-   "20:00",
-   "fabricio-soares",
-   3082
-  ],
-  [
-   "r0a1d4153",
-   "Sidnei Guri",
-   "arapuca_bar",
+   "rfb34845a",
+   "Bruna Michelle",
+   "agrobar",
    "Sertanejo",
-   "2026-12-19",
-   "21:00",
-   "sidnei-guri",
-   4241
+   "2026-12-25",
+   "20:00",
+   "bruna-michelle",
+   7881
   ],
   [
-   "r5935fcf8",
-   "Nós Somos Do Interior",
-   "villa_18_container_bar",
+   "r1ff519f2",
+   "Maysa Napoleao",
+   "new_york_lounge_nyl",
+   "Eletrônica",
+   "2026-12-25",
+   "23:00",
+   "maysa-napoleao",
+   15441
+  ],
+  [
+   "r30700df3",
+   "Dj Barakaty",
+   "new_york_lounge_nyl",
+   "Pop",
+   "2026-12-25",
+   "23:00",
+   "dj-barakaty",
+   1566
+  ],
+  [
+   "r6ec9f7fb",
+   "Gabriel Afonso",
+   "jardim_suinga",
+   "Sertanejo",
+   "2026-12-26",
+   "12:00",
+   "gabriel-afonso",
+   2589
+  ],
+  [
+   "r277d19b1",
+   "Samba E Suor",
+   "o_exquina_bar",
    "Samba",
-   "2026-12-19",
-   "21:30",
-   "nos-somos-do-interior",
+   "2026-12-26",
+   "14:00",
+   "samba-e-suor",
+   2322
+  ],
+  [
+   "r628e6c7a",
+   "Julia Machado",
+   "o_burburinho_bar",
+   "Samba",
+   "2026-12-26",
+   "19:00",
+   "julia-machado",
+   2422
+  ],
+  [
+   "r45dc644c",
+   "Coldre",
+   "overdrive_music_bar",
+   "Nu Metal",
+   "2026-12-26",
+   "20:00",
+   "coldre",
+   965
+  ],
+  [
+   "r4eb2c68b",
+   "João Moura",
+   "agrobar",
+   "Sertanejo",
+   "2026-12-26",
+   "20:00",
+   "joao-moura",
+   2016
+  ],
+  [
+   "r70a16fca",
+   "Vini & D’erva",
+   "restaurante_estrela_gourmet",
+   "Rock",
+   "2026-12-26",
+   "20:00",
+   "vini-derva",
    0
   ],
   [
-   "r1e78b8c8",
+   "re026e4f7",
+   "Pagode da Gé — Pagode",
+   "bar_da_onca",
+   "evento",
+   "2026-12-26",
+   "20:00",
+   "pagode-da-ge-pagode",
+   0,
+   "ev-e026e4f7"
+  ],
+  [
+   "re98df402",
+   "Bia Marks",
+   "alphaville_bar_e_petiscaria",
+   "Sertanejo",
+   "2026-12-26",
+   "20:00",
+   "bia-marks",
+   7430
+  ],
+  [
+   "r2c010343",
+   "Nathalia",
+   "o_exquina_bar",
+   "Sertanejo",
+   "2026-12-26",
+   "20:30",
+   "nathalia",
+   9807
+  ],
+  [
+   "r444218c5",
+   "Zé Pacheco",
+   "o_burburinho_bar",
+   "Discotecagem",
+   "2026-12-26",
+   "22:00",
+   "ze-pacheco",
+   1749
+  ],
+  [
+   "r59f62c4c",
+   "Diego Costta",
+   "seu_bastiao_pub",
+   "Sertanejo",
+   "2026-12-26",
+   "22:00",
+   "diego-costta",
+   11692
+  ],
+  [
+   "r7c8cf82e",
+   "Pedro Ramos",
+   "seu_bastiao_pub",
+   "Discotecagem",
+   "2026-12-26",
+   "22:00",
+   "pedro-ramos",
+   7632
+  ],
+  [
+   "r8175de55",
    "João Marcelo e Juliano",
    "seu_bastiao_pub",
    "Sertanejo",
-   "2026-12-19",
+   "2026-12-26",
    "22:00",
    "joao-marcelo-e-juliano",
    31044
   ],
   [
-   "r737d0889",
-   "Cavernous",
-   "fabrica_gastrobar",
-   "Rock",
-   "2026-12-19",
-   "22:00",
-   "cavernous",
-   1804
-  ],
-  [
-   "ra9fa72d8",
-   "Dj Will",
-   "brown_clube",
-   "Discotecagem",
-   "2026-12-19",
-   "23:00",
-   "dj-will",
-   9112
-  ],
-  [
-   "rcf99eba7",
-   "Fagulha Faz Festa - FFF8: música, Presidente Prudente — Festival de Eletrônico",
-   "new_york_lounge_nyl",
-   "evento",
-   "2026-12-19",
-   "23:00",
-   "fagulha-faz-festa-fff8-musica-presidente-prudente-festival-de-eletronico",
-   0
-  ],
-  [
-   "r2a38ec99",
-   "Robson Reis",
-   "choperia_colina_bancarios",
+   "r8a885cdf",
+   "Felipe Corazza",
+   "seu_bastiao_pub",
    "Sertanejo",
-   "2026-12-20",
-   "14:00",
-   "robson-reis",
-   11172
+   "2026-12-26",
+   "22:00",
+   "felipe-corazza",
+   9058
   ],
   [
-   "r657cb132",
-   "Galo",
-   "choperia_colina_bancarios",
-   "Samba",
-   "2026-12-20",
-   "14:00",
-   "galo",
-   1366
+   "r91378add",
+   "DJ Misper",
+   "seu_bastiao_pub",
+   "Eletrônica",
+   "2026-12-26",
+   "22:00",
+   "dj-misper",
+   1927
   ],
   [
-   "r47d98e9b",
-   "Eu Topo",
-   "quinta_aula",
+   "re683b1ba",
+   "Bruna Michelle",
+   "seu_bastiao_pub",
+   "Sertanejo",
+   "2026-12-26",
+   "22:00",
+   "bruna-michelle",
+   7881
+  ],
+  [
+   "rfdfd7c3e",
+   "Kota",
+   "seu_bastiao_pub",
    "Pagode",
-   "2026-12-20",
-   "17:00",
-   "eu-topo",
-   464
+   "2026-12-26",
+   "22:00",
+   "kota",
+   453112
   ],
   [
-   "r3b287f0d",
-   "Raiz Urbana",
-   "estacao_foodpark",
-   "Rock",
-   "2026-12-20",
-   "18:00",
-   "raiz-urbana",
+   "r938b619d",
+   "Luizkizima",
+   "new_york_lounge_nyl",
+   "Pop",
+   "2026-12-26",
+   "23:00",
+   "luizkizima",
    0,
-   "ev-3b287f0d"
+   "ev-938b619d"
   ],
   [
-   "ra600e3b1",
-   "Grupo TeDeJota",
-   "villa_18_container_bar",
-   "Pagode",
-   "2026-12-20",
-   "20:00",
-   "grupo-tedejota",
-   16525
+   "ra41edfc6",
+   "Rafael Lucas",
+   "new_york_lounge_nyl",
+   "Discotecagem",
+   "2026-12-26",
+   "23:00",
+   "rafael-lucas",
+   1971
   ],
   [
-   "r09276436",
-   "Cocktail Jam",
-   "ume_brasa_e_mar",
-   "Rock",
-   "2026-12-23",
-   "21:00",
-   "cocktail-jam",
-   3605
+   "rc4953c63",
+   "Saintbru",
+   "new_york_lounge_nyl",
+   "MPB",
+   "2026-12-26",
+   "23:00",
+   "saintbru",
+   1769
+  ],
+  [
+   "rd5f7d893",
+   "Dj Zampieri",
+   "new_york_lounge_nyl",
+   "Eletrônica",
+   "2026-12-26",
+   "23:00",
+   "dj-zampieri",
+   6956
   ],
   [
    "rf23fc6ec",
@@ -1729,6 +1816,47 @@
    0
   ],
   [
+   "r7b39d60f",
+   "Robson Lemos",
+   "alphaville_bar_e_petiscaria",
+   "Sertanejo",
+   "2026-12-27",
+   "12:00",
+   "robson-lemos",
+   1763
+  ],
+  [
+   "r5d138aeb",
+   "Robson Reis",
+   "o_exquina_bar",
+   "Sertanejo",
+   "2026-12-27",
+   "14:00",
+   "robson-reis",
+   11258
+  ],
+  [
+   "rbd3a7ec0",
+   "Germano E Guilherme",
+   "o_burburinho_bar",
+   "Sertanejo",
+   "2026-12-27",
+   "19:00",
+   "germano-e-guilherme",
+   1036
+  ],
+  [
+   "r2545412d",
+   "Alex Campos",
+   "o_exquina_bar",
+   "Sertanejo",
+   "2026-12-28",
+   "20:00",
+   "alex-campos",
+   0,
+   "ev-2545412d"
+  ],
+  [
    "re26aec18",
    "DZ6",
    "overdrive_music_bar",
@@ -1737,6 +1865,27 @@
    "18:30",
    "dz6",
    344411
+  ],
+  [
+   "r1b0a5cbe",
+   "Oscaraveio Rock Cover",
+   "estacao_foodpark",
+   "Rock",
+   "2026-12-30",
+   "18:00",
+   "oscaraveio-rock-cover",
+   2313
+  ],
+  [
+   "r78894e0d",
+   "Quarta Kids — Infantil",
+   "estacao_foodpark",
+   "evento",
+   "2026-12-30",
+   "19:30",
+   "quarta-kids-infantil",
+   0,
+   "ev-78894e0d"
   ],
   [
    "r01416ea5",
@@ -1757,6 +1906,26 @@
    "21:00",
    "pedro-sanchez-e-thiago",
    306304
+  ],
+  [
+   "rd4397cbb",
+   "Mc Jvila",
+   "ibiza_lounge_bar",
+   "Funk",
+   "2027-01-19",
+   "17:00",
+   "mc-jvila",
+   1857392
+  ],
+  [
+   "r68b742d8",
+   "Matogrosso e Mathias",
+   "tenis_clube",
+   "Sertanejo",
+   "2027-05-28",
+   "20:00",
+   "matogrosso-e-mathias",
+   2212136
   ]
  ],
  "imgs": {
@@ -1912,6 +2081,14 @@
   "dj-korshe": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/8c94a408-1e90-4715-82ab-e6a34ca7565f/1797653862741-x7epi9.webp",
   "dj-frenesi": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/8bfae733-e13e-4ce8-9700-3953b03c2897/1797656559108-ld9jys.webp",
   "better-fly": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/0cfe7cca-d302-4a06-83e3-10733f217801/1797653496019-s3x14g.webp",
-  "sidnei-guri": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/e227bb38-69c4-4b82-ae14-8cae9d8ed25d/1779134088705-hfywvk.webp"
+  "sidnei-guri": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/e227bb38-69c4-4b82-ae14-8cae9d8ed25d/1779134088705-hfywvk.webp",
+  "julia-machado": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/f886d96b-4662-481f-b41b-dac6afabc2d5/1780535553829-qn4kmn.webp",
+  "coldre": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/ff2f7802-174d-48eb-93f2-97e1bd944927/1798001934553-12313m.webp",
+  "joao-moura": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/5b510fce-4d6e-4cd3-8b5f-bd4f3a825e3e/1779320490723-hz0vr2.webp",
+  "nathalia": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/e13e6620-33f0-48d8-aa8b-e2511fef9896/1779133125102-oij67n.webp",
+  "ze-pacheco": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/e7bced1c-17a0-4bf0-b664-ecb7b29a31d5/1782773764054-2r0f18.webp",
+  "pedro-ramos": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/15840582-27dd-4623-9fe2-5b5675458e15/1779043732487-va8u6m.webp",
+  "mc-jvila": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/b606d6c5-e99c-40ec-b0ac-6a3a37acd90f/1792724567434-1rtop8.webp",
+  "matogrosso-e-mathias": "https://wjbyflxshtfxsgpesrry.supabase.co/storage/v1/object/public/event-images/artists/f7f53aa0-cb5e-4e93-b768-cd9d5907e705/1779116021764-srxfes.webp"
  }
 }
