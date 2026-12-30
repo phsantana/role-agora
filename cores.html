@@ -6053,9 +6053,11 @@ function nhAgendados(){var hoje=dayStart(NOW);return Object.keys(state.going).fi
 function nhFeita(k){if(k==='agenda') return nhAgendados()>0;if(k==='lugar') return Object.keys(FAV_LOCAIS).length>0;try{return !!localStorage.getItem('radar-cupom-pego');}catch(e){return false;}}
 function nhAte(){var h=dayStart(NOW);return addDays(h,(7-h.getDay())%7);}
 function nhPvLista(){
-  var lim=+NOW+7*864e5,base=nhBase().filter(function(e){return +e.date<lim&&!e.meu&&!cansado(e);}); // o rolê que a pessoa criou não é recomendação
+  var lim=+NOW+7*864e5,base=nhBase().filter(function(e){return +e.date<lim&&!e.meu;}); // o rolê que a pessoa criou não é recomendação
   var pts=function(e){return (e.scH||0)-(semFotoHc(e)?15:0);} // score do motor na Home;
-  return nhUnico(base.sort(function(a,b){return pts(b)-pts(a)||(a.date-b.date);})).slice(0,5);
+  // rolê "cansado" não some mais: vai pro fim (senão, quem usa muito o app ficava sem o carrossel)
+  var l=nhUnico(base.sort(function(a,b){return pts(b)-pts(a)||(a.date-b.date);}));
+  return l.filter(function(e){return !cansado(e);}).concat(l.filter(cansado)).slice(0,5);
 }
 /* chips de "Rolês que você pode gostar": com gosto salvo (onboarding ou Spotify), primeiro os gêneros que a pessoa escolheu,
    na ordem de preferência; depois os gêneros da mesma família de gosto (Rentfrow & Gosling, 2003; Pereira, 2015 — TRIBO_DE),
