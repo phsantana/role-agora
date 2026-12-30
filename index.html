@@ -2719,6 +2719,12 @@ html.mn-on{overflow:hidden}
 .pc-acoes{display:flex;flex-direction:column;gap:8px}
 .pc-outra{height:52px;border:0;border-radius:var(--r-pill);background:#F8EEDA;color:var(--text);font:600 16px/1.5 var(--body);cursor:pointer}
 .pc-z:focus-visible,.pc-reset:focus-visible,.pc-outra:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* Meu perfil: grade de fotos em 3 colunas (Figma 2431:27113, 30/12) */
+.pp-grade:not(.pp-prods):not(.pp-cqs){grid-template-columns:repeat(3,1fr);gap:4px}
+.pp-grade:not(.pp-prods):not(.pp-cqs) .pp-it{aspect-ratio:107/128;border-radius:28px}
+.pp-grade:not(.pp-prods):not(.pp-cqs) .pp-tag,.pp-grade:not(.pp-prods):not(.pp-cqs) .pp-leg,.pp-grade:not(.pp-prods):not(.pp-cqs) .pp-play{display:none}
+.pp-grade:not(.pp-prods):not(.pp-cqs) .pp-it::after{display:none}
+.pp-grade:not(.pp-prods):not(.pp-cqs) .pp-vazio{grid-column:1/-1}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
