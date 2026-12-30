@@ -2663,6 +2663,19 @@ html.mn-on{overflow:hidden}
 .pp-cq-bar{width:100%;height:6px;margin-top:8px;border-radius:6px;background:#DFCFAF;overflow:hidden}
 .pp-cq-bar i{display:block;height:100%;border-radius:6px;background:var(--action)}
 .pp-cq-n{font:600 11px/16px var(--body);color:var(--text-2)}
+/* Meu perfil: Postar (primário) + Editar perfil (secundário) e lápis na foto */
+.pp-fotow{position:relative;width:96px;height:96px}
+.pp-lapis{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--action);color:#FFFFFF;border:3px solid #FFFFFF;cursor:pointer}
+.pp-lapis:focus-within{outline:2px solid #FFFFFF;outline-offset:2px}
+.pp-botoes{display:flex;gap:8px;justify-content:center;margin-top:16px;width:100%}
+.pp-botoes>*{flex:1 1 0;max-width:160px;margin:0!important;min-width:0!important}
+.pp-postar{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:47px;padding:0 20px;border-radius:var(--r-pill);background:var(--action);color:#FFFFFF;font:600 14px/1.5 var(--body);cursor:pointer}
+.pp-postar:focus-within{outline:2px solid #FFFFFF;outline-offset:2px}
+.pf.pp-on .pp-postar{background:#FFFFFF;color:var(--action)}
+.pf.pp-on .pp-editar{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px #FFFFFF}
+.pp-np-im{width:100%;max-height:280px;object-fit:cover;border-radius:20px;margin:16px 0}
+.pp-np-q{font:600 14px/1.5 var(--body);color:var(--text);margin:0 0 8px}
+.pp-np-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -5662,7 +5675,7 @@ function renderHhExtra(){
   document.getElementById('nh-busca').onclick=function(){abrir();};
   document.getElementById('bd-filtros').onclick=function(){document.getElementById('f-genre').click();};
   document.getElementById('bd-desc').addEventListener('click',function(ev){
-    var b=ev.target.closest('[data-bs-cd]');if(b){bsAbrirCategoria(+b.getAttribute('data-bs-cd'));return;}
+    var b=ev.target.closest('[data-bs-cd]');if(b){fechar(true);bsIrRadar(+b.getAttribute('data-bs-cd'));return;}
     b=ev.target.closest('[data-bs-ev]');if(b){openEvent(b.getAttribute('data-bs-ev'));return;}
     b=ev.target.closest('[data-bs-gen]');if(b){bdq.value=b.getAttribute('data-bs-gen');document.getElementById('bdqc').hidden=false;syncDesc();useSearch(bdHost);bdq.focus();bdq.dispatchEvent(new Event('input'));}
   });
@@ -8342,20 +8355,44 @@ function pfHistorico(){var h=[];try{h=JSON.parse(localStorage.getItem('radar-his
   Object.keys(state.going||{}).forEach(function(id){var e=events.filter(function(x){return String(x.id)===String(id);})[0];
     if(e&&jaPassou(e)&&!h.some(function(x){return x.id===String(e.id);})) h.unshift({id:String(e.id),nome:e.name,lugar:e.venue,k:e.venueKey,genero:e.genre||'',img:e.img,em:+e.date});});
   return h.sort(function(a,b){return b.em-a.em;});}
+function pfPosts(){try{return JSON.parse(localStorage.getItem('radar-posts')||'[]');}catch(e){return [];}}
 function pfMidias(){var h=pfHistorico(),out=[];
+  pfPosts().forEach(function(p){out.push({t:p.t,r:p.r,img:p.img,d:new Date(p.em),dur:p.dur,meu:true});});
   h.forEach(function(r,i){var d=new Date(r.em);
     out.push({t:'role',r:r,img:r.img,d:d});
     var f=r.k&&vfoto(r.k);if(f) out.push({t:'foto',r:r,img:f,d:d});
     if(i%2===0){var v=vidsDo({id:r.id,name:r.nome})[0];if(v) out.push({t:'video',r:r,img:v,d:d,dur:'0:'+String(12+hash(r.id)%45).padStart(2,'0')});}});
-  return out;}
+  out.sort(function(a,b){return b.d-a.d;});return out;}
+// reduz a imagem (ou o primeiro quadro do vídeo) pra caber no aparelho
+function pfReduz(f,lado,quad,cb){var rd=new FileReader();
+  var desenha=function(src,w,h){var cv=document.createElement('canvas'),k=Math.min(1,lado/Math.max(w,h));
+    if(quad){var s=Math.min(w,h);cv.width=cv.height=lado;cv.getContext('2d').drawImage(src,(w-s)/2,(h-s)/2,s,s,0,0,lado,lado);}
+    else{cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);}
+    return cv.toDataURL('image/jpeg',.82);};
+  if(/^video\//.test(f.type)){var v=document.createElement('video'),u=URL.createObjectURL(f);v.muted=true;v.playsInline=true;v.preload='auto';
+    v.onloadeddata=function(){v.currentTime=Math.min(.5,(v.duration||1)/2);};
+    v.onseeked=function(){var d=Math.round(v.duration||0);cb(desenha(v,v.videoWidth,v.videoHeight),Math.floor(d/60)+':'+String(d%60).padStart(2,'0'));URL.revokeObjectURL(u);};
+    v.onerror=function(){toast('Não deu pra abrir esse vídeo. Tenta outro.');};v.src=u;return;}
+  rd.onload=function(){var im=new Image();im.onload=function(){cb(desenha(im,im.width,im.height));};im.src=rd.result;};rd.readAsDataURL(f);}
+function pfNovoPost(f){var video=/^video\//.test(f.type);
+  pfReduz(f,720,false,function(img,dur){var h=pfHistorico().slice(0,6),sel=0;
+    openSheet('<h2 class="h3" id="sheet-title">Novo post</h2><img class="pp-np-im" src="'+img+'" alt="">'+
+      '<p class="pp-np-q">Em qual rolê foi?</p><div class="pp-np-chips" role="group" aria-label="Em qual rolê foi?">'+
+      h.map(function(r,i){return '<button type="button" class="chip" data-np="'+i+'" aria-pressed="'+(i===0)+'">'+esc(r.lugar||r.nome)+'</button>';}).join('')+'</div>'+
+      '<button type="button" class="btn primary lg block pp-np-ok" id="pp-np-ok">Postar</button>','Novo post');
+    document.querySelectorAll('[data-np]').forEach(function(b){b.onclick=function(){sel=+b.getAttribute('data-np');document.querySelectorAll('[data-np]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});};});
+    document.getElementById('pp-np-ok').onclick=function(){var r=h[sel]||{nome:'Meu rolê',lugar:state.city.name},l=pfPosts();
+      l.unshift({t:video?'video':'foto',img:img,dur:video?dur:'',em:new Date().toISOString(),r:{nome:r.nome,lugar:r.lugar,k:r.k,id:r.id}});
+      try{localStorage.setItem('radar-posts',JSON.stringify(l.slice(0,30)));}catch(e){toast('Sem espaço pra guardar esse post. Apaga alguns e tenta de novo.');return;}
+      closeSheet();PF_FILTRO='post';pfRender('perfil');toast(video?'Vídeo postado no seu perfil.':'Foto postada no seu perfil.');};});}
 var PF_IC={role:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2v3M16 2v3M3.5 9.09h17M21 8.5V17c0 3-1.5 5-5 5H8c-3.5 0-5-2-5-5V8.5c0-3 1.5-5 5-5h8c3.5 0 5 2 5 5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   foto:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 22h6c5 0 7-2 7-7V9c0-5-2-7-7-7H9C4 2 2 4 2 9v6c0 5 2 7 7 7Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM2.67 18.95l4.93-3.31c.79-.53 1.93-.47 2.64.14l.33.29c.78.67 2.04.67 2.82 0l4.16-3.57c.78-.67 2.04-.67 2.82 0L22 13.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   video:'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>'};
 var PF_ROT={role:'Rolê',foto:'Foto',video:'Vídeo'};
 function pfHtmlPagina(){var m=pfMidias(),n={role:0,post:0};m.forEach(function(x){if(x.t==='role') n.role++;else n.post++;});var am=(GAL&&GAL.amigos||[]).length;
   if(['role','post','produtos','conquistas'].indexOf(PF_FILTRO)<0) PF_FILTRO='role';
-  return '<div class="pp-eu"><img class="pf-av pp-av" src="'+pfAvatar()+'" alt=""><h2 class="pp-nome">'+esc(pfNomeCompleto())+'</h2><p class="pp-user">'+esc(pfUsuario())+' • '+esc(state.city.name)+'</p>'+
-      '<button type="button" class="pp-editar" id="pp-editar">Editar perfil</button></div>'+
+  return '<div class="pp-eu"><div class="pp-fotow"><img class="pf-av pp-av" src="'+pfAvatar()+'" alt=""><label class="pp-lapis" aria-label="Trocar foto de perfil"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13.26 3.6-8.21 8.69c-.31.33-.61.98-.67 1.43l-.37 3.24c-.13 1.17.71 1.97 1.87 1.77l3.22-.55c.45-.08 1.08-.41 1.39-.75l8.21-8.69c1.42-1.5 2.06-3.21-.15-5.3-2.2-2.07-3.87-1.34-5.29.16ZM11.89 5.05a6.13 6.13 0 0 0 5.45 5.15M3 22h18" stroke="currentColor" stroke-width="1.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="file" accept="image/*" id="pp-arq" class="sr"></label></div><h2 class="pp-nome">'+esc(pfNomeCompleto())+'</h2><p class="pp-user">'+esc(pfUsuario())+' • '+esc(state.city.name)+'</p>'+
+      '<div class="pp-botoes"><label class="pp-postar" id="pp-postar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12M12 18V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Postar<input type="file" accept="image/*,video/*" id="pp-post-arq" class="sr"></label><button type="button" class="pp-editar" id="pp-editar">Editar perfil</button></div></div>'+
     '<dl class="pp-nums">'+[[n.role,'Rolês'],[n.post,'Posts'],[am,'Amigos']].map(function(x,i){return '<div'+(i===2?' class="am" role="button" tabindex="0" id="pp-amigos"':'')+'><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>';}).join('')+'</dl>'+
     '<div class="pp-painel"><div class="pp-abas" role="tablist" aria-label="O que mostrar">'+[['role','Rolês'],['post','Posts'],['produtos','Produtos'],['conquistas','Conquistas']].map(function(f){return '<button type="button" class="pp-aba" role="tab" data-pp-f="'+f[0]+'" aria-selected="'+(PF_FILTRO===f[0])+'">'+f[1]+'</button>';}).join('')+'</div>'+
     '<div class="pp-grade" id="pp-grade" role="tabpanel"></div></div>';}
@@ -8387,6 +8424,10 @@ function pfGrade(){var el=document.getElementById('pp-grade');
     if(x.t==='role'){if(x.r.k&&VENUES[x.r.k]){pfOpen=false;pfEl.classList.remove('open');pfEl.setAttribute('aria-hidden','true');syncScreenLock();openVenuePage(x.r.k);}return;}
     var mesmo=PF_MIDIA.filter(function(y){return y.t===x.t;});abrirGaleria(mesmo.map(function(y){return y.img;}),mesmo.indexOf(x),x.t==='video'?'Seus vídeos':'Suas fotos');};});}
 function pfLigaPagina(){document.getElementById('pp-editar').onclick=function(){pfAbrir('editar');};
+  document.getElementById('pp-post-arq').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f) pfNovoPost(f);};
+  document.getElementById('pp-arq').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f) return;
+    pfReduz(f,240,true,function(url){try{localStorage.setItem('radar-foto',url);}catch(e){toast('Não deu pra guardar essa foto. Tenta outra menor.');return;}
+      pfEl.querySelector('.pp-av').src=url;pfAplicaFoto();toast('Foto atualizada.');});};
   var am=document.getElementById('pp-amigos');am.onclick=function(){pfAbrir('amigos');};am.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pfAbrir('amigos');}};
   pfEl.querySelectorAll('[data-pp-f]').forEach(function(b){b.onclick=function(){PF_FILTRO=b.getAttribute('data-pp-f');pfEl.querySelectorAll('[data-pp-f]').forEach(function(x){x.setAttribute('aria-selected',String(x===b));});pfGrade();};});
   var sh=document.getElementById('pf-share');if(sh) sh.onclick=function(){galCompartilha('Rolê Agora',pfNomeCompleto()+' está no Rolê Agora. Bora pro rolê junto?',SITE_APP);};
@@ -8421,6 +8462,18 @@ function bsHtmlCategorias(base){BS_CD=bsCategoriasDestaque(base);if(!BS_CD.lengt
 function bsAbrirCategoria(i){var c=BS_CD[i];if(!c) return;
   openSheet('<p class="eyebrow">'+esc(state.city.name)+'</p><h2 class="h3" id="sheet-title">'+esc(c.t)+'</h2><p class="desc-lg muted">'+plural(c.evs.length,'rolê','rolês')+' por aqui</p><div class="ev-list">'+c.evs.map(function(e){return evHtml(e);}).join('')+'</div>',c.t);
   body.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openEvent(b.getAttribute('data-open'));};});}
+
+// categoria em destaque → Radar com o filtro dela ativo (gênero no filtro de gênero; época como categoria no mesmo botão)
+function bsIrRadar(i){var c=BS_CD[i];if(!c) return;
+  if(c.epoca){var ids={};c.evs.forEach(function(e){ids[e.id]=1;});state.cat={t:c.t,ids:ids};state.genres=[];}
+  else{state.cat=null;state.genres=[c.t];}
+  state.whenAuto=false;state.when=null;moreOpen={};render();startScan();
+  document.getElementById('nav-radar').click();}
+function inGenre0(e){return !state.genres.length||state.genres.indexOf(e.genre)>=0;}
+function inGenre(e){if(state&&state.cat) return !!state.cat.ids[e.id];return inGenre0(e);}
+var renderGenre0=renderGenre;
+renderGenre=function(){if(state.cat){fbtn(document.getElementById('f-genre'),state.cat.t,true,'Categoria: '+state.cat.t+'. Trocar o filtro',null);return;}renderGenre0();};
+(function(){var fg=document.getElementById('f-genre'),og=fg.onclick;fg.onclick=function(){if(state.cat){state.cat=null;moreOpen={};render();}return og.apply(this,arguments);};})();
 
 /* ---------- Versão Cores: tela de Cupons no modelo do Figma (Área logada, 10 Cupons 2329:32187, 29/12) ---------- */
 var CPC_SETA='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.91 20.67c-.19 0-.38-.07-.53-.22a.754.754 0 0 1 0-1.06l6.52-6.52c.48-.48.48-1.26 0-1.74L8.38 4.61a.754.754 0 0 1 0-1.06c.29-.29.77-.29 1.06 0l6.52 6.52c.51.51.8 1.2.8 1.93s-.28 1.42-.8 1.93l-6.52 6.52c-.15.14-.34.22-.53.22Z" fill="currentColor"/></svg>';
