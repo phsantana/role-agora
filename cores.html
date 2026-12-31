@@ -2812,9 +2812,14 @@ html.mn-on{overflow:hidden}
 .pr-vazio{font:400 14px/1.5 var(--body);color:var(--text-2)}
 .pr-card:focus-visible,.pr-li:focus-visible,.pr-cp:focus-visible,.pr-bn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 /* Entrada dos componentes: sobem e aparecem quando entram na tela (sem mexer no transform próprio de cada um) */
-.rv{opacity:0;translate:0 24px;transition:opacity .45s ease,translate .6s cubic-bezier(.2,.7,.2,1)!important}
+.rv{opacity:0;translate:0 24px;transition:opacity .45s ease,translate .6s cubic-bezier(.2,.7,.2,1),scale .6s cubic-bezier(.2,.7,.2,1)!important}
 .rv.rv-on{opacity:1;translate:0 0}
+.rv.rv-h{translate:none;scale:.94}
+.rv.rv-h.rv-on{scale:1}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none!important}}
+/* Radar: filtro de gênero sai do topo e vira chips no corpo (junto dos resultados) */
+#f-genre{display:none!important}
+.rd-gen{margin:16px -16px 8px}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -3337,6 +3342,7 @@ body,.nh{background:linear-gradient(180deg,#F8EEDA 0%,#F5EAD2 100%)}
   <main class="content gutter" id="content">
     <button type="button" class="grab" id="grab" aria-label="Mostrar os rolês"></button>
     <div class="found" id="found"></div>
+    <div class="nh-chips rd-gen" id="rd-gen" role="group" aria-label="Escolher gênero"></div>
     <p class="sr" id="found-sr" aria-live="polite"></p>
     <div id="city-msg" aria-live="polite"></div>
     <div id="geo-msg" aria-live="polite"></div>
@@ -8957,11 +8963,14 @@ pfAplicaAvatar();
     vistos.forEach(function(el,i){io.unobserve(el);var d=Math.min(i,7)*55;el.style.transitionDelay=d+'ms';
       requestAnimationFrame(function(){el.classList.add('rv-on');});
       // terminada a entrada, devolve as transições originais do componente
-      setTimeout(function(){el.classList.remove('rv','rv-on');el.style.transitionDelay='';},700+d);});
+      setTimeout(function(){el.classList.remove('rv','rv-on','rv-h');el.style.transitionDelay='';},700+d);});
   },{rootMargin:'0px 0px -4% 0px',threshold:0});
   function marca(raiz){if(!raiz||raiz.nodeType!==1) return;var l=raiz.matches&&raiz.matches(SEL)?[raiz]:[];
     l=l.concat([].slice.call(raiz.querySelectorAll(SEL)));
-    l.forEach(function(el){if(el.__rv||el.closest('#splash')) return;el.__rv=1;el.classList.add('rv');io.observe(el);});}
+    l.forEach(function(el){if(el.__rv||el.closest('#splash')) return;el.__rv=1;el.classList.add('rv');
+      // dentro de carrossel horizontal: entra crescendo (não sobe), pra não criar rolagem vertical no carrossel
+      for(var p=el.parentElement;p&&p!==document.body;p=p.parentElement){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='scroll'){el.classList.add('rv-h');break;}}
+      io.observe(el);});}
   marca(document.body);
   new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1) fila.push(n);});});
     if(!agendado&&fila.length){agendado=true;requestAnimationFrame(function(){var f=fila;fila=[];agendado=false;f.forEach(marca);});}
@@ -8981,6 +8990,19 @@ pfAplicaAvatar();
     // 1º passo: volta pro login (o cadastro ainda não terminou)
     try{localStorage.removeItem('radar-sessao');}catch(e){}ob.hidden=true;document.documentElement.classList.remove('ob-on');
     var lg=document.getElementById('lg');if(lg){lg.hidden=false;document.documentElement.classList.add('lg-on');}});})();
+
+// Radar: gêneros abertos em chips no corpo, junto dos resultados (o botão "Gênero" saiu do topo)
+var renderGenre1=renderGenre;
+renderGenre=function(){renderGenre1();rdGenChips();};
+function rdGenChips(){var el=document.getElementById('rd-gen');if(!el) return;var gs=generosDisponiveis(),sl=el.scrollLeft;
+  var l=[{k:'',t:'Todos',on:!state.cat&&!state.genres.length}];
+  if(state.cat) l.push({k:'__cat',t:state.cat.t,on:true});
+  gs.forEach(function(x){l.push({k:x.g,t:x.g,on:!state.cat&&state.genres.indexOf(x.g)>=0});});
+  el.hidden=!gs.length&&!state.cat;
+  el.innerHTML=l.map(function(c){return '<button type="button" class="nh-chip" data-rd-gen="'+esc(c.k)+'" aria-pressed="'+c.on+'">'+esc(c.t)+'</button>';}).join('');el.scrollLeft=sl;}
+document.getElementById('rd-gen').addEventListener('click',function(ev){var b=ev.target.closest('[data-rd-gen]');if(!b) return;var k=b.getAttribute('data-rd-gen');
+  if(k==='__cat') return;state.cat=null;state.genres=k?[k]:[];moreOpen={};render();startScan();});
+rdGenChips();
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
