@@ -8825,6 +8825,11 @@ var PR_CATS=[['tudo','Tudo'],['roupas','Roupas'],['calcados','Calçados'],['aces
 var PR_FILTRO='tudo',PR_BUSCA='',PR_LISTA=[];
 function prCliques(){try{return JSON.parse(localStorage.getItem('radar-prod-cliques')||'{}')||{};}catch(e){return {};}}
 function prRegistra(x){var c=prCliques();c['c:'+x.c]=(c['c:'+x.c]||0)+1;x.t.forEach(function(t){c['t:'+t]=(c['t:'+t]||0)+1;});try{localStorage.setItem('radar-prod-cliques',JSON.stringify(c));}catch(e){}}
+var PR_PACK=null,PR_VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+function prSrc(x){return String(x.img).indexOf('pack:')===0?PR_VAZIO+'" data-pr-pk="'+x.img.slice(5):x.img;}
+function prPack(raiz){var ims=(raiz||document).querySelectorAll('img[data-pr-pk]');if(!ims.length) return;
+  if(!PR_PACK) PR_PACK=fetch('i/produtos.json').then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
+  PR_PACK.then(function(d){ims.forEach(function(im){var k=im.getAttribute('data-pr-pk');if(d[k]){im.src=d[k];im.removeAttribute('data-pr-pk');}});});}
 function prBRL(v){return 'R$ '+v.toFixed(2).replace('.',',');}
 // o tipo do rolê decide o que ele "pede"
 function prTipo(e){if(!e) return 'bar';var d=e.date,txt=(e.name+' '+(e.venue||'')).toLowerCase(),g=(e.genre||'').toLowerCase();
@@ -8853,10 +8858,10 @@ function prScore(x,ctx,cli){var s=0,t=x.t;
   if(ctx.looks&&x.g===ctx.looks) s+=1.2; s+=(1-x.p/x.de)*2+(x.nt-4.3);return s;}
 function prRank(ctx,f){var cli=prCliques();return PR_CAT.filter(function(x){return prPublico(x,ctx)&&(!f||f(x));}).map(function(x){return {x:x,s:prScore(x,ctx,cli)};}).sort(function(a,b){return b.s-a.s;}).map(function(o){return o.x;});}
 function prCard(x,lista){var off=Math.round((1-x.p/x.de)*100),i=lista.push(x)-1;
-  return '<button type="button" class="pr-card" data-pr="'+i+'" aria-label="'+esc(x.n)+', '+prBRL(x.p)+', no '+esc(x.l)+'"><span class="pr-im"><img src="'+x.img+'" alt="" loading="lazy">'+(off>=10?'<span class="pr-off">'+off+'% OFF</span>':'')+'</span>'+
+  return '<button type="button" class="pr-card" data-pr="'+i+'" aria-label="'+esc(x.n)+', '+prBRL(x.p)+', no '+esc(x.l)+'"><span class="pr-im"><img src="'+prSrc(x)+'" alt="" loading="lazy">'+(off>=10?'<span class="pr-off">'+off+'% OFF</span>':'')+'</span>'+
     '<span class="pr-n">'+esc(x.n)+'</span><span class="pr-pr"><b>'+prBRL(x.p)+'</b><span class="pr-nota" aria-label="nota '+x.nt+'">'+ic('star','#F0A103',14)+String(x.nt).replace('.',',')+'</span></span><s class="pr-de">'+prBRL(x.de)+'</s><span class="pr-loja">'+esc(x.l)+'</span></button>';}
 function prLinha(x,lista){var i=lista.push(x)-1;
-  return '<button type="button" class="pr-li" data-pr="'+i+'" aria-label="'+esc(x.n)+', '+prBRL(x.p)+', no '+esc(x.l)+'"><img src="'+x.img+'" alt="" loading="lazy"><span class="pr-li-tx"><span class="pr-n">'+esc(x.n)+'</span>'+
+  return '<button type="button" class="pr-li" data-pr="'+i+'" aria-label="'+esc(x.n)+', '+prBRL(x.p)+', no '+esc(x.l)+'"><img src="'+prSrc(x)+'" alt="" loading="lazy"><span class="pr-li-tx"><span class="pr-n">'+esc(x.n)+'</span>'+
     '<span class="pr-pr"><b>'+prBRL(x.p)+'</b><s class="pr-de">'+prBRL(x.de)+'</s><span class="pr-nota">'+ic('star','#F0A103',14)+String(x.nt).replace('.',',')+'</span></span><span class="pr-loja">'+esc(x.l)+'</span></span></button>';}
 function prDia(d){var n=dayDiff(d);return n===0?'hoje':n===1?'amanhã':SEM_LONGO[d.getDay()];}
 // seções personalizadas (usadas na tela e na aba Produtos do perfil)
@@ -8878,7 +8883,7 @@ var PR_CUPONS=[['Mercado Livre','ROLE30','Até 30% OFF em produtos'],['Shopee','
 function prAteMeiaNoite(){var a=new Date(),f=new Date(a);f.setHours(24,0,0,0);var s=Math.max(0,Math.floor((f-a)/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(n){return String(n).padStart(2,'0');}).join(':');}
 function prHtmlTela(){var ctx=prContexto(),lista=[],secs=prSecoes(ctx,lista);PR_LISTA=lista;
   var bn=secs.slice(0,3).map(function(s,i){var x=s.itens[0],menor=Math.min.apply(null,s.itens.map(function(y){return y.p;}));
-    return '<button type="button" class="pr-bn b'+i+'" data-pr-ir="'+s.id+'"><span class="pr-bn-tx"><b>'+esc(s.bn||s.tit)+'</b><small>A partir de '+prBRL(menor)+'</small></span><span class="pr-bn-im">'+s.itens.slice(0,3).map(function(y){return '<img src="'+y.img+'" alt="">';}).join('')+'</span></button>';}).join('');
+    return '<button type="button" class="pr-bn b'+i+'" data-pr-ir="'+s.id+'"><span class="pr-bn-tx"><b>'+esc(s.bn||s.tit)+'</b><small>A partir de '+prBRL(menor)+'</small></span><span class="pr-bn-im">'+s.itens.slice(0,3).map(function(y){return '<img src="'+prSrc(y)+'" alt="">';}).join('')+'</span></button>';}).join('');
   var pergunta=!ctx.looks?'<div class="pr-looks"><b>Pra acertar nos looks</b><div class="pr-looks-op" role="group" aria-label="Que looks mostrar">'+[['f','Femininos'],['m','Masculinos'],['todos','Todos']].map(function(o){return '<button type="button" class="nh-chip" data-pr-looks="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>';}).join('')+'</div></div>':'';
   return '<div class="pr-bns" aria-label="Destaques">'+bn+'</div><div class="pr-bdots" aria-hidden="true">'+secs.slice(0,3).map(function(s,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join('')+'</div>'+pergunta+
     '<section class="pr-sec" aria-labelledby="pr-cp-t"><h2 class="pr-h" id="pr-cp-t">Cupons exclusivos</h2><div class="pr-rail">'+PR_CUPONS.map(function(c,i){
@@ -8890,7 +8895,7 @@ function prRenderTodos(){var ctx=prContexto(),q=PR_BUSCA.trim().toLowerCase().no
   var l=prRank(ctx,function(x){return (PR_FILTRO==='tudo'||x.c===PR_FILTRO)&&(!q||(x.n+' '+x.l).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(q)>=0);});
   var el=document.getElementById('pr-todos');if(!el) return;var base=PR_LISTA.length;
   el.innerHTML=l.length?l.map(function(x){return prLinha(x,PR_LISTA);}).join(''):'<p class="pr-vazio">Nada com esse nome por aqui. Tenta outra palavra.</p>';prLigaCliques(el);}
-function prLigaCliques(raiz){raiz.querySelectorAll('[data-pr]').forEach(function(b){b.onclick=function(){var x=PR_LISTA[+b.getAttribute('data-pr')];if(!x) return;prRegistra(x);
+function prLigaCliques(raiz){prPack(raiz);raiz.querySelectorAll('[data-pr]').forEach(function(b){b.onclick=function(){var x=PR_LISTA[+b.getAttribute('data-pr')];if(!x) return;prRegistra(x);
   var w=window.open(prLink(x),'_blank','noopener');if(!w) location.href=prLink(x);};});}
 var PR_TIMER=null;
 function prLigaTela(){prLigaCliques(pfEl);prRenderTodos();
