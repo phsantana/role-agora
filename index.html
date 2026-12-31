@@ -2905,7 +2905,7 @@ html.mn-on{overflow:hidden}
 .cr-rot{font:600 14px/1.5 var(--body);color:var(--text);margin:0}
 .cr-vis .ga-vis{margin:0}
 .cr-et #ga-cf,.cr-am,.cr-fora{display:flex;flex-direction:column;gap:var(--s-xsm)}
-.cr-et #ga-cf[hidden]{display:none}
+.cr-et #ga-cf[hidden],.cr-oculto{display:none!important}
 .cr-et .ga-cfs{margin:0}
 .cr-et .ga-ams{margin:0}
 .cr-et .ga-add{flex-direction:column;gap:var(--s-xsm);margin:var(--s-xsm) 0 0;width:100%}
@@ -3010,6 +3010,60 @@ html.fz-on{overflow:hidden}
 .ga-cf-card:disabled{cursor:default;opacity:.6}
 .ga-cf-card:focus-visible{outline:none}.ga-cf-card:focus-visible .im{box-shadow:0 0 0 3px var(--page),0 0 0 6px var(--text)}
 .ga-ams .ga-am small{color:rgb(92,92,92)}
+/* topo (close friends) separado do corpo (outros amigos), como na referência */
+#sheet{--bleed:24px}.ga-form{--bleed:24px}.bo-in{--bleed:16px}
+.ga-ams .ga-cf-bloco{margin:0 calc(-1 * var(--bleed,24px));padding:var(--s-sm) var(--bleed,24px) calc(var(--s-lg) + 8px);background:rgb(20,92,52);border-radius:28px 28px 0 0}
+.ga-cf-bloco .ga-am-h{color:#FFFFFF}
+.ga-cf-bloco .ga-cf-rail{margin:0 calc(-1 * var(--bleed,24px));padding-left:var(--bleed,24px);padding-right:var(--bleed,24px)}
+.ga-cf-bloco .ga-cf-card .nm{color:#FFFFFF}
+.ga-cf-bloco .ga-cf-card .st{color:rgba(255,255,255,.75)}
+.ga-cf-bloco .ga-cf-card[aria-checked="true"] .im{box-shadow:0 0 0 3px rgb(20,92,52),0 0 0 6px #FFFFFF}
+.ga-cf-bloco .ga-cf-card[aria-checked="true"] .ck{background:#FFFFFF;border-color:#FFFFFF}
+.ga-cf-bloco .ga-cf-card[aria-checked="true"] .ck svg path{stroke:rgb(20,92,52)}
+.ga-ams .ga-corpo{list-style:none}
+.ga-ams .ga-corpo.com-topo{position:relative;margin:calc(-1 * var(--s-lg)) calc(-1 * var(--bleed,24px)) 0;padding:var(--s-m) var(--bleed,24px) var(--s-xsm);background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -6px 18px rgba(82,38,12,.08)}
+.ga-corpo .ga-am-h2{margin:0 0 var(--s-xsm)}
+.ga-corpo-l{list-style:none;margin:0;padding:0}
+.ga-corpo-l>li+li{border-top:1px solid var(--border)}
+.ga-corpo-l .ga-am{padding-top:10px;padding-bottom:10px}
+.ga-ams .ga-corpo.com-topo{border-radius:28px;margin-bottom:var(--s-xsm)}
+/* Convite recebido: drawer em tela cheia */
+.cvr{position:fixed;inset:0;z-index:985;display:flex;flex-direction:column;color:#FFFFFF;background:linear-gradient(180deg,#C92E13 0%,#C92E13 34%,#52260C 62%,#092B46 100%);transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.7,.2,1)}
+.cvr.on{transform:none}
+html.cvr-on{overflow:hidden}
+.cvr-in{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(48px,env(safe-area-inset-top,0px)) 24px 8px}
+.cvr-eye{font:700 16px/1.4 var(--display);margin:0;color:#FFFFFF}
+.cvr-cards{position:relative;width:300px;height:300px;margin:24px 0 16px;flex:none}
+.cvr-c{position:absolute;width:168px;height:224px;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(9,43,70,.35)}
+.cvr-am{left:6px;top:8px;transform:rotate(-12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.cvr-am span{font:700 72px/1 var(--display)}
+.cvr-am b{font:600 16px/1.2 var(--body)}
+.cvr-ev{right:4px;top:44px;transform:rotate(9deg);background:#092B46}
+.cvr-ev img{width:100%;height:100%;object-fit:cover}
+.cvr-ev-tx{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;text-align:left;background:linear-gradient(transparent,rgba(9,43,70,.75));display:flex;flex-direction:column}
+.cvr-ev-tx b{font:700 16px/1.2 var(--display)}
+.cvr-ev-tx small{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvr-bol{position:absolute;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px rgba(9,43,70,.3)}
+.cvr-bol svg{width:20px;height:20px}
+.cvr-bol.b1{left:-4px;top:150px;background:#9C5D38}
+.cvr-bol.b2{right:-6px;top:200px;background:var(--action)}
+.cvr-bol.b3{right:70px;top:14px;background:#9C5D38}
+.cvr-t{font:700 32px/1.15 var(--display);margin:0;color:#FFFFFF;max-width:320px}
+.cvr-t em{font-style:normal;color:#D96D5A}
+.cvr-d{font-size:15px;line-height:1.5;color:rgba(255,255,255,.78);margin:12px 0 0;max-width:320px}
+.cvr-det{margin-top:12px;border:0;background:none;color:#FFFFFF;font:600 15px/1.4 var(--body);text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
+.cvr-pe{display:flex;flex-direction:column;gap:12px;padding:12px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.cvr-sl{--p:0;position:relative;height:72px;border-radius:999px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cvr-sl::before{content:"";position:absolute;inset:0;background:var(--action);opacity:calc(var(--p) * .5);pointer-events:none}
+.cvr-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;border:0;background:var(--action);display:grid;place-items:center;cursor:grab;touch-action:none;transition:transform .25s ease;z-index:1}
+.cvr-knob svg{width:24px;height:24px}
+.cvr-knob:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.cvr-sl-tx{font:700 16px/1 var(--body);color:#FFFFFF;position:relative}
+.cvr-sl-set{position:absolute;right:24px;color:rgba(255,255,255,.55);font-size:22px;letter-spacing:-2px}
+.cvr-dupla{display:flex;gap:12px}
+.cvr-bt{flex:1;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#FFFFFF;font:600 15px/1 var(--body);cursor:pointer}
+.cvr-bt:active{background:rgba(255,255,255,.1)}
+@media (prefers-reduced-motion:reduce){.cvr,.cvr-knob{transition:none}}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9355,7 +9409,8 @@ galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElem
   var vis=document.createElement('div');vis.className='ga-cp1 cr-vis';vis.innerHTML='<span class="cr-rot" id="cr-vis-t">Quem pode ver</span>';var seg2=form.querySelector('.ga-vis');seg2.setAttribute('aria-labelledby','cr-vis-t');vis.appendChild(seg2);e1.appendChild(vis);
   form.querySelectorAll('.ga-h').forEach(function(h){if(/Quem pode ver|Convidar amigos/.test(h.textContent)) h.remove();});
   // etapa 2: close friends (só no privado), amigos, adicionar amigo e recado
-  var cf=$('ga-cf');if(cf){var hcf=cf.querySelector('.ga-h');if(hcf){hcf.className='cr-rot';hcf.textContent='Quem são seus close friends';}e2.appendChild(cf);}
+  // os close friends já aparecem em destaque na lista de amigos; os chips antigos ficam guardados fora da vista (o formulário original ainda os atualiza)
+  var cf=$('ga-cf');if(cf){var gu=document.createElement('div');gu.hidden=true;gu.className='cr-oculto';gu.appendChild(cf);e2.appendChild(gu);}
   var am=document.createElement('div');am.className='cr-am';am.appendChild($('ga-ams'));var add=galEl.querySelector('.ga-add');if(add) am.appendChild(add);e2.appendChild(am);
   // amigos fora do Rolê Agora: convite pelo WhatsApp ou por qualquer app (link do Rolê Agora)
   var fora=document.createElement('div');fora.className='cr-fora';fora.innerHTML='<span class="cr-rot">Amigos fora do Rolê Agora</span><div class="cr-fora-bts"><button type="button" class="btn secondary lg" id="cr-wpp">'+ic('heart','currentColor',16)+'WhatsApp</button><button type="button" class="btn secondary lg" id="cr-link">Compartilhar link</button></div>';
@@ -9525,9 +9580,45 @@ function galListaAmigos(sel,ja){
   if(cfs.length) h+='<li class="ga-cf-bloco"><p class="ga-am-h">Close friends</p><div class="ga-cf-rail">'+cfs.map(function(a){var foi=ja.indexOf(a.id)>=0;
     return '<button type="button" class="ga-cf-card" role="checkbox" aria-checked="'+marca(a)+'" data-am="'+a.id+'"'+(foi?' disabled':'')+' aria-label="'+esc(a.n)+(foi?', já convidado':'')+'">'+
       '<span class="im" style="background:'+GAL_COR[hash(a.id+a.n)%GAL_COR.length]+'">'+esc(a.n.charAt(0).toUpperCase())+'<span class="ck" aria-hidden="true">'+ic('check','#FFFFFF',14)+'</span></span><span class="nm">'+esc(a.n)+'</span>'+(foi?'<span class="st">Convidado</span>':'')+'</button>';}).join('')+'</div></li>';
-  if(outros.length) h+='<li class="ga-am-h ga-am-h2">'+(cfs.length?'Outros amigos':'Amigos')+'</li>'+outros.map(function(o){var a=o.a,foi=ja.indexOf(a.id)>=0;
-    return '<li><button type="button" class="ga-am" role="checkbox" aria-checked="'+marca(a)+'" data-am="'+a.id+'"'+(foi?' disabled':'')+'>'+galAv(a)+'<span class="nm">'+esc(a.n)+(o.n?'<small>'+plural(o.n,'rolê juntos','rolês juntos').replace(/^1 rolê juntos/,'1 rolê junto')+'</small>':'')+'</span>'+(foi?'<span class="st">Convidado</span>':'<span class="ck" aria-hidden="true">'+ic('check','#FFFFFF',14)+'</span>')+'</button></li>';}).join('');
+  if(outros.length) h+='<li class="ga-corpo'+(cfs.length?' com-topo':'')+'"><p class="ga-am-h ga-am-h2">'+(cfs.length?'Outros amigos':'Amigos')+'</p><ul class="ga-corpo-l">'+outros.map(function(o){var a=o.a,foi=ja.indexOf(a.id)>=0;
+    return '<li><button type="button" class="ga-am" role="checkbox" aria-checked="'+marca(a)+'" data-am="'+a.id+'"'+(foi?' disabled':'')+'>'+galAv(a)+'<span class="nm">'+esc(a.n)+(o.n?'<small>'+plural(o.n,'rolê juntos','rolês juntos').replace(/^1 rolê juntos/,'1 rolê junto')+'</small>':'')+'</span>'+(foi?'<span class="st">Convidado</span>':'<span class="ck" aria-hidden="true">'+ic('check','#FFFFFF',14)+'</span>')+'</button></li>';}).join('')+'</ul></li>';
   return h;}
+// ===== Convite recebido (31/12): drawer em tela cheia quando um amigo chama pro rolê — aceitar, talvez ou recusar =====
+function cvResp(){try{return JSON.parse(localStorage.getItem('radar-convites-resp')||'{}')||{};}catch(e){return {};}}
+function cvGrava(id,r){var m=cvResp();m[id]=r;try{localStorage.setItem('radar-convites-resp',JSON.stringify(m));}catch(e){}}
+var cvEl=document.createElement('section');cvEl.className='cvr';cvEl.id='cvr';cvEl.setAttribute('role','dialog');cvEl.setAttribute('aria-modal','true');cvEl.setAttribute('aria-labelledby','cvr-t');cvEl.hidden=true;document.body.appendChild(cvEl);
+function cvAbrir(o){// o: {a: amigo, e: rolê}
+  var a=o.a,e=o.e;if(!a||!e) return;var foco=document.activeElement,cor=GAL_COR[hash(a.id+a.n)%GAL_COR.length],img=e.img||ph(e.name,e.genre),id='cv:'+a.id+':'+e.id;
+  cvEl.innerHTML='<div class="cvr-in"><p class="cvr-eye">Convite pro rolê</p>'+
+    '<div class="cvr-cards" aria-hidden="true"><div class="cvr-c cvr-am" style="background:'+cor+'"><span>'+esc(a.n.charAt(0).toUpperCase())+'</span><b>'+esc(a.n)+'</b></div>'+
+      '<div class="cvr-c cvr-ev"><img src="'+img+'" alt=""><span class="cvr-ev-tx"><b>'+esc(nomeCurto(e.name,30))+'</b><small>'+esc(e.venue||'')+'</small></span></div>'+
+      '<span class="cvr-bol b1">'+ic('cal','#FFFFFF',18)+'</span><span class="cvr-bol b2">'+ic('heart','#FFFFFF',18)+'</span><span class="cvr-bol b3">'+ic('note','#FFFFFF',18)+'</span></div>'+
+    '<h2 class="cvr-t" id="cvr-t"><em>'+esc(a.n)+'</em> te chamou pro rolê</h2>'+
+    '<p class="cvr-d">'+esc(nomeCurto(e.name,40))+' • '+esc(capt(quandoCompleto(e.date)))+(e.venue?' • '+esc(e.venue):'')+'</p>'+
+    '<button type="button" class="cvr-det" id="cvr-det">Ver detalhes do rolê</button></div>'+
+    '<div class="cvr-pe"><div class="cvr-sl" id="cvr-sl"><button type="button" class="cvr-knob" id="cvr-ok" aria-label="Aceitar o convite">'+ic('heart','#FFFFFF',22)+'</button><span class="cvr-sl-tx">Aceitar</span><span class="cvr-sl-set" aria-hidden="true">›››</span></div>'+
+      '<div class="cvr-dupla"><button type="button" class="cvr-bt" id="cvr-talvez">Talvez</button><button type="button" class="cvr-bt" id="cvr-nao">Recusar</button></div></div>';
+  cvEl.hidden=false;document.documentElement.classList.add('cvr-on');requestAnimationFrame(function(){cvEl.classList.add('on');});
+  var fecha=function(cb){cvEl.classList.remove('on');document.documentElement.classList.remove('cvr-on');document.removeEventListener('keydown',esc1,true);
+    setTimeout(function(){cvEl.hidden=true;cvEl.innerHTML='';if(cb) cb();else if(foco&&foco.focus) foco.focus({preventScroll:true});},reduceMotion?0:320);};
+  var esc1=function(ev){if(ev.key==='Escape'){ev.stopImmediatePropagation();fecha();}};document.addEventListener('keydown',esc1,true);
+  var aceita=function(){cvGrava(id,'sim');if(!state.going[e.id]) snapshotGoing(e);if(typeof evConfirma==='function') evConfirma(e.id,true);persist();render();
+    fecha(function(){toast('Bora! Você vai no '+nomeCurto(e.name)+' com '+a.n+'.',function(){openEvent(e.id);},'Ver rolê');});};
+  document.getElementById('cvr-talvez').onclick=function(){cvGrava(id,'talvez');if(!state.going[e.id]){snapshotGoing(e);persist();render();}fecha(function(){toast('Salvo na agenda como talvez. Avisamos '+a.n+'.');});};
+  document.getElementById('cvr-nao').onclick=function(){cvGrava(id,'nao');fecha(function(){toast('Tudo bem. Avisamos '+a.n+' que dessa vez não rola.');});};
+  document.getElementById('cvr-det').onclick=function(){fecha(function(){openEvent(e.id);});};
+  // arrastar a bolinha até o fim aceita; um toque também aceita
+  var kn=document.getElementById('cvr-ok'),sl=document.getElementById('cvr-sl'),x0=null,dx=0,max=0,moveu=false;
+  kn.addEventListener('pointerdown',function(ev){x0=ev.clientX;dx=0;moveu=false;max=sl.clientWidth-kn.offsetWidth-12;kn.setPointerCapture(ev.pointerId);kn.style.transition='none';});
+  kn.addEventListener('pointermove',function(ev){if(x0==null) return;dx=Math.max(0,Math.min(max,ev.clientX-x0));if(dx>4) moveu=true;kn.style.transform='translateX('+dx+'px)';sl.style.setProperty('--p',(dx/max).toFixed(2));});
+  kn.addEventListener('pointerup',function(){if(x0==null) return;x0=null;kn.style.transition='';if(!moveu||dx>max*.7){kn.style.transform='translateX('+max+'px)';setTimeout(aceita,180);}else{kn.style.transform='';sl.style.setProperty('--p',0);}});
+  kn.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();aceita();}});
+  setTimeout(function(){kn.focus({preventScroll:true});},120);}
+// notificação "quer ir com você em …" abre o convite
+var ntItens0=ntItens;
+ntItens=function(){var l=ntItens0();l.forEach(function(x){if(x.cat==='amigos'&&/^quer ir com você em /.test(x.tx)){var aid=x.id.split(':')[1];x.convite={a:galAmigo(aid),ev:x.ev};}});return l;};
+pfEl.addEventListener('click',function(ev){var b=ev.target.closest('[data-nt]');if(!b) return;var x=NT_ATUAL[+b.getAttribute('data-nt')];if(!x||!x.convite) return;
+  var e=findEvent(x.convite.ev);if(!e||!x.convite.a) return;ev.stopImmediatePropagation();ntSair(function(){cvAbrir({a:x.convite.a,e:e});});},true);
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
