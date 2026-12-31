@@ -804,6 +804,9 @@ html.rt-on .navbar,html.rt-on .motor-sim{visibility:hidden}
 .orc-rapido{display:flex;gap:8px}
 .orc-rapido button{flex:1;height:40px;border:1px solid #E5E5E5;border-radius:1000px;background:#fff;font:600 14px/1 var(--body);color:#171717;cursor:pointer}
 .orc-rapido button.on{border-color:#D10A87;background:#FEF3FA;color:#D10A87}
+/* chips de valor no padrão dos chips de gênero: contorno + texto na cor de ação; selecionado cheio com texto branco */
+.orc-rapido button{border:1px solid #D10A87;background:transparent;color:#D10A87;font-weight:400}
+.orc-rapido button.on{border-color:#D10A87;background:#D10A87;color:#fff;font-weight:700}
 .orc-lbl{margin:8px 0 0;font:600 14px/1.5 var(--body);color:#171717}
 .orc-seg{display:flex;gap:8px}
 .orc-seg button{flex:1;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:12px 16px;border:1.5px solid #E5E5E5;border-radius:20px;background:#fff;text-align:left;cursor:pointer;font:inherit}
@@ -2726,12 +2729,9 @@ html.mn-on{overflow:hidden}
 .pp-grade:not(.pp-prods):not(.pp-cqs) .pp-it::after{display:none}
 .pp-grade:not(.pp-prods):not(.pp-cqs) .pp-vazio{grid-column:1/-1}
 /* Notificações em tela cheia (31/12) */
+.pf-in.nt .nt-abas{margin:0 -16px 8px;padding:0 16px}
 .pf-in.nt{gap:0}
-.nt-abas{display:flex;gap:8px;margin:0 -16px 8px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
-.nt-abas::-webkit-scrollbar{display:none}
-.nt-aba{flex:none;height:36px;padding:0 16px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--text-2);font:600 14px/1.5 var(--body);cursor:pointer}
-.nt-aba[aria-pressed=true]{background:var(--action-subtle);color:var(--action)}
-.nt-aba:focus-visible,.nt-it:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.nt-it:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .nt-sec{margin:16px 0 4px;font:600 12px/18px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--text-2)}
 .nt-lista{display:flex;flex-direction:column}
 .nt-it{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;border-radius:16px}
@@ -8308,7 +8308,7 @@ function ntHtml(){var l=ntItens();NT_ATUAL=l;
     return '<button type="button" class="nt-it'+(x.novo?' novo':'')+'" data-nt="'+i+'"><span class="nt-av">'+(x.av||'<span class="nt-ga-v">'+ic('star','#fff',20)+'</span>')+selo(x)+'</span>'+
       '<span class="nt-tx"><span class="nt-l1"><b>'+esc(x.nome)+'</b><small> • '+ntTempo(x.t)+'</small></span><span class="nt-l2">'+esc(x.tx)+'</span></span>'+dir+'</button>';};
   var idx=function(x){return l.indexOf(x);};
-  return '<div class="nt-abas" role="group" aria-label="Filtrar notificações">'+abas.map(function(a){return '<button type="button" class="nt-aba" data-nt-aba="'+a[0]+'" aria-pressed="'+(NT_ABA===a[0])+'">'+a[1]+'</button>';}).join('')+'</div>'+
+  return '<div class="nh-chips nt-abas" role="group" aria-label="Filtrar notificações">'+abas.map(function(a){return '<button type="button" class="nh-chip" data-nt-aba="'+a[0]+'" aria-pressed="'+(NT_ABA===a[0])+'">'+a[1]+'</button>';}).join('')+'</div>'+
     (vis.length?(nov.length?'<h2 class="nt-sec">Novas</h2><div class="nt-lista">'+nov.map(function(x){return linha(x,idx(x));}).join('')+'</div>':'')+
       (vistas.length?'<h2 class="nt-sec">Vistas</h2><div class="nt-lista">'+vistas.map(function(x){return linha(x,idx(x));}).join('')+'</div>':'')
     :'<div class="nt-vazio"><b>Nada por aqui ainda</b><p>Quando tiver rolê novo com a sua cara, novidade dos amigos ou cupom, aparece aqui.</p></div>');}
