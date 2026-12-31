@@ -2990,6 +2990,26 @@ html.fz-on{overflow:hidden}
 .st-vinc{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--action);background:transparent;color:var(--action);font:600 14px/1 var(--body);cursor:pointer}
 .st-vinc:disabled{opacity:.6}
 .st-sheet{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+/* Lista de amigos: close friends em destaque + demais por interação */
+.ga-ams .ga-cf-bloco{list-style:none;display:flex;flex-direction:column;gap:var(--s-xsm);margin-bottom:var(--s-sm)}
+.ga-am-h{list-style:none;font:600 14px/1.5 var(--body);color:var(--text);margin:0}
+.ga-am-h2{margin-top:var(--s-xsm)}
+.ga-cf-rail{display:flex;gap:var(--s-xsm);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px;scroll-snap-type:x mandatory}
+.ga-cf-rail::-webkit-scrollbar{display:none}
+.ga-cf-card{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;scroll-snap-align:start;font:inherit;color:var(--text)}
+.ga-cf-card .im{position:relative;width:104px;height:128px;border-radius:24px;display:grid;place-items:center;color:#FFFFFF;font:700 44px/1 var(--display);box-shadow:inset 0 0 0 3px transparent;transition:box-shadow .15s ease,transform .15s ease}
+.ga-cf-card:nth-child(odd) .im{transform:rotate(-3deg)}
+.ga-cf-card:nth-child(even) .im{transform:rotate(2deg)}
+.ga-cf-card .ck{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #FFFFFF;display:grid;place-items:center}
+.ga-cf-card .ck svg{opacity:0}
+.ga-cf-card[aria-checked="true"] .im{box-shadow:0 0 0 3px var(--page),0 0 0 6px var(--action)}
+.ga-cf-card[aria-checked="true"] .ck{background:var(--action);border-color:var(--action)}
+.ga-cf-card[aria-checked="true"] .ck svg{opacity:1}
+.ga-cf-card .nm{font:600 14px/1.3 var(--body)}
+.ga-cf-card .st{font-size:12px;color:rgb(92,92,92)}
+.ga-cf-card:disabled{cursor:default;opacity:.6}
+.ga-cf-card:focus-visible{outline:none}.ga-cf-card:focus-visible .im{box-shadow:0 0 0 3px var(--page),0 0 0 6px var(--text)}
+.ga-ams .ga-am small{color:rgb(92,92,92)}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9335,8 +9355,8 @@ galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElem
   var vis=document.createElement('div');vis.className='ga-cp1 cr-vis';vis.innerHTML='<span class="cr-rot" id="cr-vis-t">Quem pode ver</span>';var seg2=form.querySelector('.ga-vis');seg2.setAttribute('aria-labelledby','cr-vis-t');vis.appendChild(seg2);e1.appendChild(vis);
   form.querySelectorAll('.ga-h').forEach(function(h){if(/Quem pode ver|Convidar amigos/.test(h.textContent)) h.remove();});
   // etapa 2: close friends (só no privado), amigos, adicionar amigo e recado
-  var cf=$('ga-cf');if(cf){var hcf=cf.querySelector('.ga-h');if(hcf){hcf.className='cr-rot';}e2.appendChild(cf);}
-  var am=document.createElement('div');am.className='cr-am';am.innerHTML='<span class="cr-rot">Amigos</span>';am.appendChild($('ga-ams'));var add=galEl.querySelector('.ga-add');if(add) am.appendChild(add);e2.appendChild(am);
+  var cf=$('ga-cf');if(cf){var hcf=cf.querySelector('.ga-h');if(hcf){hcf.className='cr-rot';hcf.textContent='Quem são seus close friends';}e2.appendChild(cf);}
+  var am=document.createElement('div');am.className='cr-am';am.appendChild($('ga-ams'));var add=galEl.querySelector('.ga-add');if(add) am.appendChild(add);e2.appendChild(am);
   // amigos fora do Rolê Agora: convite pelo WhatsApp ou por qualquer app (link do Rolê Agora)
   var fora=document.createElement('div');fora.className='cr-fora';fora.innerHTML='<span class="cr-rot">Amigos fora do Rolê Agora</span><div class="cr-fora-bts"><button type="button" class="btn secondary lg" id="cr-wpp">'+ic('heart','currentColor',16)+'WhatsApp</button><button type="button" class="btn secondary lg" id="cr-link">Compartilhar link</button></div>';
   fora.querySelector('svg')&&fora.querySelector('svg').remove();e2.appendChild(fora);
@@ -9415,7 +9435,6 @@ function crCartao(o){
   document.getElementById('cc-ver').onclick=function(){sai();};
   document.getElementById('cc-conv').onclick=function(){sai(function(){var b=document.getElementById('ga-conv');if(b) b.click();});};
   setTimeout(function(){var b=document.getElementById('cc-conv');if(b) b.focus({preventScroll:true});},80);}
-
 // ===== Menu e navbar (31/12): "Perfil" da navbar abre o perfil; no menu, nome abre o perfil, cidade abre o seletor, foto abre em zoom =====
 function abrirMeuPerfil(){PF_SEM_MENU=true;if(mnOpen) mnFechar(function(){pfAbrir('perfil');});else pfAbrir('perfil');}
 document.querySelectorAll('[data-nav="Perfil"]').forEach(function(b){b.onclick=function(){if(pfOpen&&pfTela==='perfil') return;abrirMeuPerfil();};});
@@ -9492,6 +9511,23 @@ pfEl.addEventListener('click',function(ev){var b;
 // entra na tela de preferências, logo depois de "Gostos musicais"
 var pfHtmlPref0=pfHtmlPref;
 pfHtmlPref=function(){var h=pfHtmlPref0(),i=h.indexOf('</section>')+'</section>'.length;return h.slice(0,i)+stHtml()+h.slice(i);};
+
+// ===== Lista de amigos pra convidar (31/12): close friends em destaque no topo; os outros embaixo, por interação =====
+// interação = rolês, votações e cupons que vocês dividiram no app + uma base fixa por amigo (o protótipo não tem histórico real)
+function galInteracao(a){var n=hash('int'+a.id)%5,em=function(l){return l.some(function(c){return c.id===a.id;});};
+  Object.keys(GAL.roles||{}).forEach(function(k){if(em(GAL.roles[k].conv||[])) n+=2;});
+  Object.keys(GAL.votos||{}).forEach(function(k){if(em(GAL.votos[k].conv||[])) n+=1;});
+  Object.keys(GAL.cupons||{}).forEach(function(k){if(em(GAL.cupons[k].conv||[])) n+=1;});return n;}
+function galListaAmigos(sel,ja){
+  var marca=function(a){return ja.indexOf(a.id)>=0||sel.indexOf(a.id)>=0;},cfs=GAL.amigos.filter(function(a){return a.cf;}),
+      outros=GAL.amigos.filter(function(a){return !a.cf;}).map(function(a){return {a:a,n:galInteracao(a)};}).sort(function(x,y){return y.n-x.n||x.a.n.localeCompare(y.a.n);});
+  var h='';
+  if(cfs.length) h+='<li class="ga-cf-bloco"><p class="ga-am-h">Close friends</p><div class="ga-cf-rail">'+cfs.map(function(a){var foi=ja.indexOf(a.id)>=0;
+    return '<button type="button" class="ga-cf-card" role="checkbox" aria-checked="'+marca(a)+'" data-am="'+a.id+'"'+(foi?' disabled':'')+' aria-label="'+esc(a.n)+(foi?', já convidado':'')+'">'+
+      '<span class="im" style="background:'+GAL_COR[hash(a.id+a.n)%GAL_COR.length]+'">'+esc(a.n.charAt(0).toUpperCase())+'<span class="ck" aria-hidden="true">'+ic('check','#FFFFFF',14)+'</span></span><span class="nm">'+esc(a.n)+'</span>'+(foi?'<span class="st">Convidado</span>':'')+'</button>';}).join('')+'</div></li>';
+  if(outros.length) h+='<li class="ga-am-h ga-am-h2">'+(cfs.length?'Outros amigos':'Amigos')+'</li>'+outros.map(function(o){var a=o.a,foi=ja.indexOf(a.id)>=0;
+    return '<li><button type="button" class="ga-am" role="checkbox" aria-checked="'+marca(a)+'" data-am="'+a.id+'"'+(foi?' disabled':'')+'>'+galAv(a)+'<span class="nm">'+esc(a.n)+(o.n?'<small>'+plural(o.n,'rolê juntos','rolês juntos').replace(/^1 rolê juntos/,'1 rolê junto')+'</small>':'')+'</span>'+(foi?'<span class="st">Convidado</span>':'<span class="ck" aria-hidden="true">'+ic('check','#FFFFFF',14)+'</span>')+'</button></li>';}).join('');
+  return h;}
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
