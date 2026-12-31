@@ -2811,6 +2811,10 @@ html.mn-on{overflow:hidden}
 .pr-todos{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .pr-vazio{font:400 14px/1.5 var(--body);color:var(--text-2)}
 .pr-card:focus-visible,.pr-li:focus-visible,.pr-cp:focus-visible,.pr-bn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* Entrada dos componentes: sobem e aparecem quando entram na tela (sem mexer no transform próprio de cada um) */
+.rv{opacity:0;translate:0 24px;transition:opacity .45s ease,translate .6s cubic-bezier(.2,.7,.2,1)!important}
+.rv.rv-on{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none!important}}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -2966,7 +2970,7 @@ body,.nh{background:linear-gradient(180deg,#F8EEDA 0%,#F5EAD2 100%)}
 #intro .it-dot{background:rgb(242,203,196)}
 #intro .it-dot[aria-selected=true]{background:rgb(201,46,19)}
 #intro #it-comecar{min-height:53px}
-#intro .it-criar{margin-top:8px}
+#intro .it-criar{margin-top:8px;width:100%;min-height:53px;justify-content:center;box-sizing:border-box}  /* mesmo tamanho do primário */
 /* ---------- Versão Cores: tela de Cupons no modelo do Figma (2329:32187) ---------- */
 .screen.cp{background:#F8EEDA}
 .cpc{position:relative;min-height:100%}
@@ -7590,7 +7594,6 @@ function obPasso(n){
   var cad=obOrdem.indexOf('nome')>=0,L=cad?obOrdem.filter(function(x){return x!=='2';}):obOrdem,j=cad&&String(n)==='2'?L.indexOf('1'):L.indexOf(String(n));ob.querySelectorAll('.ob-prog').forEach(function(p){p.innerHTML=L.map(function(x,k){return '<i'+(k<=j?' class="on"':'')+'></i>';}).join('');p.setAttribute('aria-label','Passo '+(j+1)+' de '+L.length);p.style.width=(L.length*33+(L.length-1)*6)+'px';});
   // no 1º passo do cadastro não há para onde voltar
   var vt=document.getElementById('ob-voltar');if(vt) vt.hidden=false;
-  if(n==='nome') setTimeout(function(){document.getElementById('ob-nome').focus({preventScroll:true});},60);
   ob.setAttribute('aria-labelledby','ob-t'+n);ob.scrollTop=0;
   if(n===2) renderObCidades();
 }
@@ -7638,7 +7641,7 @@ function obSalvarGosto(){
     if(!d||d.getDate()!==+m[1]||d.getMonth()!==+m[2]-1||idade<0||idade>110){obErro(nasc,'Data inválida. Use dd/mm/aaaa.');ok=false;}
     else if(idade<18){obErro(nasc,'O Rolê Agora é pra maiores de 18 anos.');ok=false;}
     if(!ok){(nome.getAttribute('aria-invalid')==='true'?nome:nasc).focus();return;}
-    salvaCad('nome',n);salvaCad('nascimento',nasc.value);aplicarNome();obPasso('contato');setTimeout(function(){ct.focus({preventScroll:true});},60);};
+    salvaCad('nome',n);salvaCad('nascimento',nasc.value);aplicarNome();obPasso('contato');};
   ob.querySelectorAll('[data-ob-ct]').forEach(function(b){b.onclick=function(){ctTipo=b.getAttribute('data-ob-ct');ob.querySelectorAll('[data-ob-ct]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
     var w=ctTipo==='whats',ph=w?'Número do WhatsApp':'Seu melhor e-mail';ct.value='';obErro(ct,'');ct.type=w?'tel':'email';ct.inputMode=w?'tel':'email';ct.autocomplete=w?'tel-national':'email';ct.placeholder=ph;document.getElementById('ob-ct-l').textContent=ph;ct.focus();};});
   // WhatsApp no formato (18) 99999-9999 enquanto digita
@@ -8929,6 +8932,55 @@ function prAbrir(){PF_SEM_MENU=!pfOpen;PR_FILTRO='tudo';PR_BUSCA='';pfAbrir('pro
 
 // avatar certo desde o início (foto, Google ou iniciais)
 pfAplicaAvatar();
+
+// ===== Entrada dos componentes (31/12): cada bloco sobe pro lugar quando aparece na tela, em cascata,
+// inclusive o que vai surgindo na rolagem e o que o app desenha depois. A splash fica de fora.
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL=['.nh-hi','.nh-ms','.nh-at>button','.nh-sec>.nh-h','.nh-pv','.nh-col','.nh-chips','.nh-mapa','.tile','.fg-prod','.cpc-gal','.ev','.sec-head',
+    '.ag-head','.ag-weekwrap','.ag-auto','.ag-vazio','.ag-day-list>*','.cpc-eco','.cpc-miss','.cpc-h','.cpc-tk','.motivo','.vid','.lugar','.vs-ag-mes',
+    '.mn-cab','.mn-sec','.mn-it','.pe-foto','.pe-row','.pe-sec','.pe-lk','.pp-eu','.pp-nums','.pp-abas','.pp-it','.pp-cq','.pf-card','.pf-sec',
+    '.nt-abas','.nt-sec','.nt-it','.pr-bn','.pr-bdots','.pr-cp','.pr-h','.pr-card','.pr-li','.pr-busca','.pr-chips',
+    '.bs-h','.bs-cd','.bs-sec li','.aviso','.it-logo','.it-slides','.it-dots','#it-comecar','.it-criar','.lg-campo','.lg-sociais'].join(',');
+  var fila=[],agendado=false;
+  // enquanto boas-vindas, login ou cadastro cobrem a tela, o que está por baixo espera pra entrar quando elas saírem
+  function coberto(el){var c=['intro','lg','ob'].map(function(id){return document.getElementById(id);}).filter(function(o){return o&&!o.hidden&&o.offsetParent!==null;});
+    var sp=document.getElementById('splash');if(sp&&sp.offsetParent!==null&&!sp.contains(el)) c.push(sp);
+    return c.some(function(o){return !o.contains(el);});}
+  var espera=[];
+  setInterval(function(){if(!espera.length) return;var ok=espera.filter(function(el){return !coberto(el);});if(!ok.length) return;
+    espera=espera.filter(function(el){return ok.indexOf(el)<0;});ok.forEach(function(el){io.unobserve(el);io.observe(el);});},250);
+  var io=new IntersectionObserver(function(es){
+    var vistos=es.filter(function(e){return e.isIntersecting;}).map(function(e){return e.target;});
+    vistos=vistos.filter(function(el){if(coberto(el)){if(espera.indexOf(el)<0) espera.push(el);return false;}return true;});
+    vistos.sort(function(a,b){var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return (ra.top-rb.top)||(ra.left-rb.left);});
+    vistos.forEach(function(el,i){io.unobserve(el);var d=Math.min(i,7)*55;el.style.transitionDelay=d+'ms';
+      requestAnimationFrame(function(){el.classList.add('rv-on');});
+      // terminada a entrada, devolve as transições originais do componente
+      setTimeout(function(){el.classList.remove('rv','rv-on');el.style.transitionDelay='';},700+d);});
+  },{rootMargin:'0px 0px -4% 0px',threshold:0});
+  function marca(raiz){if(!raiz||raiz.nodeType!==1) return;var l=raiz.matches&&raiz.matches(SEL)?[raiz]:[];
+    l=l.concat([].slice.call(raiz.querySelectorAll(SEL)));
+    l.forEach(function(el){if(el.__rv||el.closest('#splash')) return;el.__rv=1;el.classList.add('rv');io.observe(el);});}
+  marca(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1) fila.push(n);});});
+    if(!agendado&&fila.length){agendado=true;requestAnimationFrame(function(){var f=fila;fila=[];agendado=false;f.forEach(marca);});}
+  }).observe(document.body,{childList:true,subtree:true});
+})();
+
+// cadastro/onboarding: não dá pra pular etapas; todo passo tem voltar no canto esquerdo do topo
+(function(){var ob=document.getElementById('ob');if(!ob) return;
+  var VOLTA='<span class="nh-ic preto" style="width:24px;height:24px" aria-hidden="true"><span style="inset:0"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uc2F4LWFycm93LWxlZnQtMDIiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTUgMjAuNjY5NUMxNC44MSAyMC42Njk1IDE0LjYyIDIwLjU5OTUgMTQuNDcgMjAuNDQ5NUw3Ljk1MDAzIDEzLjkyOTVDNi44OTAwMyAxMi44Njk1IDYuODkwMDMgMTEuMTI5NSA3Ljk1MDAzIDEwLjA2OTVMMTQuNDcgMy41NDk1M0MxNC43NiAzLjI1OTUzIDE1LjI0IDMuMjU5NTMgMTUuNTMgMy41NDk1M0MxNS44MiAzLjgzOTUzIDE1LjgyIDQuMzE5NTMgMTUuNTMgNC42MDk1M0w5LjAxMDAzIDExLjEyOTVDOC41MzAwMyAxMS42MDk1IDguNTMwMDMgMTIuMzg5NSA5LjAxMDAzIDEyLjg2OTVMMTUuNTMgMTkuMzg5NUMxNS44MiAxOS42Nzk1IDE1LjgyIDIwLjE1OTUgMTUuNTMgMjAuNDQ5NUMxNS4zOCAyMC41ODk1IDE1LjE5IDIwLjY2OTUgMTUgMjAuNjY5NVoiIGZpbGw9IiMyNTQzNUIiLz4KPC9nPgo8L3N2Zz4K" alt=""></span></span>';
+  ob.querySelectorAll('.ob-pular').forEach(function(b){b.hidden=true;});
+  ob.querySelectorAll('.ob-top').forEach(function(h){var p=h.firstElementChild;
+    if(p&&p.classList.contains('ob-esp')){var b=document.createElement('button');b.type='button';b.className='ob-voltar ob-volta';b.setAttribute('aria-label','Voltar');b.innerHTML=VOLTA;p.replaceWith(b);}
+    var u=h.lastElementChild;if(u&&u.classList.contains('ob-pular')){var e=document.createElement('span');e.className='ob-esp';h.appendChild(e);}});
+  function passoAtual(){var s=[].filter.call(ob.querySelectorAll('.ob-step'),function(x){return !x.hidden;})[0];return s?s.getAttribute('data-step'):null;}
+  ob.addEventListener('click',function(ev){var b=ev.target.closest('.ob-volta');if(!b) return;var i=obOrdem.indexOf(String(passoAtual()));
+    if(i>0){obPasso(obOrdem[i-1]);if(obOrdem[i-1]==='1') renderObChips();return;}
+    // 1º passo: volta pro login (o cadastro ainda não terminou)
+    try{localStorage.removeItem('radar-sessao');}catch(e){}ob.hidden=true;document.documentElement.classList.remove('ob-on');
+    var lg=document.getElementById('lg');if(lg){lg.hidden=false;document.documentElement.classList.add('lg-on');}});})();
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
