@@ -2846,6 +2846,52 @@ html.mn-on{overflow:hidden}
 .cpd-bts .btn{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .cpd-bts .cpd-rota{text-decoration:none}
 .cpd-bts .cpd-rota svg,.cpd-tempo svg{width:16px;height:16px;flex:none}
+/* Evento: barra com Salvar (só ícone, secundário) + Bora */
+.evs .bar.ev-bar{display:flex;gap:12px}
+.ev-salvar{position:relative;flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--action);background:transparent;color:var(--action);display:grid;place-items:center;cursor:pointer}
+.ev-salvar:hover{background:rgba(201,46,19,.08)}
+.ev-salvar.on{background:var(--action);color:#FFFFFF}
+.ev-salvar .ev-ok{position:absolute;right:-2px;top:-2px;width:20px;height:20px;border-radius:50%;background:rgb(0,110,50);display:grid;place-items:center;box-shadow:0 0 0 2px var(--e-page,#FEF6E6)}
+.ev-salvar .ev-ok svg{width:12px;height:12px}
+/* "Quem vai com você?" */
+.screen.bo{z-index:24;display:flex;flex-direction:column}
+.bo-in{flex:1;padding:0 16px 24px}
+.bo-topo{padding:max(40px,env(safe-area-inset-top,0px)) 0 0}
+.bo-topo .glass{width:40px;height:40px;border-radius:50%;background:#FFFFFF;border:0;display:grid;place-items:center;color:rgb(9,43,70)}
+.bo-topo .glass svg path{fill:currentColor}
+.bo-t{font:700 28px/1.2 var(--display);color:var(--text);margin:20px 0 16px}
+.bo-ev{display:flex;gap:12px;align-items:center;background:#FFFFFF;border-radius:var(--r-lg,28px);padding:12px}
+.bo-ev img{width:56px;height:56px;border-radius:16px;object-fit:cover;flex:none}
+.bo-ev span{display:flex;flex-direction:column;min-width:0}
+.bo-ev b{font:700 16px/1.3 var(--display);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bo-ev small{font-size:14px;line-height:1.5;color:var(--muted,#8B4015);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-sec{margin-top:28px}
+.bo-h{font:700 20px/1.3 var(--display);color:var(--text);margin:0 0 12px}
+.bo-link{margin-top:8px}
+.bo-rail{margin:0 -16px;padding:4px 16px 8px}
+.bo-pe{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--page)}
+/* Criar rolê em etapas */
+.cr-prog{display:flex;flex-direction:column;gap:8px;margin:8px 16px 4px}
+.cr-passo{font-size:14px;line-height:1.5;font-weight:600;color:rgb(37,67,91)}
+.cr-barra{display:block;height:6px;border-radius:999px;background:rgba(82,38,12,.12);overflow:hidden}
+.cr-barra i{display:block;height:100%;width:25%;border-radius:999px;background:var(--action);transition:width .3s ease}
+.cr-h{font:700 24px/1.25 var(--display);color:var(--text);margin:8px 0 16px}
+.cr-et[hidden]{display:none!important}
+.cr-lista{margin-bottom:16px}
+.cr-conta{font-size:14px;line-height:1.5;color:rgb(37,67,91);margin:0 0 12px}
+.cr-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cr-pr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#FFFFFF;border:2px solid transparent;border-radius:20px;padding:8px;cursor:pointer;font:inherit;color:var(--text)}
+.cr-pr[aria-pressed="true"]{border-color:var(--action)}
+.cr-pr .im{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#F8EEDA;margin-bottom:6px}
+.cr-pr .im img{width:100%;height:100%;object-fit:cover}
+.cr-pr .ck{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.9);border:1.5px solid rgba(82,38,12,.25);display:grid;place-items:center}
+.cr-pr .ck svg{opacity:0}
+.cr-pr[aria-pressed="true"] .ck{background:var(--action);border-color:var(--action)}
+.cr-pr[aria-pressed="true"] .ck svg{opacity:1}
+.cr-pr .n{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.cr-pr b{font-size:15px}
+.cr-pr small{font-size:12px;color:rgb(37,67,91)}
+.cr-lp{margin-top:24px}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9114,6 +9160,126 @@ function cpAbrir(c){
       var h=cpLer('radar-economia-hist',[]);h.push({t:c.r+' '+c.v+(c.tipo==='lugar'?' • '+c.onde:''),d:new Date().toLocaleDateString('pt-BR'),v:val});cpGrava('radar-economia-hist',h);
       try{localStorage.setItem('radar-cupom-pego','1');}catch(e){}
       sheetOnClose=null;setTimeout(function(){if(cpOpen) renderCupons();if(homeOpen&&typeof renderChCupons==='function') renderChCupons();},0);}});}
+
+// ===== Tela do evento (31/12): sem o botão de link, "Bora" sem check, "Salvar" só com ícone (põe na agenda) =====
+// "Bora" abre a tela "Quem vai com você?" (convidar amigos + produtos que combinam). "Confirmar" mostra a comemoração
+// e volta pro evento com "Você vai!" e o "Salvar" marcado.
+var IC_SALVAR='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.69 22.7506C14.25 22.7506 13.79 22.6206 13.32 22.3706L9.39001 20.1806C9.20001 20.0806 8.78998 20.0806 8.59998 20.1806L4.67999 22.3706C3.82999 22.8406 2.95999 22.8806 2.29999 22.4906C1.62999 22.1006 1.25 21.3206 1.25 20.3606V9.00062C1.25 6.87062 2.97999 5.14062 5.10999 5.14062H12.89C15.02 5.14062 16.75 6.87062 16.75 9.00062V20.3606C16.75 21.3206 16.37 22.1006 15.7 22.4906C15.4 22.6606 15.06 22.7506 14.69 22.7506ZM9 18.6006C9.4 18.6006 9.79 18.6906 10.12 18.8706L14.05 21.0606C14.41 21.2606 14.75 21.3106 14.94 21.1906C15.13 21.0806 15.25 20.7606 15.25 20.3506V8.9906C15.25 7.6906 14.19 6.63062 12.89 6.63062H5.10999C3.80999 6.63062 2.75 7.6906 2.75 8.9906V20.3506C2.75 20.7606 2.87 21.0806 3.06 21.1906C3.25 21.3006 3.59001 21.2506 3.95001 21.0506L7.88 18.8606C8.20001 18.6906 8.6 18.6006 9 18.6006Z" fill="currentColor"/><path d="M20.69 18.8698C20.25 18.8698 19.79 18.7397 19.32 18.4897L15.63 16.4297C15.39 16.2997 15.25 16.0498 15.25 15.7798V8.99976C15.25 7.69976 14.19 6.63977 12.89 6.63977H8C7.59 6.63977 7.25 6.29977 7.25 5.88977V5.11975C7.25 2.98975 8.97999 1.25977 11.11 1.25977H18.89C21.02 1.25977 22.75 2.98975 22.75 5.11975V16.4798C22.75 17.4398 22.37 18.2197 21.7 18.6097C21.4 18.7797 21.06 18.8698 20.69 18.8698ZM16.75 15.3297L20.05 17.1797C20.41 17.3797 20.74 17.4298 20.94 17.3098C21.14 17.1898 21.25 16.8798 21.25 16.4698V5.10974C21.25 3.80974 20.19 2.74976 18.89 2.74976H11.11C9.80999 2.74976 8.75 3.80974 8.75 5.10974V5.12976H12.89C15.02 5.12976 16.75 6.85975 16.75 8.98975V15.3297Z" fill="currentColor"/></svg>';
+function evConfirmados(){try{return JSON.parse(localStorage.getItem('radar-confirmados')||'{}')||{};}catch(e){return {};}}
+function evConfirmado(id){return !!evConfirmados()[id];}
+function evConfirma(id,on){var c=evConfirmados();if(on) c[id]=1;else delete c[id];try{localStorage.setItem('radar-confirmados',JSON.stringify(c));}catch(e){}}
+// troca a barra de baixo que o renderEvScreen original desenha
+var renderEvScreen0=renderEvScreen;
+renderEvScreen=function(e){renderEvScreen0(e);var bar=evsEl.querySelector('.bar');if(!bar) return;
+  var salvo=!!state.going[e.id],vai=salvo&&evConfirmado(e.id);
+  bar.classList.add('ev-bar');
+  bar.innerHTML='<button type="button" class="ev-salvar'+(salvo?' on':'')+'" id="ev-salvar" aria-pressed="'+salvo+'" aria-label="'+(salvo?'Salvo na agenda. Tirar da agenda':'Salvar na agenda')+'">'+IC_SALVAR+(salvo?'<span class="ev-ok" aria-hidden="true">'+ic('check','#FFFFFF',12)+'</span>':'')+'</button>'+
+    (vai?'<button type="button" class="btn success lg" id="sh-go">Você vai!</button>':'<button type="button" class="btn primary lg" id="sh-go">Bora</button>');
+  document.getElementById('ev-salvar').onclick=function(){
+    if(state.going[e.id]){delete state.going[e.id];evConfirma(e.id,false);persist();toast('Pode deixar, tiramos da sua agenda.');}
+    else{snapshotGoing(e);persist();toast(comNome('Salvo! '+nomeCurto(e.name)+' está na sua agenda.'),openAgenda,'Ver agenda');}
+    render();renderEvScreen(e);};
+  document.getElementById('sh-go').onclick=function(){
+    if(vai){evConfirma(e.id,false);persist();toast('Tudo bem, você não vai mais. O rolê continua salvo na agenda.');render();renderEvScreen(e);return;}
+    boAbrir(e);};
+};
+/* ---------- "Quem vai com você?" ---------- */
+var boEl=document.createElement('section');boEl.className='screen bo';boEl.id='bo';boEl.setAttribute('role','dialog');boEl.setAttribute('aria-modal','true');boEl.setAttribute('aria-labelledby','bo-t');boEl.setAttribute('aria-hidden','true');
+evsEl.parentNode.insertBefore(boEl,evsEl.nextSibling);
+var boSel=[],boEv=null;
+function boProdutos(e){if(typeof PR_CAT==='undefined') return {html:'',lista:[]};
+  var ctx=prContexto(),tipo=prTipo(e),cl=(typeof climaDe==='function'?climaDe(e.date):null)||{},clima=[];
+  if(cl.chuva||cl.tempestade) clima.push('chuva');if(cl.max>=29) clima.push('calor','sol');if(cl.min!=null&&cl.min<=15) clima.push('frio');
+  ctx.e=e;ctx.tipo=tipo;ctx.tagsTipo=PR_TAGS_TIPO[tipo]||[];ctx.clima=clima;ctx.cl=cl;ctx.dia=e.date;
+  var lista=[],itens=prRank(ctx).slice(0,10);
+  return {lista:lista,html:'<section class="bo-sec" aria-labelledby="bo-pr-t"><h2 class="bo-h" id="bo-pr-t">Combina com esse rolê</h2><div class="pr-rail bo-rail">'+itens.map(function(x){return prCard(x,lista);}).join('')+'</div></section>'};}
+function boPinta(){var e=boEv,d=e.date,n=boSel.length;
+  var p=boProdutos(e);
+  boEl.innerHTML='<div class="bo-in"><div class="bo-topo"><button type="button" class="glass" id="bo-back" aria-label="Voltar">'+(document.getElementById('evs-back')||{}).innerHTML+'</button></div>'+
+    '<h1 class="bo-t" id="bo-t">Quem vai com você?</h1>'+
+    '<div class="bo-ev"><img src="'+(e.img||ph(e.name,e.genre))+'" alt=""><span><b>'+esc(nomeCurto(e.name,48))+'</b><small>'+esc(quandoCompleto(d))+' • '+esc(e.venue)+'</small></span></div>'+
+    '<section class="bo-sec" aria-labelledby="bo-am-t"><h2 class="bo-h" id="bo-am-t">Chame seus amigos</h2><ul class="ga-ams" id="bo-ams">'+galListaAmigos(boSel,[])+'</ul>'+GAL_ADD+
+    '<button type="button" class="btn ghost lg block bo-link" id="bo-link">Mandar link do convite</button></section>'+
+    p.html+'</div>'+
+    '<div class="bo-pe"><button type="button" class="btn primary lg block" id="bo-ok">'+(n?'Confirmar e convidar '+plural(n,'amigo','amigos'):'Confirmar')+'</button></div>';
+  PR_LISTA=p.lista;prLigaCliques(boEl);
+  document.getElementById('bo-back').onclick=boFechar;
+  document.getElementById('bo-ams').onclick=function(ev){var b=ev.target.closest('[data-am]');if(!b||b.disabled) return;var id=b.getAttribute('data-am'),i=boSel.indexOf(id);if(i>=0) boSel.splice(i,1);else boSel.push(id);
+    var y=boEl.scrollTop;boPinta();boEl.scrollTop=y;var nb=boEl.querySelector('[data-am="'+id+'"]');if(nb) nb.focus({preventScroll:true});};
+  boEl.querySelector('.ga-add').onsubmit=function(ev){ev.preventDefault();var a=galNovoAmigo(document.getElementById('ga-novo'));if(a){boSel.push(a.id);var y=boEl.scrollTop;boPinta();boEl.scrollTop=y;}};
+  document.getElementById('bo-link').onclick=function(){galCompartilha(e.name,'Bora comigo? '+e.name+', '+quandoCompleto(d)+', '+e.venue+'.',SITE_APP);};
+  document.getElementById('bo-ok').onclick=boConfirmar;}
+function boAbrir(e){boEv=e;boSel=[];boPinta();boEl.scrollTop=0;boEl.classList.add('open');boEl.setAttribute('aria-hidden','false');
+  setTimeout(function(){var b=document.getElementById('bo-back');if(b) b.focus({preventScroll:true});},60);}
+function boFechar(){boEl.classList.remove('open');boEl.setAttribute('aria-hidden','true');var b=document.getElementById('sh-go');if(b) b.focus({preventScroll:true});}
+function boConfirmar(){var e=boEv,n=boSel.length,quem=boSel.map(galAmigo).filter(Boolean);
+  if(!state.going[e.id]) snapshotGoing(e);evConfirma(e.id,true);persist();motorTrack(e.id,'convert_action');setTimeout(checarLembretes,4500);
+  render();renderEvScreen(e);
+  galFesta({il:'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODQ2IiBoZWlnaHQ9IjEyNTIiIHZpZXdCb3g9IjAgMCA4NDYgMTI1MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCjxnIGlkPSJTZWN0aW9uIDEiPgoKPGcgaWQ9Ikdyb3VwIDM5Ij4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTM1NS4xIDAuNkM0MjcuMiAtMC44IDQ5OS4zIDAuMSA1NzEuNCAzLjZDNjI0LjUgNS41IDY3Ny41IDkuOSA3MzAuMiAxNi41Qzc1NS4xIDE5LjkgODM0LjYgMzAuNSA4NDUuNCA1Mi4zQzg0Ni40IDU0LjUgODM1LjUgMTYyLjMgODM0LjUgMTcyLjFMODI2LjkgMjUwLjJDODI1LjUgMjYzLjMgODI0LjIgMjgwLjEgODIyLjIgMjkyLjlDODIwLjUgMzA0LjEgODEwLjAgMzE0LjAgODA4LjUgMzI4LjZDODAxLjEgNDAwLjEgNzk0LjEgNDcxLjcgNzg3LjIgNTQzLjJMNzQ5LjQgOTM1LjJMNzMzLjYgMTA5NC43QzczMS4xIDExMTkuMCA3MzAuMyAxMTQ0LjUgNzI1LjkgMTE2OC41QzcyNC42IDExNzUuOSA3MjMuMSAxMTgyLjkgNzE4LjIgMTE4OC43QzY4MC4xIDEyMzMuMiA1NDguNiAxMjQ2LjEgNDkxLjYgMTI1MC4xQzQ4NC4zIDEyNTAuNSA0NzcuMCAxMjUwLjkgNDY5LjcgMTI1MS4yQzM5MS44IDEyNTQuMyAxODkuNSAxMjQ3LjkgMTMyLjYgMTE5NC41QzEyNC44IDExODcuMSAxMTkuNiAxMTc4LjUgMTE4LjAgMTE2Ny43QzExMy45IDExMzguNCAxMTIuMiAxMTA4LjMgMTA5LjQgMTA3OC45TDkzLjcgOTE3LjlMNDMuMyAzOTAuMEM0Mi4zIDM3OS44IDM4LjMgMzI2LjQgMzUuNCAzMjAuN0MyMC40IDI5MS42IDIyLjIgMjg5LjcgMTguOCAyNTUuMkwxMS43IDE3OC42TDQuMSAxMDEuOEMyLjYgODYuNCAwLjMgNjcuNyAwIDUyLjVDMS4xIDUxLjAgMi4zIDQ5LjYgMy42IDQ4LjJDNDAuOCA5LjkgMjkyLjggMi40IDM1NS4xIDAuNloiIGZpbGw9IiNFQ0RCQkEiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNNTExLjkgMzg5LjJDNTEzLjAgMzcyLjkgNTUyLjQgMzQ3LjAgNTY3LjUgMzQzLjRDNTg2LjMgMzM5LjAgNjA3LjcgMzM3LjQgNjI3LjEgMzM2LjJDNjU4LjMgMzM0LjIgNjkwLjQgMzMwLjkgNzIxLjYgMzMxLjRDNzMzLjEgMzMyLjAgNzM0LjIgMzMxLjkgNzQzLjYgMzM4LjZDNzQwLjkgMzc2LjkgNzM1LjAgNDIwLjAgNzMwLjggNDU4LjVMNzA0LjIgNjk1LjVDNzAyLjcgNzA5LjEgNjk1LjYgNzg5LjMgNjkyLjkgNzk2LjBMNjY5LjkgOTk5LjlDNjU3LjUgMTAxMy4zIDY0NC41IDEwMjYuMiA2MzEuMSAxMDM4LjZDNjMxLjggMTAxNC42IDYzMy45IDk4Ny4wIDYzNS40IDk2Mi44TDY0Mi45IDgzOC4wTDY2Ny4wIDQyNC4zQzY1Ny44IDQ1NS4yIDY1Ny4wIDQ4OS4zIDY1NC40IDUyMS42TDY0NS4zIDYyOS44TDYyNC43IDg3My4xQzYyMC40IDkyMy41IDYxNS4yIDk3Ny41IDYxMi4yIDEwMjcuN0M1ODUuNiAxMDEwLjcgNTU4LjAgMTAwOS4yIDUyNi43IDEwMDMuNkM1MTcuNSAxMDEzLjkgNTA2LjkgMTAyNC4yIDQ5Ny40IDEwMzQuNkM1MjkuOCAxMDQxLjIgNTYxLjMgMTA0OC4wIDU5NC4wIDEwNTIuN0M1OTkuNCAxMDQ1LjEgNjA0LjggMTA0MC42IDYxMS41IDEwMzQuM0M2MTAuNCAxMDQ1LjAgNjA5LjcgMTA1Ni45IDYwOC44IDEwNjcuOEM1MzEuMSAxMDQ0LjkgMzc3LjMgMTA0Mi43IDI5NS4xIDEwNTUuNUMyOTIuNiAxMDI1LjAgMjkxLjYgOTg5LjkgMjkwLjEgOTU5LjBMMjgxLjMgNzgxLjFMMjU5LjIgMzQxLjhDMjkzLjYgMzQ2LjEgMzEwLjUgMzU3LjkgMzMyLjUgMzg0LjFMMzUwLjEgOTk4LjVMMzU5LjYgOTg4LjdMMzU0LjcgMzc1LjhDMzYyLjcgMzY4LjcgMzcxLjcgMzYyLjggMzgxLjQgMzU4LjRDNDA5LjIgMzQ1LjggNDM1LjQgMzQ3LjcgNDYzLjIgMzU4LjNDNDc4LjYgMzY0LjAgNDkzLjQgMzczLjcgNTA0LjcgMzg1LjVDNTA2LjcgMzg3LjcgNTA5LjMgMzkwLjkgNTExLjQgMzkwLjFMNTExLjkgMzg5LjJaIiBmaWxsPSIjMEUyQTQ1Ii8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTQ2My4yIDM1OC4zQzQ3OC42IDM2NC4wIDQ5My40IDM3My43IDUwNC42IDM4NS41QzUwNi43IDM4Ny43IDUwOS4zIDM5MC45IDUxMS40IDM5MC4xTDUxMS45IDM4OS4yQzUxMi44IDM5NC4xIDUxMS4zIDQyNy4yIDUxMS4wIDQzNC41TDUwOC40IDUyNy42TDQ5NS4yIDk5MS4wQzQ4MS4wIDk4Ni4wIDQ2MS45IDk4MS4wIDQ0Ny4yIDk3Ni43TDQ2My4yIDM1OC4zWiIgZmlsbD0iI0RCQzE5NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzQiIGQ9Ik03MjEuNiAzMzEuNEM3MzMuMSAzMzIuMCA3MzQuMiAzMzEuOSA3NDMuNiAzMzguNkM3NDAuOSAzNzYuOSA3MzUuMSA0MjAuMCA3MzAuOCA0NTguNUw3MDQuMiA2OTUuNUM3MDIuNyA3MDkuMSA2OTUuNiA3ODkuMyA2OTIuOSA3OTYuMEM2ODguNyA3OTguNyA2NzMuNCA4MTIuOCA2NjguOSA4MTYuOEw2NzUuOCA1NDIuNEM2NzcuNSA0ODYuNCA2NzguOCA0MzAuNCA2NzkuNyAzNzQuNEM2OTIuMiAzNTQuMCA3MDAuNiAzNDIuMiA3MjIuOSAzMzIuOEw3MjEuNiAzMzEuNFoiIGZpbGw9IiM4RjQyMTciLz4KPHBhdGggaWQ9IlZlY3Rvcl81IiBkPSJNNTg1LjQgMzQ2LjlDNjA2LjUgMzQ2LjMgNjE2LjEgMzQ3LjQgNjM1LjQgMzU1LjZDNjI4LjcgNDEzLjAgNjI0LjEgNDc3LjIgNjE4LjcgNTM1LjJMNTgwLjEgOTU3LjRMNTUyLjkgOTc3LjdDNTM4LjAgOTg4LjkgNTM2LjIgOTg5LjYgNTE4LjEgOTk0LjBMNTQ2LjEgMzg3LjhDNTU5LjIgMzc0LjQgNTcyLjkgMzYwLjggNTg1LjQgMzQ2LjlaIiBmaWxsPSIjREJDMTk1Ii8+CjxwYXRoIGlkPSJWZWN0b3JfNiIgZD0iTTgzOS4yIDY1LjRDODM1LjIgNzAuMiA4MjEuMSA4Ny44IDgxNi40IDkwLjJDODA5LjEgMTUwLjIgODA0LjQgMjExLjEgNzk3LjMgMjcxLjFDNzk2LjQgMjc4LjEgNzk1LjggMjg1LjYgNzk1LjIgMjkyLjZDNzgxLjQgMjk4LjcgNzcwLjggMzAyLjAgNzU2LjMgMzA2LjJDNzMyLjYgMzExLjcgNzA4LjcgMzE1LjggNjg0LjUgMzE4LjRDNjcyLjAgMzE5LjkgNjUxLjIgMzIxLjQgNjQwLjEgMzIzLjZDNjE2LjAgMzI2LjQgNTg5LjAgMzI3LjAgNTY0LjcgMzI4LjhDNTU3LjcgMzI5LjMgNTMzLjYgMzMwLjggNTI4LjAgMzMwLjBDNDk4LjIgMzI5LjQgNDYxLjQgMzMyLjAgNDMwLjIgMzMyLjFDMzcyLjYgMzMxLjkgMzE1LjAgMzMwLjMgMjU3LjUgMzI3LjFMMjUzLjggMjYyLjVMMjUyLjcgMjQ0LjRDMjUxLjAgMTk5LjEgMjQ3LjUgMTQ5LjMgMjQ0LjYgMTA0LjBDMjc5LjQgMTA1LjMgMzMzLjAgMTA3LjcgMzY2LjIgMTA4LjFDNDYzLjkgMTA5LjYgNzU5LjUgMTA3LjUgODM5LjIgNjUuNFoiIGZpbGw9IiMwRTJBNDUiLz4KPHBhdGggaWQ9IlZlY3Rvcl83IiBkPSJNNTUwLjYgMTI0LjdDNTg2LjkgMTIxLjkgNjIzLjIgMTE4LjggNjU5LjUgMTE1LjVDNjU3LjkgMTI1LjAgNjU3LjIgMTM2LjAgNjU2LjQgMTQ1LjhDNjUzLjUgMTgwLjIgNjQ5LjMgMjE0LjkgNjQ3LjAgMjQ5LjNDNjg4LjMgMjU2LjAgNzA3LjggMjU5LjkgNzQ3LjEgMjczLjVDNzE3LjIgMjgyLjMgNzE3LjAgMjc4LjcgNjg4LjEgMjcxLjlDNjc0LjAgMjY4LjYgNjU5LjggMjY1LjUgNjQ1LjUgMjYyLjhDNjQzLjQgMjgzLjEgNjQxLjYgMzAzLjMgNjQwLjEgMzIzLjZDNjE2LjAgMzI2LjQgNTg5LjAgMzI3LjAgNTY0LjcgMzI4LjhDNTU3LjcgMzI5LjMgNTMzLjYgMzMwLjggNTI4LjAgMzMwLjBDNTMxLjkgMzI5LjcgNTM0LjAgMzI5LjggNTM3LjcgMzI4LjVDNTM4LjggMzIzLjIgNTM5LjMgMzA5LjggNTM5LjcgMzA0LjBMNTQyLjYgMjU1LjRDNTI5LjggMjU0LjUgNDU1LjMgMjQ2LjQgNDQ4LjcgMjQxLjdDNDU1LjggMjM4LjEgNTMxLjYgMjQyLjcgNTQzLjQgMjQzLjNDNTQ1LjUgMjA0LjAgNTQ5LjEgMTY0LjEgNTUwLjYgMTI0LjdaIiBmaWxsPSIjREJDMTk1Ii8+CjxwYXRoIGlkPSJWZWN0b3JfOCIgZD0iTTc3NC4wIDExMy4wQzc4OC4zIDEwNS42IDgwMi4yIDk3LjYgODE2LjQgOTAuMkM4MDkuMSAxNTAuMiA4MDQuNCAyMTEuMSA3OTcuMyAyNzEuMUM3OTYuNCAyNzguMSA3OTUuOCAyODUuNiA3OTUuMiAyOTIuNkM3ODEuNCAyOTguNyA3NzAuOCAzMDIuMCA3NTYuMyAzMDYuMkM3NjEuMCAyNDIuMSA3NjkuMSAxNzcuMiA3NzQuMCAxMTMuMFoiIGZpbGw9IiM4RjQyMTciLz4KPHBhdGggaWQ9IlZlY3Rvcl85IiBkPSJNMjUyLjcgMjQ0LjRDMjUzLjMgMjQ0LjggMjUzLjggMjQ1LjIgMjU0LjQgMjQ1LjZDMjY5LjkgMjQ0LjkgMjg1LjUgMjQzLjcgMzAxLjAgMjQyLjlDMzIyLjMgMjQxLjcgMzQzLjYgMjQwLjkgMzY0LjkgMjQwLjRDMzU1LjkgMjQ0LjIgMzQwLjMgMjUxLjEgMzMxLjIgMjUzLjBDMzA2LjQgMjU4LjEgMjc4LjggMjU4LjcgMjUzLjggMjYyLjVMMjUyLjcgMjQ0LjRaIiBmaWxsPSIjOEY0MjE3Ii8+CjxwYXRoIGlkPSJWZWN0b3JfMTAiIGQ9Ik01NTMuMyA4Ny4xQzQ3Ni45IDkwLjUgMzk4LjkgODkuMyAzMjIuMyA4OC4yQzI5MC44IDg3LjggMzIuOSA3OC45IDMwLjggNTIuN0M0Ny41IDI2LjMgMjg5LjkgMTcuNyAzMzAuNSAxNi42QzQyNy4yIDEzLjkgNTIzLjkgMTUuNCA2MjAuNCAyMS4yQzYyNy4wIDIwLjMgNjYyLjAgMjMuNyA2NzAuMiAyNC43QzY2Ny4xIDMwLjkgNjY1LjIgNzAuNSA2NjMuMyA4MS4yQzYzMy4yIDg0LjMgNjAxLjkgODQuMiA1NzEuNyA4Ni40QzU2NS44IDg2LjggNTU5LjMgODcuMSA1NTMuMyA4Ny4xWiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzExIiBkPSJNNjIwLjQgMjEuMkM2MjcuMCAyMC4zIDY2Mi4wIDIzLjcgNjcwLjIgMjQuN0M2NjcuMSAzMC45IDY2NS4yIDcwLjUgNjYzLjMgODEuMkM2MzMuMiA4NC4zIDYwMS45IDg0LjIgNTcxLjcgODYuNEM1NjUuOCA4Ni44IDU1OS4zIDg3LjEgNTUzLjMgODcuMUM1NTUuMCA2OC4zIDU1Ni4xIDQ4LjMgNTU3LjUgMjkuM0M1NzEuNCAyOC4yIDYwNy45IDI1LjAgNjIwLjQgMjEuMloiIGZpbGw9IiNEQkMxOTUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8xMiIgZD0iTTExMi43IDMzNC40QzEzOC42IDMzMy4xIDE1Ni40IDM1Mi44IDE2OC41IDM3My4zQzE3MS42IDM3OC41IDE3NC41IDM4NS4zIDE3NC45IDM5MS4zQzE3Ni4wIDQwOC4xIDE3Ny4xIDQyNS4wIDE3OC4yIDQ0MS45TDE4NS41IDU1Ny4wTDIwNS45IDg3NS42QzIwNy4wIDg5NC4zIDIxNy43IDEwMzAuMyAyMTUuNyAxMDM3LjRDMjEzLjEgMTAzNy4xIDIxMS43IDEwMzUuMCAyMDkuNCAxMDMyLjhDMTk4LjYgMTAyMi4wIDE4Ny43IDEwMTEuMyAxNzYuNiAxMDAwLjhMMTE4LjYgNDkxLjRDMTE2LjcgNDc0LjEgMTAxIDM0My4wIDEwMi4yIDMzOC41QzEwNC44IDMzNS42IDEwOC43IDMzNS4zIDExMi43IDMzNC40WiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzEzIiBkPSJNNTMuOSAzMTMuMEw4Ny4yIDM0Ny43Qzk2LjMgNDUzLjkgMTA4LjUgNTYwLjEgMTE4LjAgNjY2LjRDMTIyLjQgNzE2LjEgMTI3LjAgNzY2LjEgMTMyLjMgODE1LjdDMTM2LjQgODMwLjggMTM5LjQgODUyLjMgMTQyLjEgODY4LjJMMTU2LjUgOTQ5LjVMMTcwLjUgMTAyNy44QzE3Mi41IDEwMzguOSAxNzYuNSAxMDU3LjQgMTc3LjcgMTA2OC4zQzE4Ny45IDEwNjQgMjA2LjYgMTA1My4zIDIxNy4xIDEwNDcuN0MyMTcuNSAxMDU2LjggMjE4LjAgMTA2NS44IDIxOC41IDEwNzQuOEMyMDIuOCAxMDgzLjYgMTk1LjMgMTA4OS40IDIwOS4wIDExMDUuMUMxNzkuMCAxMDk1LjkgMTQ3LjYgMTA3OS4zIDEzNS4yIDEwNDguMEMxMzQuMiAxMDQ1LjUgMTMzLjEgMTAzMS45IDEzMi43IDEwMjguM0wxMjcuOSA5ODUuM0wxMTEuNiA4NDEuMkw3MS4zIDQ3NC44QzY1LjggNDIwLjggNjAuMCAzNjYuOSA1My45IDMxMy4wWiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzE0IiBkPSJNMTMyLjMgODE1LjdDMTM2LjMgODMwLjggMTM5LjQgODUyLjMgMTQyLjEgODY4LjJMMTU2LjUgOTQ5LjVMMTcwLjUgMTAyNy44QzE3Mi41IDEwMzguOSAxNzYuNSAxMDU3LjQgMTc3LjcgMTA2OC4zQzE3MC43IDEwNjQuMiAxNTkuMSAxMDU0LjUgMTUyLjUgMTA0OS4zQzE0OC43IDk5My4wIDE0MS42IDkzNS40IDEzNy40IDg3OS4xQzEzNS44IDg1OC42IDEzMy4xIDgzNi4wIDEzMi4zIDgxNS43WiIgZmlsbD0iIzhGNDIxNyIvPgo8cGF0aCBpZD0iVmVjdG9yXzE1IiBkPSJNNzg5LjggMzE0LjBMNzkwLjYgMzE0LjlDNzkwLjUgMzI1LjQgNzg2LjYgMzUzLjMgNzg1LjMgMzY0LjhMNzczLjYgNDY5LjFMNzIxLjEgOTIxLjVDNzE4LjIgOTQ1LjYgNzA4LjMgMTA0NC43IDcwMS44IDEwNTcuN0M2OTAuNiAxMDgwLjIgNjYzLjEgMTA5Ny4wIDY0MC4xIDExMDQuN0M2NDguOCAxMDkzLjMgNjQ4LjkgMTA4OC40IDYzNy45IDEwNzkuNEw2MjkuMiAxMDc0LjVMNjMwLjQgMTA0Ny43QzY0Mi4zIDEwNTYuMiA2NTQuMSAxMDY0LjkgNjY1LjcgMTA3My43QzY3Mi4xIDEwNjYuNyA2ODQuNyAxMDUzLjggNjg2LjEgMTA0NC42QzY4OC45IDEwMjUuNCA2OTAuNCAxMDAzLjcgNjkyLjQgOTg0LjNMNzA2LjQgODQ2LjFMNzU2LjUgMzQ4LjZDNzY3LjEgMzM3LjEgNzc4LjkgMzI1LjMgNzg5LjggMzE0LjBaIiBmaWxsPSIjMEUyQTQ1Ii8+CjxwYXRoIGlkPSJWZWN0b3JfMTYiIGQ9Ik0xMC4wIDY3LjhDNDQuNSA4My4xIDgxLjEgODcuNCAxMTguMiA5Mi41QzEyMi41IDE0OC4yIDEyOC42IDIwNS44IDEzMy43IDI2MS42TDEzNS4xIDI3Ni41QzEzNi40IDI4OS43IDEzNy42IDMwMy4wIDEzOC43IDMxNi4zQzEwNS43IDMxMC4xIDg0LjEgMzA2LjEgNTMuNSAyOTIuOEM0Ni43IDIyNy45IDM5LjAgMTYxLjEgMzMuMiA5Ni4zQzI1LjcgODYuOCAxNy43IDc3LjMgMTAuMCA2Ny44WiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzE3IiBkPSJNMTMzLjcgMjYxLjZMMTM1LjEgMjc2LjVDMTI0LjggMjc4LjkgMTA3LjkgMjg1LjggOTguMSAyOTAuMEM5Mi4wIDI4Ni44IDg2LjIgMjgzLjIgODAuMyAyNzkuNkMxMDAuNiAyNzAuOCAxMTIuMSAyNjcuNiAxMzMuNyAyNjEuNloiIGZpbGw9IiM4RjQyMTciLz4KPHBhdGggaWQ9IlZlY3Rvcl8xOCIgZD0iTTY3NS41IDExMjQuM0M2ODcuNCAxMTE4LjYgNjk5LjEgMTExMi42IDcxMC43IDExMDYuMEM3MDkuNSAxMTIwLjkgNzA4LjMgMTEzNS45IDcwNy4xIDExNTAuN0M3MDUuOCAxMTY2LjggNzA0LjEgMTE3Ni42IDY5MS4xIDExODcuNkM2ODkuNCAxMTg5LjEgNjg3LjYgMTE5MC41IDY4NS44IDExOTEuOEM2NDAuMSAxMjIyLjUgNTU3LjggMTIzMC4zIDUwMy45IDEyMzQuN0M0ODkuNyAxMjM1LjkgNDU2LjggMTIzOC4wIDQ0Mi43IDEyMzYuNkM0NjEuMCAxMjMxLjQgNDk3LjkgMTIyNC45IDUxNy42IDEyMjIuMEw1MzEuMSAxMTgxLjhDNTQ5LjcgMTE4MC4wIDU2OC4zIDExNzcuOSA1ODYuOCAxMTc1LjdMNTgwLjEgMTIxMS43QzU4NS43IDEyMTAuMiA1OTMuNyAxMjA4LjkgNTk5LjYgMTIwNy43QzYwMS44IDExOTUuNCA2MDMuNSAxMTgyLjggNjA1LjggMTE3MC4zQzU5My4zIDExNzAuMyA0ODYuMSAxMTY3LjIgNDgxLjYgMTE2NS4yQzU1MS43IDExNTguNCA2MDkuOSAxMTUwLjQgNjc1LjUgMTEyNC4zWiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzE5IiBkPSJNNjc1LjUgMTEyNC4zQzY4Ny40IDExMTguNiA2OTkuMSAxMTEyLjYgNzEwLjcgMTEwNi4wQzcwOS41IDExMjAuOSA3MDguMyAxMTM1LjkgNzA3LjEgMTE1MC43QzcwNS44IDExNjYuOCA3MDQuMSAxMTc2LjYgNjkxLjEgMTE4Ny42QzY4OS40IDExODkuMSA2ODcuNiAxMTkwLjUgNjg1LjggMTE5MS44QzY4MS41IDExOTAuMCA2NzMuNiAxMTg3LjcgNjY5LjAgMTE4Ni4xQzY3MC44IDExNzYuMCA2NzYuNiAxMTMyLjggNjc1LjUgMTEyNC4zWiIgZmlsbD0iIzhGNDIxNyIvPgo8cGF0aCBpZD0iVmVjdG9yXzIwIiBkPSJNNTMxLjEgMTE4MS44QzU0OS43IDExODAuMCA1NjguMyAxMTc3LjkgNTg2LjggMTE3NS43TDU4MC4xIDEyMTEuN0M1NTkuMyAxMjE1LjQgNTM4LjQgMTIxOC44IDUxNy42IDEyMjIuMEw1MzEuMSAxMTgxLjhaIiBmaWxsPSIjMDg1RjMwIi8+CjxwYXRoIGlkPSJWZWN0b3JfMjEiIGQ9Ik02NzQuNiAxMTAwLjRMNjc1LjYgMTEwMC40QzY3NC40IDExMDIuNCA2NjguOCAxMTA1LjcgNjY2LjYgMTEwNy4xQzY0NS4wIDExMjEuMiA2MTUuNCAxMTMzLjUgNTkwLjQgMTEzOS41QzQ4MC43IDExNjYuMCAyODQuMSAxMTY3LjggMTg1LjIgMTExMC4wQzE4MC4xIDExMDcuMSAxNzQuOSAxMTAzLjUgMTcwLjEgMTEwMC4yQzE5Ni4yIDExMDkuNyAyNTMuNyAxMTIxLjcgMjgwLjMgMTEyNS44QzM4NC4zIDExNDIuNCA0OTAuNSAxMTQwLjYgNTkzLjkgMTEyMC42QzYxOS42IDExMTUuNCA2NDkuMSAxMTA3LjIgNjc0LjYgMTEwMC40WiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIyIiBkPSJNMTMyLjggMTEwNi43QzE0Ny45IDExMTUuNiAxNTguOSAxMTIxIDE3NS4wIDExMjcuOUMxOTMuNSAxMTM1LjEgMjA2LjAgMTEzOC44IDIyNS4yIDExNDMuOUwyMjcuNCAxMTc1LjhMMjMwLjUgMTIwNC45QzI0NC4zIDEyMTAuNSAyNzYuNCAxMjIyLjUgMjg4LjAgMTIyOC45QzI1MC40IDEyMjMuOSAxNTkuNyAxMjA4LjIgMTM5LjYgMTE3My4wTDEzMi44IDExMDYuN1oiIGZpbGw9IiMwRTJBNDUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yMyIgZD0iTTEzMi44IDExMDYuN0MxNDcuOSAxMTE1LjYgMTU4LjkgMTEyMSAxNzUuMCAxMTI3LjlDMTc3LjIgMTE0Ni45IDE3OS45IDExNjUuOSAxODIuOSAxMTg0LjhDMTc1LjYgMTE4Mi41IDE0NS44IDExNzIuNSAxMzkuNiAxMTczLjBMMTMyLjggMTEwNi43WiIgZmlsbD0iIzhGNDIxNyIvPgo8cGF0aCBpZD0iVmVjdG9yXzI0IiBkPSJNNjcwLjIgMjQuN0M2OTYuMCAyNy4xIDc5OC4xIDM1LjEgODE0LjMgNTAuOUM4MTUuNSA1NC4wIDgxNS41IDUyLjUgODE0LjIgNTUuN0M3OTcuNiA3MS4xIDY5MC45IDc5LjMgNjYzLjMgODEuMkM2NjUuMiA3MC41IDY2Ny4xIDMwLjkgNjcwLjIgMjQuN1oiIGZpbGw9IiMwRTJBNDUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yNSIgZD0iTTUxMC41IDEwNjkuMUM1NDMuNSAxMDc0LjggNTgwLjggMTA4MiA2MTAuMSAxMDk4LjdDNTg2LjEgMTEwOS44IDU3MC4yIDExMTMuMyA1NDQuMSAxMTE3LjhDNTEwLjEgMTEyMi4wIDQ4MS4xIDExMjMuNyA0NDYuOSAxMTI0LjNDNDY2LjAgMTExMi45IDQ5OS45IDEwODguNCA1MTAuNSAxMDY5LjFaIiBmaWxsPSIjREJDMTk1Ii8+CjxwYXRoIGlkPSJWZWN0b3JfMjYiIGQ9Ik03NDMuNiA3ODQuOEw3NDQuNyA3ODUuOEM3NDYuMyA3OTEuNCA3NDAuMyA4NjEuNiA3MzkuNiA4NzIuOEw3MjkuMSAxMDM0LjRDNzIzLjAgMTAzOS42IDcxNS41IDEwNDUuMiA3MDkuMiAxMDUwLjNMNzA4LjYgMTA0OS41QzcwOC4xIDEwNDUuOCA3MTEuMiAxMDI1LjMgNzExLjkgMTAyMC4wTDcyMC44IDk1MS42TDczNS4wIDg0My4zQzczNi45IDgyOS4wIDc0MC4zIDc5OC4xIDc0My42IDc4NC44WiIgZmlsbD0iIzA4NUYzMCIvPgo8cGF0aCBpZD0iVmVjdG9yXzI3IiBkPSJNMTM3LjEgMzE3LjFDMTQxLjcgMzE3LjIgMTQ4LjEgMzE4LjQgMTUyLjcgMzE5LjBDMTg3LjcgMzIzLjQgMjIyLjggMzI2LjEgMjU4LjAgMzI5LjFMMjU4LjQgMzQxLjlDMjQ5LjEgMzQxLjkgMjQzLjMgMzQyLjAgMjM0LjAgMzQzLjJDMjEzLjYgMzQ3LjUgMjAwLjIgMzU0LjggMTg0LjUgMzY4LjJDMTc0LjkgMzUzLjggMTY2LjcgMzQzLjYgMTUzLjYgMzMxLjhDMTQ4LjUgMzI3LjMgMTQxLjMgMzIxLjcgMTM3LjEgMzE3LjFaIiBmaWxsPSIjMEUyQTQ1Ii8+CjxwYXRoIGlkPSJWZWN0b3JfMjgiIGQ9Ik0yMjUuMiAxMTQzLjlDMjY4LjMgMTE1NC45IDMxNy44IDExNjEuMSAzNjIuNCAxMTY1LjNMMzYwLjUgMTE2OC4yQzMxNi4xIDExNzAuMyAyNzEuNyAxMTcyLjkgMjI3LjQgMTE3NS44TDIyNS4yIDExNDMuOVoiIGZpbGw9IiMwODVGMzAiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yOSIgZD0iTTIyMy4zIDkxMS4zQzIyNC4zIDkwNS4xIDIyMi40IDg5OS45IDIyNS4xIDg5NC45QzIzNS4yIDk0OS4wIDI0My42IDEwMDguOSAyNTEuOSAxMDYzLjZDMjQ1LjcgMTA2NS40IDIzOS41IDEwNjcuMSAyMzMuNCAxMDY4LjlDMjI5LjEgMTAyMi41IDIyNy4zIDk3NS4yIDIyMy45IDkyOC42QzIyMy41IDkyMy41IDIyMy4wIDkxNi40IDIyMy4zIDkxMS4zWiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMwIiBkPSJNMjYxLjEgMTA3Ni4yQzI3Mi41IDEwNzMuMiAyODMuOSAxMDcxLjUgMjk1LjMgMTA2OC43QzI5NS44IDEwNzYuOSAyOTYuNSAxMDg1LjEgMjk3LjEgMTA5My4zTDI5Ny4yIDExMDIuMEwyOTguMyAxMTE1LjRDMjczLjkgMTEwOS43IDI1OC4yIDExMDUuMyAyMzUuMSAxMDk1LjlMMjM0LjMgMTA4NC4yQzI0NC4wIDEwODAuNiAyNTEuMCAxMDc4LjYgMjYxLjEgMTA3Ni4yWiIgZmlsbD0iIzhGNDIxNyIvPgo8cGF0aCBpZD0iVmVjdG9yXzMxIiBkPSJNMjYxLjEgMTA3Ni4yQzI3Mi41IDEwNzMuMiAyODMuOSAxMDcxLjUgMjk1LjMgMTA2OC43QzI5NS44IDEwNzYuOSAyOTYuNSAxMDg1LjEgMjk3LjEgMTA5My4zTDI5Ny4yIDExMDIuMEMyODYuMiAxMDk0LjggMjcyLjEgMTA4NC4wIDI2MS4xIDEwNzYuMloiIGZpbGw9IiNEQkMxOTUiLz4KPHBhdGggaWQ9IlZlY3Rvcl8zMiIgZD0iTTI5NS4zIDEwNjguN0MzMTUuMCAxMDY2LjEgMzM1LjYgMTA2My4yIDM1NS4zIDEwNjEuN0MzNjAuMiAxMDY0LjYgMzY1LjEgMTA2Ny40IDM3MC4xIDEwNzAuMkMzNDQuMiAxMDc2LjAgMzIxLjYgMTA4Mi41IDI5Ny4xIDEwOTMuM0MyOTYuNSAxMDg1LjEgMjk1LjkgMTA3Ni45IDI5NS4zIDEwNjguN1oiIGZpbGw9IiM4RjQyMTciLz4KPHBhdGggaWQ9IlZlY3Rvcl8zMyIgZD0iTTIyMS4wIDg3My44QzIyMy42IDg4MC4xIDIyNC40IDg4OC4xIDIyNS4xIDg5NC45QzIyMi40IDg5OS45IDIyNC4zIDkwNS4xIDIyMy4zIDkxMS4zQzIyMS45IDkwNC45IDIyMS4zIDg4MS4xIDIyMS4wIDg3My44WiIgZmlsbD0iIzBFMkE0NSIvPgo8cGF0aCBpZD0iVmVjdG9yXzM0IiBkPSJNMzYyLjQgMTE2NS4zQzM2NS41IDExNjUuNSAzNzIuMSAxMTY1LjYgMzc0LjQgMTE2Ny4yQzM3MC4xIDExNjguNiAzNjUuMSAxMTY4LjIgMzYwLjUgMTE2OC4yTDM2Mi40IDExNjUuM1oiIGZpbGw9IiMzQjc4NDkiLz4KPC9nPgo8L2c+Cjwvc3ZnPgo=',eye:'Presença confirmada',h:'Você vai!',d:nomeCurto(e.name,40)+' • '+quandoCompleto(e.date)+'. Já está na sua agenda'+(n?' e '+(n>1?'os convites foram':'o convite foi')+' pra '+(n>1?n+' amigos':quem[0]&&quem[0].n||'seu amigo'):'')+'.',
+    avs:n?quem.map(function(a){return galAv(a);}).join(''):'',btn:'Ver o rolê',fn:function(){}});
+  // a comemoração abre por cima; a tela de convite sai por baixo, deixando o evento pronto com "Você vai!"
+  setTimeout(function(){boEl.classList.remove('open');boEl.setAttribute('aria-hidden','true');},350);}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&boEl.classList.contains('open')&&!sheet.classList.contains('open')&&gcfEl.hidden){ev.stopImmediatePropagation();boFechar();}},true);
+
+// ===== Criar rolê em etapas (31/12): 1 tipo, nome, data e lugar · 2 privado ou público · 3 convidar e recado · 4 lista de presentes · sucesso =====
+// A lista de presentes usa o catálogo de afiliados (PR_CAT): os convidados compram pelos nossos links na página do rolê.
+var CR_ET=1;
+var galVCriar0=galVCriar;
+galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElementById(i);},form=$('ga-form');if(!form) return;
+  var mk=function(n,tit){var d=document.createElement('div');d.className='cr-et';d.setAttribute('data-et',n);if(tit) d.innerHTML='<h2 class="cr-h">'+tit+'</h2>';return d;};
+  var e1=mk(1),e2=mk(2,'Quem pode ver'),e3=mk(3,'Convide seus amigos'),e4=mk(4,'Lista de presentes');
+  if(!f.presentes) f.presentes=f.id&&GAL.roles[f.id]&&GAL.roles[f.id].presentes?GAL.roles[f.id].presentes.slice():[];if(f.temLista==null) f.temLista=f.presentes.length>0;
+  e4.insertAdjacentHTML('beforeend','<div class="orc-seg ga-vis cr-lista" role="radiogroup" aria-label="Vai ter lista de presentes?"><button type="button" role="radio" data-lista="0"><b>Sem lista</b><small>Só o rolê mesmo</small></button><button type="button" role="radio" data-lista="1"><b>Com lista</b><small>Escolha os presentes</small></button></div><div id="cr-pres"><p class="cr-conta" id="cr-conta" aria-live="polite"></p><div class="cr-grade" id="cr-grade" role="group" aria-label="Presentes"></div></div>');
+  [$('ga-capa'),form.querySelector('.ga-chips'),$('ga-nome').closest('.ga-cp1'),form.querySelector('.ga-dupla'),$('ga-data-e'),$('ga-lugar').closest('.ga-cp1')].forEach(function(n){if(n) e1.appendChild(n);});
+  form.querySelectorAll('.ga-h').forEach(function(h){if(/Quem pode ver|Convidar amigos/.test(h.textContent)) h.remove();});
+  [form.querySelector('.ga-vis'),$('ga-cf')].forEach(function(n){if(n) e2.appendChild(n);});
+  e3.appendChild($('ga-ams'));var add=galEl.querySelector('.ga-add');if(add) e3.appendChild(add);
+  var rec=$('ga-rec').closest('.ga-cp1');rec.querySelector('label').textContent='Escreva um recado';e3.appendChild(rec);
+  form.innerHTML='';form.appendChild(e1);form.appendChild(e2);form.appendChild(e3);form.appendChild(e4);
+  crPresentes(f);
+  e4.addEventListener('click',function(ev){var b=ev.target.closest('[data-lista],[data-pres]');if(!b) return;ev.stopPropagation();
+    if(b.hasAttribute('data-lista')) f.temLista=b.getAttribute('data-lista')==='1';else{var id=b.getAttribute('data-pres'),i=f.presentes.indexOf(id);if(i>=0) f.presentes.splice(i,1);else f.presentes.push(id);}
+    crPresentes(f);if(b.hasAttribute('data-pres')){var nb=galEl.querySelector('[data-pres="'+b.getAttribute('data-pres')+'"]');if(nb) nb.focus({preventScroll:true});}});
+  var top=galEl.querySelector('.cdp-top');var pr=document.createElement('div');pr.className='cr-prog';pr.innerHTML='<span class="cr-passo" id="cr-passo"></span><span class="cr-barra"><i id="cr-barra"></i></span>';top.parentNode.insertBefore(pr,top.nextSibling);
+  var pe=galEl.querySelector('.ga-pe'),seg=document.createElement('button');seg.type='button';seg.className='btn primary lg block';seg.id='cr-seg';seg.textContent='Continuar';pe.insertBefore(seg,pe.firstChild);
+  var criar=$('ga-criar');
+  function vai(n){CR_ET=n;galEl.querySelectorAll('.cr-et').forEach(function(d){d.hidden=+d.getAttribute('data-et')!==n;});
+    $('cr-passo').textContent='Etapa '+n+' de 4';$('cr-barra').style.width=(n*25)+'%';seg.hidden=n===4;criar.hidden=n!==4;galEl.scrollTop=0;}
+  function ok1(){var erro=null,e=function(id,t,foco){$(id).textContent=t;if(!erro) erro=foco;},ini=new Date(f.data+'T'+(f.hora||'00:00'));
+    if(f.nome.trim().length<3) e('ga-nome-e','Dá um nome pro seu rolê.','ga-nome');
+    if(!f.data||!f.hora||isNaN(ini)) e('ga-data-e','Escolha o dia e a hora.','ga-data');else if(ini<new Date()) e('ga-data-e','Esse horário já passou.','ga-hora');
+    if(!f.lugar&&f.busca.trim().length<3) e('ga-lugar-e','Conta onde vai ser.','ga-lugar');
+    if(erro){vai(1);$(erro).focus();$(erro).scrollIntoView({block:'center'});return false;}return true;}
+  seg.onclick=function(){if(CR_ET===1){if(ok1()) vai(2);}
+    else if(CR_ET===2){if(f.pub&&!f.lugar){vai(1);$('ga-lugar-e').textContent='Rolê público precisa ser num lugar da lista.';$('ga-lugar').focus();return;}vai(3);}
+    else if(CR_ET===3) vai(4);};
+  // antes de criar: confere as etapas anteriores; depois de criar: tela de sucesso
+  criar.addEventListener('click',function(ev){if(!ok1()||(f.pub&&!f.lugar)){ev.stopImmediatePropagation();if(f.pub&&!f.lugar){vai(1);$('ga-lugar-e').textContent='Rolê público precisa ser num lugar da lista.';}return;}
+    var pres=f.temLista?f.presentes.slice():[],fid=f.id;
+    setTimeout(function(){var id=fid||Object.keys(GAL.roles).filter(function(k){return /^meu-/.test(k)&&GAL.roles[k].nome===f.nome.trim();}).sort().pop();if(id&&GAL.roles[id]){GAL.roles[id].presentes=pres;galSalva();if(galPilha.length&&galPilha[galPilha.length-1].v==='role') galPinta();}},0);
+    var novo=!f.id,nome=f.nome.trim(),n=f.conv.length,ini=new Date(f.data+'T'+f.hora),lugar=f.lugar?f.lugar.nome:f.busca.trim(),il=FG_ILU[galTipo(f.tipo)[2]];
+    if(novo) setTimeout(function(){galFesta({il:il[1],eye:'Rolê criado',h:nomeCurto(nome,40),d:quandoCompleto(ini)+' • '+lugar+'. Já está na sua agenda'+(pres.length?', com '+plural(pres.length,'presente','presentes')+' na lista':'')+(n?' e '+(n>1?'os convites foram pra '+n+' amigos':'o convite foi pra '+((galAmigo(f.conv[0])||{}).n||'seu amigo')):'')+'.',
+      avs:f.conv.map(function(id){var a=galAmigo(id);return a?galAv(a):'';}).join(''),btn:'Ver meu rolê',fn:function(){}});},60);},true);
+  // o voltar do topo volta uma etapa
+  $('ga-voltar').addEventListener('click',function(ev){if(CR_ET>1){ev.stopImmediatePropagation();ev.preventDefault();vai(CR_ET-1);}},true);
+  vai(1);};
+
+function crTagsTipo(t){return {niver:['chique','balada','danca'],churrasco:['bar','calor','esquenta'],esquenta:['esquenta','bar','danca'],balada:['balada','danca','chique'],bar:['bar','esquenta','conforto'],resenha:['bar','esquenta','conforto']}[t]||['esquenta'];}
+function crPresentes(f){var g=document.getElementById('cr-grade');if(!g) return;
+  galEl.querySelectorAll('[data-lista]').forEach(function(b){b.setAttribute('aria-checked',String((b.getAttribute('data-lista')==='1')===f.temLista));});
+  document.getElementById('cr-pres').hidden=!f.temLista;if(!f.temLista) return;
+  var ctx=prContexto();ctx.tagsTipo=crTagsTipo(f.tipo);var l=prRank(ctx).slice(0,24);
+  f.presentes.forEach(function(id){if(!l.some(function(x){return x.id===id;})){var x=PR_CAT.filter(function(y){return y.id===id;})[0];if(x) l.unshift(x);}});
+  var n=f.presentes.length;document.getElementById('cr-conta').textContent=n?plural(n,'presente escolhido','presentes escolhidos'):'Toque nos produtos pra montar a lista';
+  g.innerHTML=l.map(function(x){var on=f.presentes.indexOf(x.id)>=0;return '<button type="button" class="cr-pr" data-pres="'+x.id+'" aria-pressed="'+on+'" aria-label="'+esc(x.n)+', '+prBRL(x.p)+'"><span class="im"><img src="'+prSrc(x)+'" alt="" loading="lazy"><span class="ck" aria-hidden="true">'+ic('check','#FFFFFF',14)+'</span></span><span class="n">'+esc(x.n)+'</span><b>'+prBRL(x.p)+'</b><small>'+esc(x.l)+'</small></button>';}).join('');
+  prPack(g);}
+// página do rolê: a lista de presentes com os links de afiliado
+var galVRole0=galVRole;
+galVRole=function(id){galVRole0(id);var r=GAL.roles[id];if(!r||!r.presentes||!r.presentes.length) return;
+  var xs=r.presentes.map(function(i){return PR_CAT.filter(function(y){return y.id===i;})[0];}).filter(Boolean);if(!xs.length) return;
+  var lista=[],sec=document.createElement('section');sec.className='cr-lp';sec.setAttribute('aria-labelledby','cr-lp-t');
+  sec.innerHTML='<h2 class="ga-h" id="cr-lp-t">Lista de presentes</h2><div class="pr-rail bo-rail">'+xs.map(function(x){return prCard(x,lista);}).join('')+'</div>';
+  var alvo=galEl.querySelector('.ga-pe');(alvo?alvo.parentNode:galEl.firstChild).insertBefore(sec,alvo||null);PR_LISTA=lista;prLigaCliques(sec);};
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
