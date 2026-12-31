@@ -8366,7 +8366,7 @@ function ntTempo(t){var m=Math.max(1,Math.round((Date.now()-t)/6e4));if(m<60) re
 // junta os avisos do radar com o que acontece no app: amigos indo em rolês, cupons novos e rolês da agenda chegando
 function ntItens(){var out=[],agora=Date.now(),lidos=ntLidos();
   AV.itens.forEach(function(a){var e=a.ev&&findEvent(a.ev),l=a.tipo==='lembrete';
-    out.push({id:a.id,cat:'roles',t:a.t,novo:!!a.novo||!lidos[a.id],ic:l?'clock':'star',av:e&&e.img?'<img src="'+e.img+'" alt="">':'',nome:l?'Lembrete':'Radar',tx:a.titulo,th:e&&e.img&&!semFotoHc(e)?e.img:'',ev:a.ev});});
+    out.push({id:a.id,cat:'roles',t:a.t,novo:!!a.novo||!lidos[a.id],ic:l?'clock':'star',av:'',nome:l?'Lembrete':'Radar',tx:a.titulo,th:e&&e.img&&!semFotoHc(e)?e.img:'',ev:a.ev});});
   var base=nhBase().filter(function(e){return !semFotoHc(e);}).sort(function(a,b){return (b.fans||0)-(a.fans||0);});
   (GAL&&GAL.amigos||[]).slice(0,4).forEach(function(a,i){var e=base[(hash(a.id)+i)%Math.max(1,base.length)];if(!e) return;
     var id='amigo:'+a.id+':'+e.id,acoes=[['confirmou presença em ',e.name],['quer ir com você em ',e.name],['salvou ',e.name+' na agenda'],['curtiu um rolê: ',e.name]][i%4];
@@ -8374,7 +8374,7 @@ function ntItens(){var out=[],agora=Date.now(),lidos=ntLidos();
   Object.keys(homeLista&&homeLista.cupom||{}).slice(0,3).forEach(function(k,i){var c=homeLista.cupom[k],v=VENUES[k]||{},id='cupom:'+k+':'+c.cod,f=vfoto(k);
     out.push({id:id,cat:'cupons',t:agora-(12+i*180)*6e4,novo:!lidos[id],ic:'cupom',av:f?'<img src="'+f+'" alt="">':'',nome:v.name||'Cupom',tx:'Cupom novo: '+c.d+(c.o?' • '+c.o:''),bt:['Pegar',function(){abrirCupom(k);}]});});
   agendaItems().filter(function(e){var d=dayDiff(e.date);return d>=0&&d<=1&&!jaPassou(e);}).slice(0,2).forEach(function(e,i){var id='agenda:'+e.id+':'+dayStart(e.date).getTime();
-    out.push({id:id,cat:'roles',t:agora-(5+i*40)*6e4,novo:!lidos[id],ic:'cal',av:e.img?'<img src="'+e.img+'" alt="">':'',nome:'Sua agenda',tx:(dayDiff(e.date)===0?'Hoje':'Amanhã')+' tem '+e.name+(e.date.noTime?'':' às '+hora(e.date)),th:e.img&&!semFotoHc(e)?e.img:'',ev:e.id});});
+    out.push({id:id,cat:'roles',t:agora-(5+i*40)*6e4,novo:!lidos[id],ic:'cal',av:'',nome:'Sua agenda',tx:(dayDiff(e.date)===0?'Hoje':'Amanhã')+' tem '+e.name+(e.date.noTime?'':' às '+hora(e.date)),th:e.img&&!semFotoHc(e)?e.img:'',ev:e.id});});
   return out.sort(function(a,b){return b.t-a.t;});}
 var NT_ATUAL=[],NT_NOVOS=null;
 function ntHtml(){var l=ntItens();NT_ATUAL=l;
@@ -8383,7 +8383,7 @@ function ntHtml(){var l=ntItens();NT_ATUAL=l;
   var vis=l.filter(function(x){return NT_ABA==='todas'||x.cat===NT_ABA;}),nov=vis.filter(function(x){return x.novo;}),vistas=vis.filter(function(x){return !x.novo;});
   var selo=function(x){var c={star:'#C92E13',clock:'#C92E13',heart:'#C92E13',cal:'#006E32'}[x.ic]||'#006E32';return '<span class="nt-selo" aria-hidden="true">'+(x.ic==='cupom'?'<b class="nt-pct">%</b>':ic(x.ic,c,12))+'</span>';};
   var linha=function(x,i){var dir=x.bt?'<span class="nt-bt" data-nt-bt="'+i+'">'+x.bt[0]+'</span>':x.th?'<img class="nt-th" src="'+x.th+'" alt="" loading="lazy">':'';
-    return '<button type="button" class="nt-it'+(x.novo?' novo':'')+'" data-nt="'+i+'"><span class="nt-av">'+(x.av||'<span class="nt-ga-v">'+ic('star','#fff',20)+'</span>')+selo(x)+'</span>'+
+    return '<button type="button" class="nt-it'+(x.novo?' novo':'')+'" data-nt="'+i+'"><span class="nt-av">'+(x.av?x.av+selo(x):'<span class="nt-ga-v">'+ic(x.ic==='cupom'?'star':x.ic,'#fff',22)+'</span>')+'</span>'+
       '<span class="nt-tx"><span class="nt-l1"><b>'+esc(x.nome)+'</b><small> • '+ntTempo(x.t)+'</small></span><span class="nt-l2">'+esc(x.tx)+'</span></span>'+dir+'</button>';};
   var idx=function(x){return l.indexOf(x);};
   return '<div class="nh-chips nt-abas" role="group" aria-label="Filtrar notificações">'+abas.map(function(a){return '<button type="button" class="nh-chip" data-nt-aba="'+a[0]+'" aria-pressed="'+(NT_ABA===a[0])+'">'+a[1]+'</button>';}).join('')+'</div>'+
