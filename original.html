@@ -2757,16 +2757,21 @@ html.mn-on{overflow:hidden}
 .pf.pr-on .pf-t{color:#fff}
 .pf.pr-on .pf-back{background:#fff}
 .pf-in.pr{gap:0}
-.pr-bns{display:flex;gap:8px;margin:8px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.pr-bns{display:flex;gap:8px;margin:2px -16px 0;padding:6px 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
 .pr-bns::-webkit-scrollbar,.pr-rail::-webkit-scrollbar{display:none}
-.pr-bn{flex:0 0 calc(100% - 24px);scroll-snap-align:start;position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:150px;padding:20px;border:0;border-radius:var(--r-lg);background:#fff;box-shadow:0 8px 24px rgba(9,43,70,.1);overflow:hidden;text-align:left;cursor:pointer}
-.pr-bn-tx{display:flex;flex-direction:column;gap:4px;max-width:58%;align-self:center}
-.pr-bn-tx b{font:700 18px/1.25 var(--display);color:var(--text)}
-.pr-bn-tx small{font:600 13px/1.4 var(--body);color:var(--action)}
-.pr-bn-im{position:relative;width:110px;height:110px;flex:none}
-.pr-bn-im img{position:absolute;width:76px;height:76px;border-radius:18px;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(9,43,70,.15)}
-.pr-bn-im img:nth-child(1){right:0;top:0;z-index:3}.pr-bn-im img:nth-child(2){right:30px;top:22px;z-index:2;transform:rotate(-8deg)}.pr-bn-im img:nth-child(3){right:4px;top:40px;z-index:1;transform:rotate(9deg)}
-.pr-bdots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
+.pr-bn{flex:0 0 calc(100% - 24px);scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;height:156px;padding:16px 12px 16px 20px;border:0;border-radius:var(--r-lg);background:var(--action);color:#fff;box-shadow:0 8px 24px rgba(9,43,70,.14);text-align:left;cursor:pointer}
+.pr-bn.b1{background:rgb(9,43,70)}
+.pr-bn.b2{background:rgb(240,161,3);color:rgb(9,43,70)}
+.pr-bn.b2 .pr-bn-loja{background:rgba(9,43,70,.12)}
+.pr-bn.b2 .pr-bn-cta{background:rgb(9,43,70);color:#fff}
+.pr-bn-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.pr-bn-loja{margin-bottom:4px;padding:2px 8px;border-radius:var(--r-pill);background:rgba(255,255,255,.18);font:600 11px/16px var(--body)}
+.pr-bn-tx b{font:800 26px/1.05 var(--display);letter-spacing:-.01em}
+.pr-bn-tx small{font:500 13px/1.3 var(--body);opacity:.92}
+.pr-bn-cta{margin-top:8px;padding:6px 14px;border-radius:var(--r-pill);background:#fff;color:#092B46;font:700 12px/1 var(--body)}
+.pr-bn-im{flex:none;width:112px;height:112px;transform:rotate(6deg)}
+.pr-bn-im img{width:100%;height:100%;border-radius:22px;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.pr-bdots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
 .pr-bdots i{width:6px;height:6px;border-radius:6px;background:#E5E5E5;transition:width .2s}
 .pr-bdots i.on{width:16px;background:var(--action)}
 .pr-looks{margin-top:24px;padding:16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--border)}
@@ -8414,6 +8419,7 @@ function prTipo(e){if(!e) return 'bar';var d=e.date,txt=(e.name+' '+(e.venue||''
   if(/forr[oó]|sertanejo|samba|pagode|funk|ax[eé]|arrocha|discotecagem|eletr[oô]nica|piseiro|zouk|salsa/.test(g)) return 'danca';
   return 'bar';}
 var PR_TAGS_TIPO={reveillon:['reveillon','branco','chique'],carnaval:['carnaval','calor','festival'],festival:['festival','conforto'],chique:['chique','balada'],danca:['danca','conforto'],bar:['bar','esquenta']};
+var PR_OFERTA={reveillon:'em looks pro Réveillon',carnaval:'pro bloco de carnaval',festival:'pro festival',chique:'em looks pra arrasar',danca:'em looks pra dançar',bar:'pro rolê no bar'};
 var PR_TIT_TIPO={reveillon:'Pro seu Réveillon',carnaval:'Pro seu bloco',festival:'Pro festival',chique:'Pra arrasar no rolê chique',danca:'Pra dançar a noite toda',bar:'Pro rolê no bar'};
 function prProximo(){var ag=(typeof agendaItems==='function'?agendaItems():[]).filter(function(e){return !jaPassou(e);}).sort(function(a,b){return a.date-b.date;})[0];
   if(ag) return {e:ag,agenda:true};var pv=typeof nhPvLista==='function'?nhPvLista()[0]:null;return {e:pv||null,agenda:false};}
@@ -8455,9 +8461,12 @@ function prSecaoHtml(s,lista){return '<section class="pr-sec" id="'+s.id+'" aria
 var PR_CUPONS=[['Mercado Livre','ROLE30','Até 30% OFF em produtos'],['Shopee','ROLE15','R$ 15 OFF acima de R$ 79'],['Amazon','FRETEROLE','Frete grátis em looks']];
 function prAteMeiaNoite(){var a=new Date(),f=new Date(a);f.setHours(24,0,0,0);var s=Math.max(0,Math.floor((f-a)/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(n){return String(n).padStart(2,'0');}).join(':');}
 function prHtmlTela(){var ctx=prContexto(),lista=[],secs=prSecoes(ctx,lista);PR_LISTA=lista;
-  var bn=secs.slice(0,3).map(function(s,i){var x=s.itens[0],menor=Math.min.apply(null,s.itens.map(function(y){return y.p;}));
-    return '<button type="button" class="pr-bn b'+i+'" data-pr-ir="'+s.id+'"><span class="pr-bn-tx"><b>'+esc(s.bn||s.tit)+'</b><small>A partir de '+prBRL(menor)+'</small></span><span class="pr-bn-im">'+s.itens.slice(0,3).map(function(y){return '<img src="'+prSrc(y)+'" alt="">';}).join('')+'</span></button>';}).join('');
-  var pergunta=!ctx.looks?'<div class="pr-looks"><b>Pra acertar nos looks</b><div class="pr-looks-op" role="group" aria-label="Que looks mostrar">'+[['f','Femininos'],['m','Masculinos'],['todos','Todos']].map(function(o){return '<button type="button" class="nh-chip" data-pr-looks="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>';}).join('')+'</div></div>':'';
+  // banners de oferta no estilo marketplace: loja, "Até X% OFF", o tema da seção, botão e a foto do produto mais forte
+  var bn=secs.slice(0,3).map(function(s,i){var top=s.itens.slice().sort(function(a,b){return (1-b.p/b.de)-(1-a.p/a.de);}),x=top[0],off=Math.round((1-x.p/x.de)*10)*10;
+    var tema={'pr-s-role':PR_OFERTA[prContexto().tipo]||'em looks pro seu rolê','pr-s-clima':'pra '+(s.tit.match(/chuva|frio|calor/)||['o clima'])[0]+' de '+prDia(prContexto().dia),'pr-s-gosto':'pra quem curte '+(s.tit.split('curte ')[1]||'música'),'pr-s-esq':'pro esquenta'}[s.id]||'pra você';
+    return '<button type="button" class="pr-bn b'+i+'" data-pr-ir="'+s.id+'" aria-label="Até '+off+'% OFF '+esc(tema)+' no '+esc(x.l)+'. Ver ofertas"><span class="pr-bn-tx"><span class="pr-bn-loja">'+esc(x.l)+'</span><b>Até '+off+'% OFF</b><small>'+esc(tema)+'</small><span class="pr-bn-cta">Ver ofertas</span></span>'+
+      '<span class="pr-bn-im"><img src="'+prSrc(x)+'" alt=""></span></button>';}).join('');
+  var pergunta=''; // a escolha dos looks fica em Minhas preferências (sem escolha, mostra todos)
   return '<div class="pr-bns" aria-label="Destaques">'+bn+'</div><div class="pr-bdots" aria-hidden="true">'+secs.slice(0,3).map(function(s,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join('')+'</div>'+pergunta+
     '<section class="pr-sec" aria-labelledby="pr-cp-t"><h2 class="pr-h" id="pr-cp-t">Cupons exclusivos</h2><div class="pr-rail">'+PR_CUPONS.map(function(c,i){
       return '<button type="button" class="pr-cp" data-pr-cp="'+i+'" aria-label="Copiar cupom '+c[1]+' do '+c[0]+': '+c[2]+'"><span class="pr-cp-l">'+c[0]+'</span><b>'+c[1]+'</b><span class="pr-cp-d">'+c[2]+'</span><span class="pr-cp-t" data-pr-tempo>'+prAteMeiaNoite()+'</span><span class="pr-cp-pct" aria-hidden="true">%</span></button>';}).join('')+'</div></section>'+
