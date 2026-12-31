@@ -2965,6 +2965,12 @@ html.fz-on{overflow:hidden}
 .nh-grid .ev .meta>*{font-size:12px;line-height:1.5;color:rgb(92,92,92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nh-grid .ev .meta svg,.nh-grid .ev .meta .ico{width:16px;height:16px;flex:none}
 .nh-grid .ev .ev-title{font:600 16px/1.5 var(--display);color:rgb(9,43,70)}
+/* Home: "Rolês que você criou" no card da grade */
+.ga-grid .nh-col{width:312px}
+.ga-grid:has(.nh-col:only-child) .nh-col{width:100%}
+.ga-grid .ev .ga-th{display:grid;place-items:center}
+.ga-grid .ev .ga-th img{width:78%;height:78%;object-fit:contain}
+.ga-grid .ev .meta .l img.ico{width:16px;height:16px;flex:none;opacity:.55}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -3462,10 +3468,10 @@ body,.nh{background:linear-gradient(180deg,#F8EEDA 0%,#F5EAD2 100%)}
     <div class="rd-hd"><button type="button" class="btn-voltar" id="rd-back" aria-label="Voltar"><svg class="dsi" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M15 20.6695C14.81 20.6695 14.62 20.5995 14.47 20.4495L7.95003 13.9295C6.89003 12.8695 6.89003 11.1295 7.95003 10.0695L14.47 3.54953C14.76 3.25953 15.24 3.25953 15.53 3.54953C15.82 3.83953 15.82 4.31953 15.53 4.60953L9.01003 11.1295C8.53003 11.6095 8.53003 12.3895 9.01003 12.8695L15.53 19.3895C15.82 19.6795 15.82 20.1595 15.53 20.4495C15.38 20.5895 15.19 20.6695 15 20.6695Z" fill="currentColor"/> </g></svg></button><button type="button" class="rd-cid" id="rd-cid" aria-label="Trocar cidade"><span class="tela-titulo" id="rd-cid-t">Radar</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="btn-voltar rd-busca" id="rd-busca" aria-label="Buscar rolês"><svg class="dsi" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g> <path d="M11.5 21.75C5.85 21.75 1.25 17.15 1.25 11.5C1.25 5.85 5.85 1.25 11.5 1.25C17.15 1.25 21.75 5.85 21.75 11.5C21.75 17.15 17.15 21.75 11.5 21.75ZM11.5 2.75C6.67 2.75 2.75 6.68 2.75 11.5C2.75 16.32 6.67 20.25 11.5 20.25C16.33 20.25 20.25 16.32 20.25 11.5C20.25 6.68 16.33 2.75 11.5 2.75Z" fill="currentColor"/> <path d="M21.9999 22.7499C21.8099 22.7499 21.6199 22.6799 21.4699 22.5299L19.4699 20.5299C19.1799 20.2399 19.1799 19.7599 19.4699 19.4699C19.7599 19.1799 20.2399 19.1799 20.5299 19.4699L22.5299 21.4699C22.8199 21.7599 22.8199 22.2399 22.5299 22.5299C22.3799 22.6799 22.1899 22.7499 21.9999 22.7499Z" fill="currentColor"/> </g></svg></button></div>
     <!-- filtros no header, logo abaixo da cidade, por cima do mapa -->
     <div class="filtros rd-filtros" id="filtros" role="group" aria-label="Filtros">
+      <button type="button" class="fbtn" id="f-modo" aria-haspopup="dialog" aria-expanded="false"></button>
       <button type="button" class="fbtn" id="f-when" aria-haspopup="dialog" aria-expanded="false"></button>
       <button type="button" class="fbtn" id="f-dist" aria-haspopup="dialog" aria-expanded="false"></button>
       <button type="button" class="fbtn" id="f-genre" aria-haspopup="dialog" aria-expanded="false"></button>
-      <button type="button" class="fbtn" id="f-modo" aria-haspopup="dialog" aria-expanded="false"></button>
     </div>
     <label class="search" for="q">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#092B46" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -9414,6 +9420,20 @@ function fotoZoom(){var foco=document.activeElement;
   document.getElementById('fz-voltar').onclick=function(){fecha();};
   document.getElementById('fz-arq').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f) return;fecha(function(){mnFechar(function(){pcDeArquivo(f);});});};
   setTimeout(function(){var b=document.getElementById('fz-voltar');if(b) b.focus({preventScroll:true});},60);}
+
+// ===== Home: "Rolês que você criou" (31/12) no mesmo card da grade "Rolês que você pode gostar" =====
+var renderGalHome0=renderGalHome;
+renderGalHome=function(){var el=document.getElementById('ga-ativos');if(!el) return;var it=[],n=Date.now();
+  document.getElementById('ga-h').textContent='Rolês que você criou';
+  var card=function(at,img,bg,l1,tit,l2,l3){return '<button type="button" class="ev ga-at" '+at+'><span class="thumb ga-th" style="background:'+bg+'"><img src="'+img+'" alt=""></span><span class="meta">'+
+    '<span class="l">'+ic('note','#405B70')+'<span>'+esc(l1)+'</span></span><span class="ev-title">'+esc(tit)+'</span>'+
+    '<span class="l">'+ic('cal','#405B70')+'<span>'+esc(l2)+'</span></span><span class="l"><img class="ico" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4LjY3OTkiIGhlaWdodD0iMjEuNSIgdmlld0JveD0iMCAwIDE4LjY3OTkgMjEuNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTkuMzM5ODQgMTEuNUM2LjE2OTg0IDExLjUgMy41ODk4NCA4LjkyIDMuNTg5ODQgNS43NUMzLjU4OTg0IDIuNTggNi4xNjk4NCAwIDkuMzM5ODQgMEMxMi41MDk4IDAgMTUuMDg5OCAyLjU4IDE1LjA4OTggNS43NUMxNS4wODk4IDguOTIgMTIuNTA5OCAxMS41IDkuMzM5ODQgMTEuNVpNOS4zMzk4NCAxLjVDNi45OTk4NCAxLjUgNS4wODk4NCAzLjQxIDUuMDg5ODQgNS43NUM1LjA4OTg0IDguMDkgNi45OTk4NCAxMCA5LjMzOTg0IDEwQzExLjY3OTggMTAgMTMuNTg5OCA4LjA5IDEzLjU4OTggNS43NUMxMy41ODk4IDMuNDEgMTEuNjc5OCAxLjUgOS4zMzk4NCAxLjVaIiBmaWxsPSIjMjU0MzVCIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE3LjkyOTkgMjEuNUMxNy41MTk5IDIxLjUgMTcuMTc5OSAyMS4xNiAxNy4xNzk5IDIwLjc1QzE3LjE3OTkgMTcuMyAxMy42NiAxNC41IDkuMzQwMDQgMTQuNUM1LjAxOTk5IDE0LjUgMS41IDE3LjMgMS41IDIwLjc1QzEuNSAyMS4xNiAxLjE2IDIxLjUgMC43NSAyMS41QzAuMzQgMjEuNSAwIDIxLjE2IDAgMjAuNzVDMCAxNi40OCA0LjE4OTk5IDEzIDkuMzQwMDQgMTNDMTQuNDkgMTMgMTguNjc5OSAxNi40OCAxOC42Nzk5IDIwLjc1QzE4LjY3OTkgMjEuMTYgMTguMzM5OSAyMS41IDE3LjkyOTkgMjEuNVoiIGZpbGw9IiMyNTQzNUIiLz4KPC9nPgo8L3N2Zz4K" alt=""><span>'+esc(l3)+'</span></span></span></button>';};
+  Object.keys(GAL.roles).map(galEvento).filter(function(e){return e&&!jaPassou(e);}).sort(function(a,b){return a.date-b.date;}).forEach(function(e){var r=GAL.roles[e.id],v=r.conv.filter(function(c){return c.ok&&c.r==='sim';}).length+1,il=FG_ILU[galTipo(r.tipo)[2]];
+    it.push(card('data-grole="'+e.id+'"',il[1],il[0],galTipo(r.tipo)[1]+' · '+(r.pub?'Público':'Privado'),e.name,capt(quando(e.date)),plural(v,'confirmado','confirmados')));});
+  Object.keys(GAL.votos).map(function(i){return GAL.votos[i];}).filter(function(v){return n-v.criado<7*864e5;}).sort(function(a,b){return b.criado-a.criado;}).forEach(function(v){var q=v.conv.filter(function(x){return x.ok;}).length+(v.eu!=null?1:0),op=v.ops[v.venc!=null?v.venc:0];
+    it.push(card('data-gvot="'+v.id+'"',galOpImg(op),'#F8EEDA','Votação',v.venc!=null?v.ops[v.venc].n:v.ops.length+' rolês na disputa',v.venc!=null?'Escolhido pela galera':v.emp?'Deu empate, você decide':v.eu==null?'Falta o seu voto':'Votação aberta',q+' de '+(v.conv.length+1)+' já votaram'));});
+  var h='';for(var i=0;i<it.length;i+=2) h+='<div class="nh-col">'+it[i]+(it[i+1]||'')+'</div>';
+  el.className='nh-grid ga-grid';el.innerHTML=h;el.hidden=!it.length;document.getElementById('ga-s').hidden=!it.length;};
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
