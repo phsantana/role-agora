@@ -2954,6 +2954,15 @@ html.mn-on{overflow:hidden}
 .fz-pe .fz-voltar{color:#FFFFFF;border-color:rgba(255,255,255,.7)}
 html.fz-on{overflow:hidden}
 .mn-cid-bt .mn-pin,.mn-cid-bt .mn-seta{flex:none;width:16px;height:16px}
+/* Home: "Rolês que você pode gostar" no EventCard do Figma (2486:122401) */
+.nh-grid .nh-col{width:312px;gap:8px}
+.nh-grid .ev{align-items:center;gap:var(--s-sm);padding:var(--s-sm);border:0;border-radius:var(--r-lg,28px);background:#FFFFFF}
+.nh-grid .ev .thumb{width:88px;height:90px;border-radius:12px}
+.nh-grid .ev .thumb .badge{display:none}
+.nh-grid .ev .meta{gap:var(--s-2xsm)}
+.nh-grid .ev .meta>*{font-size:12px;line-height:1.5;color:rgb(92,92,92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nh-grid .ev .meta svg,.nh-grid .ev .meta .ico{width:16px;height:16px;flex:none}
+.nh-grid .ev .ev-title{font:600 16px/1.5 var(--display);color:rgb(9,43,70)}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -6383,7 +6392,7 @@ function renderNhGostar(base){base=base.filter(function(e){return !e.meu;});
   // depois de calibrar, os 3 primeiros ficam no lugar e só os de baixo se reorganizam
   if(nhFix){var fx=nhFix.map(function(id){return l.filter(function(e){return e.id===id;})[0]||findEvent(id);}).filter(Boolean);l=fx.concat(l.filter(function(e){return nhFix.indexOf(e.id)<0;})).slice(0,l.length);}
   if(!nhFix) l=rebaixar(l,fadRole);
-  var it=l.map(function(e){return evHtml(e);});if(it.length>3) it.splice(3,0,nhCalibHtml()); // card de calibragem depois do 3º card
+  var it=l.map(function(e){return evHtml(e);});// o card de calibragem saiu da grade (31/12)
   for(var i=0;i<it.length;i+=2) cols+='<div class="nh-col">'+it[i]+(it[i+1]||'')+'</div>'; // o mesmo item da lista do radar
   var g=document.getElementById('nh-grid'),sl=nhFix?g.scrollLeft:0;g.innerHTML=cols||'<p class="nh-vazio">Nenhum rolê desse gênero agora.</p>';g.scrollLeft=sl;nhGdots(Math.ceil(it.length/2),0);motorObservar();
   document.getElementById('nh-gostar').hidden=!gs.length;
