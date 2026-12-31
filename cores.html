@@ -2913,6 +2913,13 @@ html.mn-on{overflow:hidden}
 .cr-et .ga-add .btn{width:100%;height:48px}
 .cr-fora-bts{display:flex;gap:var(--s-xsm)}
 .cr-fora-bts .btn{flex:1;min-width:0;height:48px}
+/* Lista de presentes: descrição, busca, categorias e CTA flutuante */
+.cr-et .cr-desc{font-size:14px;line-height:1.5;color:rgb(37,67,91);margin:calc(-1 * var(--s-sm)) 0 0}
+#cr-pres{display:flex;flex-direction:column;gap:var(--s-sm)}
+#cr-pres[hidden]{display:none}
+.cr-cats{margin:0 -16px;padding:0 16px}
+.cr-vazio{font-size:14px;color:rgb(37,67,91);margin:0}
+.cr-flut .ga-pe{position:sticky;bottom:0;z-index:3;margin:0;padding:var(--s-sm) 0 calc(var(--s-sm) + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(254,246,230,0),var(--page) 28%)}
 /* Menu: nome, cidade e foto clicáveis; foto em zoom */
 .mn-nome-bt,.mn-av-bt,.mn-cid-bt{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
 .mn-av-bt{border-radius:50%;margin-bottom:8px;line-height:0}
@@ -9267,8 +9274,10 @@ var galVCriar0=galVCriar;
 galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElementById(i);},form=$('ga-form');if(!form) return;
   var mk=function(n,tit){var d=document.createElement('div');d.className='cr-et';d.setAttribute('data-et',n);if(tit) d.innerHTML='<h2 class="cr-h">'+tit+'</h2>';return d;};
   var e1=mk(1),e2=mk(2,'Convide seus amigos'),e3=mk(3,'Lista de presentes'),e4=e3;
+  e3.querySelector('.cr-h').insertAdjacentHTML('afterend','<p class="cr-desc">Seus convidados veem esses presentes no rolê e compram direto nas lojas parceiras.</p>');
+  CR_CAT='tudo';CR_Q='';
   if(!f.presentes) f.presentes=f.id&&GAL.roles[f.id]&&GAL.roles[f.id].presentes?GAL.roles[f.id].presentes.slice():[];if(f.temLista==null) f.temLista=f.presentes.length>0;
-  e4.insertAdjacentHTML('beforeend','<div class="orc-seg ga-vis cr-lista" role="radiogroup" aria-label="Vai ter lista de presentes?"><button type="button" role="radio" data-lista="0"><b>Sem lista</b><small>Só o rolê mesmo</small></button><button type="button" role="radio" data-lista="1"><b>Com lista</b><small>Escolha os presentes</small></button></div><div id="cr-pres"><p class="cr-conta" id="cr-conta" aria-live="polite"></p><div class="cr-grade" id="cr-grade" role="group" aria-label="Presentes"></div></div>');
+  e4.insertAdjacentHTML('beforeend','<div class="orc-seg ga-vis cr-lista" role="radiogroup" aria-label="Vai ter lista de presentes?"><button type="button" role="radio" data-lista="0"><b>Sem lista</b><small>Só o rolê mesmo</small></button><button type="button" role="radio" data-lista="1"><b>Com lista</b><small>Presentes pros convidados</small></button></div><div id="cr-pres"><label class="pr-busca cr-busca"><span class="sr">Buscar presente</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="cr-q" placeholder="Buscar presente" autocomplete="off"></label><div class="nh-chips cr-cats" id="cr-cats" role="group" aria-label="Categorias"></div><div class="cr-grade" id="cr-grade" role="group" aria-label="Presentes"></div><p class="cr-vazio" id="cr-vazio" hidden>Nenhum produto com esse nome.</p></div>');
   [$('ga-capa'),form.querySelector('.ga-chips'),$('ga-nome').closest('.ga-cp1'),form.querySelector('.ga-dupla'),$('ga-data-e'),$('ga-lugar').closest('.ga-cp1')].forEach(function(n){if(n) e1.appendChild(n);});
   // Privado ou Público fica na etapa 1, com um rótulo no padrão dos campos
   var vis=document.createElement('div');vis.className='ga-cp1 cr-vis';vis.innerHTML='<span class="cr-rot" id="cr-vis-t">Quem pode ver</span>';var seg2=form.querySelector('.ga-vis');seg2.setAttribute('aria-labelledby','cr-vis-t');vis.appendChild(seg2);e1.appendChild(vis);
@@ -9285,14 +9294,15 @@ galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElem
   var rec=$('ga-rec').closest('.ga-cp1');rec.querySelector('label').textContent='Escreva um recado';e2.appendChild(rec);
   form.innerHTML='';form.appendChild(e1);form.appendChild(e2);form.appendChild(e3);
   crPresentes(f);
-  e4.addEventListener('click',function(ev){var b=ev.target.closest('[data-lista],[data-pres]');if(!b) return;ev.stopPropagation();
+  e4.querySelector('#cr-q').addEventListener('input',function(){CR_Q=this.value;crGrade(f);});
+  e4.addEventListener('click',function(ev){var cb=ev.target.closest('[data-cr-cat]');if(cb){ev.stopPropagation();CR_CAT=cb.getAttribute('data-cr-cat');crPresentes(f);return;}var b=ev.target.closest('[data-lista],[data-pres]');if(!b) return;ev.stopPropagation();
     if(b.hasAttribute('data-lista')) f.temLista=b.getAttribute('data-lista')==='1';else{var id=b.getAttribute('data-pres'),i=f.presentes.indexOf(id);if(i>=0) f.presentes.splice(i,1);else f.presentes.push(id);}
-    crPresentes(f);if(b.hasAttribute('data-pres')){var nb=galEl.querySelector('[data-pres="'+b.getAttribute('data-pres')+'"]');if(nb) nb.focus({preventScroll:true});}});
+    if(b.hasAttribute('data-pres')){b.setAttribute('aria-pressed',String(f.presentes.indexOf(b.getAttribute('data-pres'))>=0));crRotulo(f);return;}crPresentes(f);if(b.hasAttribute('data-pres')){var nb=galEl.querySelector('[data-pres="'+b.getAttribute('data-pres')+'"]');if(nb) nb.focus({preventScroll:true});}});
   var top=galEl.querySelector('.cdp-top');var pr=document.createElement('div');pr.className='cr-prog';pr.innerHTML='<span class="cr-passo" id="cr-passo"></span><span class="cr-barra"><i id="cr-barra"></i></span>';top.parentNode.insertBefore(pr,top.nextSibling);
   var pe=galEl.querySelector('.ga-pe'),seg=document.createElement('button');seg.type='button';seg.className='btn primary lg block';seg.id='cr-seg';seg.textContent='Continuar';pe.insertBefore(seg,pe.firstChild);
   var criar=$('ga-criar');
   function vai(n){CR_ET=n;galEl.querySelectorAll('.cr-et').forEach(function(d){d.hidden=+d.getAttribute('data-et')!==n;});
-    $('cr-passo').textContent='Etapa '+n+' de 3';$('cr-barra').style.width=(n*100/3)+'%';seg.hidden=n===3;criar.hidden=n!==3;galEl.scrollTop=0;}
+    $('cr-passo').textContent='Etapa '+n+' de 3';$('cr-barra').style.width=(n*100/3)+'%';seg.hidden=n===3;criar.hidden=n!==3;galEl.classList.toggle('cr-flut',n===3);crRotulo(f);galEl.scrollTop=0;}
   function ok1(){var erro=null,e=function(id,t,foco){$(id).textContent=t;if(!erro) erro=foco;},ini=new Date(f.data+'T'+(f.hora||'00:00'));
     if(f.nome.trim().length<3) e('ga-nome-e','Dá um nome pro seu rolê.','ga-nome');
     if(!f.data||!f.hora||isNaN(ini)) e('ga-data-e','Escolha o dia e a hora.','ga-data');else if(ini<new Date()) e('ga-data-e','Esse horário já passou.','ga-hora');
@@ -9311,12 +9321,20 @@ galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElem
   vai(1);};
 
 function crTagsTipo(t){return {niver:['chique','balada','danca'],churrasco:['bar','calor','esquenta'],esquenta:['esquenta','bar','danca'],balada:['balada','danca','chique'],bar:['bar','esquenta','conforto'],resenha:['bar','esquenta','conforto']}[t]||['esquenta'];}
+var CR_CAT='tudo',CR_Q='';
+function crRotulo(f){var b=document.getElementById('ga-criar');if(!b) return;var n=f.temLista?f.presentes.length:0;b.textContent=(f.id?'Salvar rolê':'Criar rolê')+(n?' com '+plural(n,'presente','presentes'):'');}
 function crPresentes(f){var g=document.getElementById('cr-grade');if(!g) return;
   galEl.querySelectorAll('[data-lista]').forEach(function(b){b.setAttribute('aria-checked',String((b.getAttribute('data-lista')==='1')===f.temLista));});
-  document.getElementById('cr-pres').hidden=!f.temLista;if(!f.temLista) return;
-  var ctx=prContexto();ctx.tagsTipo=crTagsTipo(f.tipo);var l=prRank(ctx).slice(0,24);
-  f.presentes.forEach(function(id){if(!l.some(function(x){return x.id===id;})){var x=PR_CAT.filter(function(y){return y.id===id;})[0];if(x) l.unshift(x);}});
-  var n=f.presentes.length;document.getElementById('cr-conta').textContent=n?plural(n,'presente escolhido','presentes escolhidos'):'Toque nos produtos pra montar a lista';
+  document.getElementById('cr-pres').hidden=!f.temLista;crRotulo(f);if(!f.temLista) return;
+  document.getElementById('cr-cats').innerHTML=PR_CATS.map(function(c){return '<button type="button" class="nh-chip" data-cr-cat="'+c[0]+'" aria-pressed="'+(CR_CAT===c[0])+'">'+c[1]+'</button>';}).join('');
+  crGrade(f);}
+function crGrade(f){var g=document.getElementById('cr-grade');if(!g) return;
+  var ctx=prContexto();ctx.tagsTipo=crTagsTipo(f.tipo);
+  var sem=function(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');},q=sem(CR_Q.trim());
+  var l=prRank(ctx,function(x){return (CR_CAT==='tudo'||x.c===CR_CAT)&&(!q||sem(x.n+' '+x.l).indexOf(q)>=0);});
+  // os já escolhidos vêm primeiro, pra ficarem à vista
+  l.sort(function(a,b){return (f.presentes.indexOf(b.id)>=0)-(f.presentes.indexOf(a.id)>=0);});
+  document.getElementById('cr-vazio').hidden=!!l.length;crRotulo(f);
   g.innerHTML=l.map(function(x){var on=f.presentes.indexOf(x.id)>=0;return '<button type="button" class="cr-pr" data-pres="'+x.id+'" aria-pressed="'+on+'" aria-label="'+esc(x.n)+', '+prBRL(x.p)+'"><span class="im"><img src="'+prSrc(x)+'" alt="" loading="lazy"><span class="ck" aria-hidden="true">'+ic('check','#FFFFFF',14)+'</span></span><span class="n">'+esc(x.n)+'</span><b>'+prBRL(x.p)+'</b><small>'+esc(x.l)+'</small></button>';}).join('');
   prPack(g);}
 // página do rolê: a lista de presentes com os links de afiliado
