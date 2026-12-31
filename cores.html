@@ -2920,6 +2920,22 @@ html.mn-on{overflow:hidden}
 .cr-cats{margin:0 -16px;padding:0 16px}
 .cr-vazio{font-size:14px;color:rgb(37,67,91);margin:0}
 .cr-flut .ga-pe{position:sticky;bottom:0;z-index:3;margin:0;padding:var(--s-sm) 0 calc(var(--s-sm) + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(254,246,230,0),var(--page) 28%)}
+/* Cartão de rolê criado */
+.gcf.cc-on{background:linear-gradient(170deg,#FEF6E6,#FEF6E6)}
+.cc{justify-content:center;padding:40px 24px 16px}
+.cc-card{position:relative;width:100%;max-width:340px;background:#FFFFFF;border-radius:var(--r-lg,28px);padding:0 20px 24px;box-shadow:0 18px 40px rgba(82,38,12,.14);display:flex;flex-direction:column;align-items:center;gap:var(--s-xsm);margin-top:64px}
+.cc-foto{background:#FFFFFF;padding:10px 10px 30px;border-radius:6px;box-shadow:0 10px 24px rgba(82,38,12,.22);transform:rotate(-4deg);margin:-72px 0 var(--s-xsm);width:200px}
+.cc-im{height:150px;border-radius:2px;display:grid;place-items:center;overflow:hidden}
+.cc-im img{max-height:128px;max-width:88%}
+.cc .eye{color:rgb(176,9,115);margin:4px 0 0}
+.cc h2{font:700 26px/1.2 var(--display);color:var(--text);margin:0}
+.cc-info{list-style:none;margin:var(--s-xsm) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--s-xsm);align-self:stretch}
+.cc-info li{display:flex;align-items:center;gap:var(--s-xsm);font-size:15px;line-height:1.4;color:rgb(37,67,91);text-align:left}
+.cc-info li svg,.cc-info li img{flex:none;width:18px;height:18px}
+.cc .ga-avs{margin-top:var(--s-xsm)}
+.gcf.on .cc-foto{animation:cc-cai .7s cubic-bezier(.34,1.56,.64,1) .1s both}
+@keyframes cc-cai{from{opacity:0;transform:translateY(-40px) rotate(-14deg)}to{opacity:1;transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.gcf.on .cc-foto{animation:none}}
 /* Menu: nome, cidade e foto clicáveis; foto em zoom */
 .mn-nome-bt,.mn-av-bt,.mn-cid-bt{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
 .mn-av-bt{border-radius:50%;margin-bottom:8px;line-height:0}
@@ -9301,8 +9317,10 @@ galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElem
   var top=galEl.querySelector('.cdp-top');var pr=document.createElement('div');pr.className='cr-prog';pr.innerHTML='<span class="cr-passo" id="cr-passo"></span><span class="cr-barra"><i id="cr-barra"></i></span>';top.parentNode.insertBefore(pr,top.nextSibling);
   var pe=galEl.querySelector('.ga-pe'),seg=document.createElement('button');seg.type='button';seg.className='btn primary lg block';seg.id='cr-seg';seg.textContent='Continuar';pe.insertBefore(seg,pe.firstChild);
   var criar=$('ga-criar');
+  var dep=document.createElement('button');dep.type='button';dep.className='btn ghost lg block';dep.id='cr-depois';dep.textContent='Convidar depois';seg.insertAdjacentElement('afterend',dep);
+  dep.onclick=function(){if(!f.id){f.conv.length=0;$('ga-ams').innerHTML=galListaAmigos([],[]);}vai(3);};
   function vai(n){CR_ET=n;galEl.querySelectorAll('.cr-et').forEach(function(d){d.hidden=+d.getAttribute('data-et')!==n;});
-    $('cr-passo').textContent='Etapa '+n+' de 3';$('cr-barra').style.width=(n*100/3)+'%';seg.hidden=n===3;criar.hidden=n!==3;galEl.classList.toggle('cr-flut',n===3);crRotulo(f);galEl.scrollTop=0;}
+    $('cr-passo').textContent='Etapa '+n+' de 3';$('cr-barra').style.width=(n*100/3)+'%';seg.hidden=n===3;criar.hidden=n!==3;dep.hidden=n!==2;galEl.classList.toggle('cr-flut',n===3);crRotulo(f);galEl.scrollTop=0;}
   function ok1(){var erro=null,e=function(id,t,foco){$(id).textContent=t;if(!erro) erro=foco;},ini=new Date(f.data+'T'+(f.hora||'00:00'));
     if(f.nome.trim().length<3) e('ga-nome-e','Dá um nome pro seu rolê.','ga-nome');
     if(!f.data||!f.hora||isNaN(ini)) e('ga-data-e','Escolha o dia e a hora.','ga-data');else if(ini<new Date()) e('ga-data-e','Esse horário já passou.','ga-hora');
@@ -9314,8 +9332,7 @@ galVCriar=function(){galVCriar0();var f=GF,$=function(i){return document.getElem
     var pres=f.temLista?f.presentes.slice():[],fid=f.id;
     setTimeout(function(){var id=fid||Object.keys(GAL.roles).filter(function(k){return /^meu-/.test(k)&&GAL.roles[k].nome===f.nome.trim();}).sort().pop();if(id&&GAL.roles[id]){GAL.roles[id].presentes=pres;galSalva();if(galPilha.length&&galPilha[galPilha.length-1].v==='role') galPinta();}},0);
     var novo=!f.id,nome=f.nome.trim(),n=f.conv.length,ini=new Date(f.data+'T'+f.hora),lugar=f.lugar?f.lugar.nome:f.busca.trim(),il=FG_ILU[galTipo(f.tipo)[2]];
-    if(novo) setTimeout(function(){galFesta({il:il[1],eye:'Rolê criado',h:nomeCurto(nome,40),d:quandoCompleto(ini)+' • '+lugar+'. Já está na sua agenda'+(pres.length?', com '+plural(pres.length,'presente','presentes')+' na lista':'')+(n?' e '+(n>1?'os convites foram pra '+n+' amigos':'o convite foi pra '+((galAmigo(f.conv[0])||{}).n||'seu amigo')):'')+'.',
-      avs:f.conv.map(function(id){var a=galAmigo(id);return a?galAv(a):'';}).join(''),btn:'Ver meu rolê',fn:function(){}});},60);},true);
+    if(novo) setTimeout(function(){crCartao({nome:nome,ini:ini,lugar:lugar,il:il,conv:f.conv.slice(),pres:pres.length});},60);},true);
   // o voltar do topo volta uma etapa
   $('ga-voltar').addEventListener('click',function(ev){if(CR_ET>1){ev.stopImmediatePropagation();ev.preventDefault();vai(CR_ET-1);}},true);
   vai(1);};
@@ -9344,6 +9361,24 @@ galVRole=function(id){galVRole0(id);var r=GAL.roles[id];if(!r||!r.presentes||!r.
   var lista=[],sec=document.createElement('section');sec.className='cr-lp';sec.setAttribute('aria-labelledby','cr-lp-t');
   sec.innerHTML='<h2 class="ga-h" id="cr-lp-t">Lista de presentes</h2><div class="pr-rail bo-rail">'+xs.map(function(x){return prCard(x,lista);}).join('')+'</div>';
   var alvo=galEl.querySelector('.ga-pe');(alvo?alvo.parentNode:galEl.firstChild).insertBefore(sec,alvo||null);PR_LISTA=lista;prLigaCliques(sec);};
+
+/* ---------- Sucesso do rolê criado: um cartão de aniversário com a capa como foto impressa ---------- */
+function crCartao(o){
+  if(rtAberto||!gcfEl.hidden){setTimeout(function(){crCartao(o);},1500);return;}
+  if(sheet.classList.contains('open')) closeSheet();
+  var n=o.conv.length,avs=o.conv.map(function(id){var a=galAmigo(id);return a?galAv(a):'';}).join('');
+  gcfEl.classList.add('cc-on');
+  gcfEl.innerHTML='<div class="gcf-in cc"><div class="cc-card"><div class="cc-foto"><div class="cc-im" style="background:'+o.il[0]+'"><img src="'+o.il[1]+'" alt=""></div></div>'+
+    '<p class="eye">Rolê criado</p><h2 id="gcf-t">'+esc(nomeCurto(o.nome,40))+'</h2>'+
+    '<ul class="cc-info"><li>'+ic('cal','currentColor',18)+'<span>'+esc(capt(quandoCompleto(o.ini)))+'</span></li><li>'+ic('pin','currentColor',18)+'<span>'+esc(o.lugar)+'</span></li>'+
+    '<li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4LjY3OTkiIGhlaWdodD0iMjEuNSIgdmlld0JveD0iMCAwIDE4LjY3OTkgMjEuNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTkuMzM5ODQgMTEuNUM2LjE2OTg0IDExLjUgMy41ODk4NCA4LjkyIDMuNTg5ODQgNS43NUMzLjU4OTg0IDIuNTggNi4xNjk4NCAwIDkuMzM5ODQgMEMxMi41MDk4IDAgMTUuMDg5OCAyLjU4IDE1LjA4OTggNS43NUMxNS4wODk4IDguOTIgMTIuNTA5OCAxMS41IDkuMzM5ODQgMTEuNVpNOS4zMzk4NCAxLjVDNi45OTk4NCAxLjUgNS4wODk4NCAzLjQxIDUuMDg5ODQgNS43NUM1LjA4OTg0IDguMDkgNi45OTk4NCAxMCA5LjMzOTg0IDEwQzExLjY3OTggMTAgMTMuNTg5OCA4LjA5IDEzLjU4OTggNS43NUMxMy41ODk4IDMuNDEgMTEuNjc5OCAxLjUgOS4zMzk4NCAxLjVaIiBmaWxsPSIjMjU0MzVCIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE3LjkyOTkgMjEuNUMxNy41MTk5IDIxLjUgMTcuMTc5OSAyMS4xNiAxNy4xNzk5IDIwLjc1QzE3LjE3OTkgMTcuMyAxMy42NiAxNC41IDkuMzQwMDQgMTQuNUM1LjAxOTk5IDE0LjUgMS41IDE3LjMgMS41IDIwLjc1QzEuNSAyMS4xNiAxLjE2IDIxLjUgMC43NSAyMS41QzAuMzQgMjEuNSAwIDIxLjE2IDAgMjAuNzVDMCAxNi40OCA0LjE4OTk5IDEzIDkuMzQwMDQgMTNDMTQuNDkgMTMgMTguNjc5OSAxNi40OCAxOC42Nzk5IDIwLjc1QzE4LjY3OTkgMjEuMTYgMTguMzM5OSAyMS41IDE3LjkyOTkgMjEuNVoiIGZpbGw9IiMyNTQzNUIiLz4KPC9nPgo8L3N2Zz4K" width="18" height="18" alt=""><span>'+(n?plural(n,'convidado','convidados'):'Nenhum convidado ainda')+(o.pres?' • '+plural(o.pres,'presente','presentes')+' na lista':'')+'</span></li></ul>'+
+    (n?'<div class="ga-avs">'+avs+'</div>':'')+'</div></div>'+
+    '<div class="gcf-pe"><button type="button" class="btn primary lg block" id="cc-conv">Convidar mais amigos</button><button type="button" class="btn ghost lg block" id="cc-ver">Ver meu rolê</button></div>';
+  tEl.classList.remove('show');rtAbrir(gcfEl);setTimeout(function(){confete(gcfEl,gcfEl.querySelector('.cc-foto'),60);},300);
+  var sai=function(cb){rtFechar(gcfEl);setTimeout(function(){gcfEl.classList.remove('cc-on');if(cb) cb();},460);};
+  document.getElementById('cc-ver').onclick=function(){sai();};
+  document.getElementById('cc-conv').onclick=function(){sai(function(){var b=document.getElementById('ga-conv');if(b) b.click();});};
+  setTimeout(function(){var b=document.getElementById('cc-conv');if(b) b.focus({preventScroll:true});},80);}
 
 // ===== Menu e navbar (31/12): "Perfil" da navbar abre o perfil; no menu, nome abre o perfil, cidade abre o seletor, foto abre em zoom =====
 function abrirMeuPerfil(){PF_SEM_MENU=true;if(mnOpen) mnFechar(function(){pfAbrir('perfil');});else pfAbrir('perfil');}
