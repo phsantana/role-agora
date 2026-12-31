@@ -2971,6 +2971,25 @@ html.fz-on{overflow:hidden}
 .ga-grid .ev .ga-th{display:grid;place-items:center}
 .ga-grid .ev .ga-th img{width:78%;height:78%;object-fit:contain}
 .ga-grid .ev .meta .l img.ico{width:16px;height:16px;flex:none;opacity:.55}
+/* Radar: botão de preferências antes dos chips */
+.rd-pref{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgb(9,43,70);display:grid;place-items:center;cursor:pointer;scroll-snap-align:start}
+.rd-pref img{filter:brightness(0) invert(1);width:20px;height:20px}
+.rd-pref:focus-visible{outline:2px solid rgb(9,43,70);outline-offset:2px}
+/* Preferências: apps de música */
+.st-lista{list-style:none;margin:var(--s-xsm) 0 0;padding:0;display:flex;flex-direction:column}
+.st-it{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.st-it:first-child{border-top:0}
+.st-ic{flex:none;width:40px;height:40px;display:grid;place-items:center}
+.st-ic svg{width:40px;height:40px}
+.st-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.st-tx b{font:600 15px/1.4 var(--body);color:var(--text)}
+.st-tx small{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:rgb(0,110,50)}
+.st-tx small svg{width:12px;height:12px}
+.st-acoes{display:flex;gap:12px;flex:none}
+.st-acoes .st-x{color:rgb(176,40,20)}
+.st-vinc{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--action);background:transparent;color:var(--action);font:600 14px/1 var(--body);cursor:pointer}
+.st-vinc:disabled{opacity:.6}
+.st-sheet{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9434,6 +9453,45 @@ renderGalHome=function(){var el=document.getElementById('ga-ativos');if(!el) ret
     it.push(card('data-gvot="'+v.id+'"',galOpImg(op),'#F8EEDA','Votação',v.venc!=null?v.ops[v.venc].n:v.ops.length+' rolês na disputa',v.venc!=null?'Escolhido pela galera':v.emp?'Deu empate, você decide':v.eu==null?'Falta o seu voto':'Votação aberta',q+' de '+(v.conv.length+1)+' já votaram'));});
   var h='';for(var i=0;i<it.length;i+=2) h+='<div class="nh-col">'+it[i]+(it[i+1]||'')+'</div>';
   el.className='nh-grid ga-grid';el.innerHTML=h;el.hidden=!it.length;document.getElementById('ga-s').hidden=!it.length;};
+
+// ===== Radar: botão de preferências antes do "Todos" · Preferências: apps de música vinculados (31/12) =====
+var rdGenChips0=rdGenChips;
+rdGenChips=function(){rdGenChips0();var el=document.getElementById('rd-gen');if(!el||el.hidden) return;
+  el.insertAdjacentHTML('afterbegin','<button type="button" class="rd-pref" id="rd-pref" aria-label="Minhas preferências"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIxLjUiIGhlaWdodD0iMTkuNSIgdmlld0JveD0iMCAwIDIxLjUgMTkuNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTIwLjc1IDVIMTQuNzVDMTQuMzQgNSAxNCA0LjY2IDE0IDQuMjVDMTQgMy44NCAxNC4zNCAzLjUgMTQuNzUgMy41SDIwLjc1QzIxLjE2IDMuNSAyMS41IDMuODQgMjEuNSA0LjI1QzIxLjUgNC42NiAyMS4xNiA1IDIwLjc1IDVaIiBmaWxsPSIjMjU0MzVCIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTQuNzUgNUgwLjc1QzAuMzQgNSAwIDQuNjYgMCA0LjI1QzAgMy44NCAwLjM0IDMuNSAwLjc1IDMuNUg0Ljc1QzUuMTYgMy41IDUuNSAzLjg0IDUuNSA0LjI1QzUuNSA0LjY2IDUuMTYgNSA0Ljc1IDVaIiBmaWxsPSIjMjU0MzVCIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTguNzUgOC41QzYuNDEgOC41IDQuNSA2LjU5IDQuNSA0LjI1QzQuNSAxLjkxIDYuNDEgMCA4Ljc1IDBDMTEuMDkgMCAxMyAxLjkxIDEzIDQuMjVDMTMgNi41OSAxMS4wOSA4LjUgOC43NSA4LjVaTTguNzUgMS41QzcuMjMgMS41IDYgMi43MyA2IDQuMjVDNiA1Ljc3IDcuMjMgNyA4Ljc1IDdDMTAuMjcgNyAxMS41IDUuNzcgMTEuNSA0LjI1QzExLjUgMi43MyAxMC4yNyAxLjUgOC43NSAxLjVaIiBmaWxsPSIjMjU0MzVCIi8+CjxwYXRoIGlkPSJWZWN0b3JfNCIgZD0iTTIwLjc1IDE2SDE2Ljc1QzE2LjM0IDE2IDE2IDE1LjY2IDE2IDE1LjI1QzE2IDE0Ljg0IDE2LjM0IDE0LjUgMTYuNzUgMTQuNUgyMC43NUMyMS4xNiAxNC41IDIxLjUgMTQuODQgMjEuNSAxNS4yNUMyMS41IDE1LjY2IDIxLjE2IDE2IDIwLjc1IDE2WiIgZmlsbD0iIzI1NDM1QiIvPgo8cGF0aCBpZD0iVmVjdG9yXzUiIGQ9Ik02Ljc1IDE2SDAuNzVDMC4zNCAxNiAwIDE1LjY2IDAgMTUuMjVDMCAxNC44NCAwLjM0IDE0LjUgMC43NSAxNC41SDYuNzVDNy4xNiAxNC41IDcuNSAxNC44NCA3LjUgMTUuMjVDNy41IDE1LjY2IDcuMTYgMTYgNi43NSAxNloiIGZpbGw9IiMyNTQzNUIiLz4KPHBhdGggaWQ9IlZlY3Rvcl82IiBkPSJNMTIuNzUgMTkuNUMxMC40MSAxOS41IDguNSAxNy41OSA4LjUgMTUuMjVDOC41IDEyLjkxIDEwLjQxIDExIDEyLjc1IDExQzE1LjA5IDExIDE3IDEyLjkxIDE3IDE1LjI1QzE3IDE3LjU5IDE1LjA5IDE5LjUgMTIuNzUgMTkuNVpNMTIuNzUgMTIuNUMxMS4yMyAxMi41IDEwIDEzLjczIDEwIDE1LjI1QzEwIDE2Ljc3IDExLjIzIDE4IDEyLjc1IDE4QzE0LjI3IDE4IDE1LjUgMTYuNzcgMTUuNSAxNS4yNUMxNS41IDEzLjczIDE0LjI3IDEyLjUgMTIuNzUgMTIuNVoiIGZpbGw9IiMyNTQzNUIiLz4KPC9nPgo8L3N2Zz4K" width="20" height="20" alt=""></button>');};
+document.getElementById('rd-gen').addEventListener('click',function(ev){if(ev.target.closest('#rd-pref')){ev.stopImmediatePropagation();PF_SEM_MENU=true;pfAbrir('pref');}},true);
+rdGenChips();
+/* ---------- apps de música ---------- */
+function stLer(){var m={};try{m=JSON.parse(localStorage.getItem('radar-streams')||'{}')||{};}catch(e){}
+  if(state.source&&OB_STREAM[state.source]&&!m[state.source]&&!localStorage.getItem('radar-streams')) m[state.source]={em:Date.now()}; // quem conectou no cadastro já aparece vinculado
+  return m;}
+function stGrava(m){try{localStorage.setItem('radar-streams',JSON.stringify(m));}catch(e){}}
+// os ícones vêm do cadastro; os ids dos degradês e recortes ganham sufixo, senão apontam pra tela oculta e somem
+function stIcone(k){var b=document.querySelector('#ob [data-ob-stream="'+k+'"] .ob-plat-ic');if(!b) return '';var h=b.innerHTML,ids=[];h.replace(/id="([^"]+)"/g,function(m,i){ids.push(i);return m;});
+  ids.forEach(function(i){h=h.split('id="'+i+'"').join('id="'+i+'-st"').split('url(#'+i+')').join('url(#'+i+'-st)');});return h;}
+function stGostos(k){var w=OB_STREAM[k].w,p=state.profile||{};Object.keys(w).forEach(function(g){p[g]=Math.max(p[g]||0,w[g]);});state.profile=p;persist();render();}
+function stHtml(){var m=stLer(),ks=Object.keys(OB_STREAM).filter(function(k){return !!document.querySelector('#ob [data-ob-stream="'+k+'"]');}); // os mesmos apps do cadastro
+  return '<section class="pf-card st-card" aria-labelledby="st-t"><h2 class="pf-h" id="st-t">Apps de música</h2><ul class="st-lista">'+ks.map(function(k){var s=OB_STREAM[k],v=m[k];
+    return '<li class="st-it'+(v?' on':'')+'"><span class="st-ic">'+stIcone(k)+'</span><span class="st-tx"><b>'+esc(s.nome)+'</b>'+(v?'<small>'+ic('check','currentColor',12)+'Vinculado</small>':'')+'</span>'+
+      (v?'<span class="st-acoes"><button type="button" class="pf-link" data-st-ed="'+k+'">Editar</button><button type="button" class="pf-link st-x" data-st-x="'+k+'">Excluir</button></span>'
+        :'<button type="button" class="st-vinc" data-st-vinc="'+k+'">Vincular</button>')+'</li>';}).join('')+'</ul></section>';}
+function stRepinta(){var c=pfEl.querySelector('.st-card');if(c) c.outerHTML=stHtml();}
+function stVincular(k,b){var s=OB_STREAM[k];if(b){b.disabled=true;b.textContent='Conectando…';}
+  setTimeout(function(){var m=stLer();m[k]={em:Date.now()};stGrava(m);stGostos(k);if(!state.source||state.source==='manual') state.source=k;persist();
+    stRepinta();if(pfTela==='pref'){var g=pfEl.querySelector('.pf-card');if(g&&typeof pfRender==='function'){var y=pfEl.scrollTop;pfRender();pfEl.scrollTop=y;}}
+    toast('Seu '+s.nome+' está vinculado. Atualizamos seus gostos musicais.');},1200);}
+pfEl.addEventListener('click',function(ev){var b;
+  if(b=ev.target.closest('[data-st-vinc]')){stVincular(b.getAttribute('data-st-vinc'),b);return;}
+  if(b=ev.target.closest('[data-st-ed]')){var k=b.getAttribute('data-st-ed'),s=OB_STREAM[k];
+    openSheet('<h2 class="h3" id="sheet-title">'+esc(s.nome)+'</h2><div class="st-sheet"><button type="button" class="btn primary lg block" id="st-sync">Atualizar meus gostos</button><button type="button" class="btn secondary lg block" id="st-troca">Trocar de conta</button></div>',s.nome);
+    document.getElementById('st-sync').onclick=function(){stGostos(k);closeSheet();setTimeout(function(){var y=pfEl.scrollTop;pfRender();pfEl.scrollTop=y;},260);toast('Gostos atualizados com o seu '+s.nome+'.');};
+    document.getElementById('st-troca').onclick=function(){closeSheet();setTimeout(function(){stVincular(k,pfEl.querySelector('[data-st-ed="'+k+'"]'));},260);};return;}
+  if(b=ev.target.closest('[data-st-x]')){var k2=b.getAttribute('data-st-x'),s2=OB_STREAM[k2];
+    openSheet('<h2 class="h3" id="sheet-title">Excluir o vínculo com o '+esc(s2.nome)+'?</h2><p class="desc-lg muted">Seus gostos musicais continuam salvos.</p><div class="st-sheet"><button type="button" class="btn primary lg block" id="st-sim">Excluir vínculo</button><button type="button" class="btn ghost lg block" id="st-nao">Cancelar</button></div>','Excluir vínculo');
+    document.getElementById('st-nao').onclick=closeSheet;
+    document.getElementById('st-sim').onclick=function(){var m=stLer();delete m[k2];stGrava(m);if(state.source===k2){state.source='manual';persist();}closeSheet();stRepinta();toast('Vínculo com o '+s2.nome+' excluído.');};}});
+// entra na tela de preferências, logo depois de "Gostos musicais"
+var pfHtmlPref0=pfHtmlPref;
+pfHtmlPref=function(){var h=pfHtmlPref0(),i=h.indexOf('</section>')+'</section>'.length;return h.slice(0,i)+stHtml()+h.slice(i);};
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
