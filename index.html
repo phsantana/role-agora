@@ -3064,6 +3064,16 @@ html.cvr-on{overflow:hidden}
 .cvr-bt{flex:1;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#FFFFFF;font:600 15px/1 var(--body);cursor:pointer}
 .cvr-bt:active{background:rgba(255,255,255,.1)}
 @media (prefers-reduced-motion:reduce){.cvr,.cvr-knob{transition:none}}
+/* 01/01: o simulador de contexto sai da tela (o período e o clima vão pros eventos) */
+.motor-sim{display:none!important}
+.ev-ctx{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--text)}
+.ev-ctx svg{width:18px;height:18px;flex:none}
+/* Login em 2 etapas */
+#lg.lg-et1 .lg-campo:has(#lg-s),#lg.lg-et1 .lg-so-ent,#lg.lg-et1 .lg-conta{display:none}
+#lg.lg-et2 .lg-campo:has(#lg-u),#lg.lg-et2 .ob-ou,#lg.lg-et2 .lg-sociais,#lg.lg-et2 .lg-pe{display:none}
+#lg:not(.lg-et2) .lg-conta{display:none}
+.lg-conta{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--border);border-radius:999px;background:#FFFFFF}
+.lg-conta-u{flex:1;min-width:0;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9621,6 +9631,37 @@ ntItens=function(){var l=ntItens0();l.forEach(function(x){if(x.cat==='amigos'&&/
 pfEl.addEventListener('click',function(ev){var b=ev.target.closest('[data-nt]');if(!b) return;var x=NT_ATUAL[+b.getAttribute('data-nt')];if(!x||!x.convite) return;
   var e=findEvent(x.convite.ev);if(!e||!x.convite.a) return;ev.stopImmediatePropagation();ntSair(function(){cvAbrir({a:x.convite.a,e:e});});},true);
 
+// ===== 01/01: o simulador de contexto sai da tela; período e clima de cada rolê vão pros cards e pra tela do evento =====
+var EV_PERIODO={afternoon:'Tarde',happy_hour:'Happy hour',night:'Noite',late_night:'Madrugada'};
+function evPeriodo(d){if(!d||d.noTime) return '';var h=d.getHours();return h<5?EV_PERIODO.late_night:h<17?EV_PERIODO.afternoon:h<20?EV_PERIODO.happy_hour:EV_PERIODO.night;}
+function evCtxCurto(e){var p=evPeriodo(e.date),cl=climaDe(e.date);return (p?' • '+p:'')+(cl&&cl.max!=null?(p?', ':' • ')+cl.max+'°':'');}
+function evCtxIcone(cl){return !cl?'sol':cl.tempestade?'raio':cl.chuva?'chuva':/nuvens|nublado|encoberto/i.test(cl.resumo)?'nuvem':'sol';}
+var evHtml0=evHtml;
+evHtml=function(e,inAgenda){var h=evHtml0(e,inAgenda),q=quando(e.date),p=evPeriodo(e.date),cl=climaDe(e.date);
+  // a linha da data ("Neste sábado • 21h") ganha o período do rolê; o ícone dela vira o do clima do dia
+  var i=h.indexOf('<span>'+q);if(i<0) return h;var j=i+('<span>'+q).length;if(p) h=h.slice(0,j)+' • '+p+h.slice(j);
+  if(cl&&!e.quente){var cal=ic('cal','#405B70'),k=h.lastIndexOf(cal,i);if(k>=0&&i-k<=cal.length+2) h=h.slice(0,k)+ic(evCtxIcone(cl),'#405B70')+h.slice(k+cal.length);}
+  return h;};
+var renderEvScreen1=renderEvScreen;
+renderEvScreen=function(e){renderEvScreen1(e);var qd=evsEl.querySelector('.quando');if(!qd||qd.nextElementSibling&&qd.nextElementSibling.classList.contains('ev-ctx')) return;
+  var p=evPeriodo(e.date),cl=climaDe(e.date);if(!p&&!cl) return;
+  qd.insertAdjacentHTML('afterend','<p class="ev-ctx">'+ic(evCtxIcone(cl),'currentColor',18)+'<span>'+[p,cl?cl.max+'°, '+climaCurto(cl).toLowerCase():''].filter(Boolean).join(' • ')+'</span></p>');};
+
+/* ---------- Login em 2 etapas (só em "Entrar"): 1) e-mail ou usuário, 2) senha ---------- */
+(function(){var lg=document.getElementById('lg'),u=document.getElementById('lg-u'),s=document.getElementById('lg-s'),form=document.getElementById('lg-form'),bt=document.getElementById('lg-entrar'),h1=document.getElementById('lg-t');
+  if(!lg||!form) return;var et=1;
+  var campoS=s.closest('.lg-campo');campoS.insertAdjacentHTML('beforebegin','<div class="lg-conta" id="lg-conta"><span class="nh-ic cinza" style="width:24px;height:24px" aria-hidden="true"><span style="inset:5.21% 11.08%"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4LjY3OTkiIGhlaWdodD0iMjEuNSIgdmlld0JveD0iMCAwIDE4LjY3OTkgMjEuNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTkuMzM5ODQgMTEuNUM2LjE2OTg0IDExLjUgMy41ODk4NCA4LjkyIDMuNTg5ODQgNS43NUMzLjU4OTg0IDIuNTggNi4xNjk4NCAwIDkuMzM5ODQgMEMxMi41MDk4IDAgMTUuMDg5OCAyLjU4IDE1LjA4OTggNS43NUMxNS4wODk4IDguOTIgMTIuNTA5OCAxMS41IDkuMzM5ODQgMTEuNVpNOS4zMzk4NCAxLjVDNi45OTk4NCAxLjUgNS4wODk4NCAzLjQxIDUuMDg5ODQgNS43NUM1LjA4OTg0IDguMDkgNi45OTk4NCAxMCA5LjMzOTg0IDEwQzExLjY3OTggMTAgMTMuNTg5OCA4LjA5IDEzLjU4OTggNS43NUMxMy41ODk4IDMuNDEgMTEuNjc5OCAxLjUgOS4zMzk4NCAxLjVaIiBmaWxsPSIjMjU0MzVCIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE3LjkyOTkgMjEuNUMxNy41MTk5IDIxLjUgMTcuMTc5OSAyMS4xNiAxNy4xNzk5IDIwLjc1QzE3LjE3OTkgMTcuMyAxMy42NiAxNC41IDkuMzQwMDQgMTQuNUM1LjAxOTk5IDE0LjUgMS41IDE3LjMgMS41IDIwLjc1QzEuNSAyMS4xNiAxLjE2IDIxLjUgMC43NSAyMS41QzAuMzQgMjEuNSAwIDIxLjE2IDAgMjAuNzVDMCAxNi40OCA0LjE4OTk5IDEzIDkuMzQwMDQgMTNDMTQuNDkgMTMgMTguNjc5OSAxNi40OCAxOC42Nzk5IDIwLjc1QzE4LjY3OTkgMjEuMTYgMTguMzM5OSAyMS41IDE3LjkyOTkgMjEuNVoiIGZpbGw9IiMyNTQzNUIiLz4KPC9nPgo8L3N2Zz4K" alt=""></span></span><span class="lg-conta-u" id="lg-conta-u"></span><button type="button" class="lg-link" id="lg-trocar">Trocar</button></div>');
+  var cad=function(){return lg.classList.contains('cadastro');};
+  function vai(n){et=n;var c=cad();lg.classList.toggle('lg-et1',!c&&n===1);lg.classList.toggle('lg-et2',!c&&n===2);
+    if(!c){bt.textContent=n===1?'Continuar':'Entrar';h1.textContent=n===1?'Entre na sua conta':'Digite sua senha';document.getElementById('lg-conta-u').textContent=u.value.trim();}}
+  form.addEventListener('submit',function(ev){if(cad()||et!==1) return;ev.preventDefault();ev.stopImmediatePropagation();
+    if(!u.value.trim()){var er=document.getElementById('lg-u-e');er.textContent='Preencha seu e-mail ou usuário.';er.hidden=false;u.parentNode.classList.add('erro');u.setAttribute('aria-invalid','true');u.focus({preventScroll:true});return;}
+    vai(2);},true);
+  document.getElementById('lg-trocar').onclick=function(){s.value='';vai(1);};
+  document.getElementById('lg-voltar').addEventListener('click',function(ev){if(!cad()&&et===2){ev.stopImmediatePropagation();ev.preventDefault();s.value='';vai(1);}},true);
+  // volta pra etapa 1 ao abrir o login e ao trocar entre entrar e criar conta
+  new MutationObserver(function(){if(cad()) vai(1);else if(lg.hidden) vai(1);else if(!lg.classList.contains('lg-et1')&&!lg.classList.contains('lg-et2')) vai(1);}).observe(lg,{attributes:true,attributeFilter:['class','hidden']});
+  vai(1);})();
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
 
