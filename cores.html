@@ -3085,6 +3085,8 @@ html.cvr-on{overflow:hidden}
 /* 9) Salvar com ícone e texto */
 .ev-salvar.com-tx{width:auto;padding:0 20px;gap:8px;display:inline-flex;align-items:center;border-radius:999px;font:600 15px/1 var(--body)}
 .ev-salvar.com-tx svg{width:22px;height:22px;flex:none}
+/* marcado (Salvo): continua secundário, com fundo suave e check; o primário da barra é só o Bora */
+.ev-salvar.com-tx.on{background:rgba(201,46,19,.08);color:var(--action);border-color:var(--action)}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9699,8 +9701,8 @@ locais=function(){return locais0().filter(function(l){return !vEhCidade(l.k);});
 // 9) Salvar do evento com ícone e texto
 var renderEvScreen2=renderEvScreen;
 renderEvScreen=function(e){renderEvScreen2(e);var b=document.getElementById('ev-salvar');if(!b||b.classList.contains('com-tx')) return;
-  var on=b.classList.contains('on'),ok=b.querySelector('.ev-ok');if(ok) ok.remove();b.classList.add('com-tx');b.insertAdjacentHTML('beforeend','<span>'+(on?'Salvo':'Salvar')+'</span>');};
-
+  var on=b.classList.contains('on'),ok=b.querySelector('.ev-ok');if(ok) ok.remove();b.classList.add('com-tx');if(on){var sv=b.querySelector('svg');if(sv) sv.outerHTML=ic('check','currentColor',20);} // marcado: check no lugar do ícone, no estilo secundário (nunca dois primários lado a lado)
+  b.insertAdjacentHTML('beforeend','<span>'+(on?'Salvo':'Salvar')+'</span>');};
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
 
