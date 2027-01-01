@@ -1,6 +1,6 @@
 {
- "coletado": "2026-12-30",
- "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2026-12-30T10:45)",
+ "coletado": "2027-01-01",
+ "fonte": "Supabase do Rolê Agora (consulta_supabase.sql, 2027-01-01T04:22)",
  "V": {
   "varanda_boa_vista": {
    "name": "Varanda Boa Vista",
@@ -1520,7 +1520,8 @@
   "restaurante_estrela_gourmet": {
    "r08000ac8": "Sertanejo",
    "r7c5f2896": "Samba",
-   "r70a16fca": "Rock"
+   "r70a16fca": "Rock",
+   "re4a5d7d3": "Sertanejo"
   },
   "cat_sesi_de_presidente_prudente": {
    "r78312a91": "Evento Cultural",
@@ -1576,189 +1577,6 @@
   }
  },
  "rows": [
-  [
-   "r1b0a5cbe",
-   "Oscaraveio Rock Cover",
-   "estacao_foodpark",
-   "Rock",
-   "2026-12-30",
-   "18:00",
-   "oscaraveio-rock-cover",
-   2313
-  ],
-  [
-   "r5c752a14",
-   "Be Ogata",
-   "sal_grosso_choperia_e_petiscaria",
-   "Pop Rock",
-   "2026-12-30",
-   "18:00",
-   "be-ogata",
-   2730
-  ],
-  [
-   "r92655f80",
-   "Zilvan",
-   "magma_grill",
-   "Reggae",
-   "2026-12-30",
-   "18:00",
-   "zilvan",
-   2592
-  ],
-  [
-   "r78894e0d",
-   "Quarta Kids — Infantil",
-   "estacao_foodpark",
-   "evento",
-   "2026-12-30",
-   "19:30",
-   "quarta-kids-infantil",
-   0,
-   "ev-78894e0d"
-  ],
-  [
-   "r1f77c245",
-   "Resenha do Samba — Samba",
-   "choperia_colina_bancarios",
-   "evento",
-   "2026-12-30",
-   "20:00",
-   "resenha-do-samba-samba",
-   0,
-   "ev-1f77c245"
-  ],
-  [
-   "r775dae7c",
-   "Stereonatos",
-   "overdrive_music_bar",
-   "Rock",
-   "2026-12-30",
-   "20:00",
-   "stereonatos",
-   1177
-  ],
-  [
-   "ra8b30e4b",
-   "Samba E Suor",
-   "bar_da_onca",
-   "Samba",
-   "2026-12-30",
-   "20:00",
-   "samba-e-suor",
-   2327
-  ],
-  [
-   "rb44dc861",
-   "Resenha do Samba — Samba",
-   "choperia_colina_bancarios",
-   "evento",
-   "2026-12-30",
-   "20:00",
-   "resenha-do-samba-samba",
-   0,
-   "ev-b44dc861"
-  ],
-  [
-   "rc97633d1",
-   "DJ Misper",
-   "arapuca_bar",
-   "Eletrônica",
-   "2026-12-30",
-   "20:00",
-   "dj-misper",
-   1934
-  ],
-  [
-   "r9374748c",
-   "Tofano",
-   "choperia_colina_bancarios",
-   "Sertanejo",
-   "2026-12-31",
-   "12:00",
-   "tofano",
-   6481
-  ],
-  [
-   "r09d67d0e",
-   "DJ Hiran Hawk",
-   "new_york_lounge_nyl",
-   "Discotecagem",
-   "2027-01-01",
-   "01:00",
-   "dj-hiran-hawk",
-   3101
-  ],
-  [
-   "r117ae1c2",
-   "Gabbe",
-   "new_york_lounge_nyl",
-   "Discotecagem",
-   "2027-01-01",
-   "01:00",
-   "gabbe",
-   2115
-  ],
-  [
-   "r31af16d8",
-   "Dj Barakaty",
-   "new_york_lounge_nyl",
-   "Pop",
-   "2027-01-01",
-   "01:00",
-   "dj-barakaty",
-   1566
-  ],
-  [
-   "r352d266f",
-   "Heeyalt",
-   "new_york_lounge_nyl",
-   "Eletrônica",
-   "2027-01-01",
-   "01:00",
-   "heeyalt",
-   0
-  ],
-  [
-   "r3bb21911",
-   "Marília Bonfim",
-   "new_york_lounge_nyl",
-   "Discotecagem",
-   "2027-01-01",
-   "01:00",
-   "marilia-bonfim",
-   2643
-  ],
-  [
-   "r7940cc75",
-   "DJ FRENESI",
-   "new_york_lounge_nyl",
-   "Samba",
-   "2027-01-01",
-   "01:00",
-   "dj-frenesi",
-   7926
-  ],
-  [
-   "rad813211",
-   "Afrodeus",
-   "new_york_lounge_nyl",
-   "Eletrônica",
-   "2027-01-01",
-   "01:00",
-   "afrodeus",
-   3375
-  ],
-  [
-   "reacc36c0",
-   "Mariah Bernardes Maia",
-   "new_york_lounge_nyl",
-   "Discotecagem",
-   "2027-01-01",
-   "01:00",
-   "mariah-bernardes-maia",
-   563945
-  ],
   [
    "r561b1378",
    "Lucas & Kaike",
@@ -1818,6 +1636,16 @@
    "15:00",
    "nos-somos-do-interior",
    0
+  ],
+  [
+   "re4a5d7d3",
+   "Andreo E Henrique",
+   "restaurante_estrela_gourmet",
+   "Sertanejo",
+   "2027-01-02",
+   "17:00",
+   "andreo-e-henrique",
+   2162
   ],
   [
    "r2b0953cf",
