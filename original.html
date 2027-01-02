@@ -3053,17 +3053,23 @@ html.cvr-on{overflow:hidden}
 .cvr-d{font-size:15px;line-height:1.5;color:rgba(255,255,255,.78);margin:12px 0 0;max-width:320px}
 .cvr-det{margin-top:12px;border:0;background:none;color:#fff;font:600 15px/1.4 var(--body);text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
 .cvr-pe{display:flex;flex-direction:column;gap:12px;padding:12px 24px calc(24px + env(safe-area-inset-bottom,0px))}
-.cvr-sl{--p:0;position:relative;height:72px;border-radius:999px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cvr-sl::before{content:"";position:absolute;inset:0;background:var(--action);opacity:calc(var(--p) * .5);pointer-events:none}
-.cvr-knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;border:0;background:var(--action);display:grid;place-items:center;cursor:grab;touch-action:none;transition:transform .25s ease;z-index:1}
-.cvr-knob svg{width:24px;height:24px}
-.cvr-knob:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.cvr-sl-tx{font:700 16px/1 var(--body);color:#fff;position:relative}
-.cvr-sl-set{position:absolute;right:24px;color:rgba(255,255,255,.55);font-size:22px;letter-spacing:-2px}
+.cvr-aceitar{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px}
+.cvr-aceitar svg{width:20px;height:20px}
 .cvr-dupla{display:flex;gap:12px}
 .cvr-bt{flex:1;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 15px/1 var(--body);cursor:pointer}
 .cvr-bt:active{background:rgba(255,255,255,.1)}
-@media (prefers-reduced-motion:reduce){.cvr,.cvr-knob{transition:none}}
+/* movimento dos cards: entram girando e depois flutuam */
+.cvr.on .cvr-am{animation:cvr-in-a .7s cubic-bezier(.2,.8,.2,1) both,cvr-flut-a 4.2s ease-in-out .7s infinite}
+.cvr.on .cvr-ev{animation:cvr-in-b .8s cubic-bezier(.2,.8,.2,1) .1s both,cvr-flut-b 4.8s ease-in-out .9s infinite}
+.cvr.on .cvr-bol{animation:cvr-pop .5s cubic-bezier(.34,1.56,.64,1) both,cvr-bob 3s ease-in-out infinite}
+.cvr.on .cvr-bol.b1{animation-delay:.45s,1s}.cvr.on .cvr-bol.b2{animation-delay:.55s,1.4s}.cvr.on .cvr-bol.b3{animation-delay:.65s,1.8s}
+@keyframes cvr-in-a{from{opacity:0;transform:translate(-60px,30px) rotate(-30deg)}to{opacity:1;transform:rotate(-12deg)}}
+@keyframes cvr-in-b{from{opacity:0;transform:translate(60px,40px) rotate(28deg)}to{opacity:1;transform:rotate(9deg)}}
+@keyframes cvr-flut-a{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-9deg) translateY(-8px)}}
+@keyframes cvr-flut-b{0%,100%{transform:rotate(9deg) translateY(0)}50%{transform:rotate(6deg) translateY(-10px)}}
+@keyframes cvr-pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+@keyframes cvr-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.cvr{transition:none}.cvr.on .cvr-am,.cvr.on .cvr-ev,.cvr.on .cvr-bol{animation:none}}
 /* 01/01: o simulador de contexto sai da tela (o período e o clima vão pros eventos) */
 .motor-sim{display:none!important}
 .ev-ctx{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--text)}
@@ -9211,7 +9217,7 @@ function cvAbrir(o){// o: {a: amigo, e: rolê}
     '<h2 class="cvr-t" id="cvr-t"><em>'+esc(a.n)+'</em> te chamou pro rolê</h2>'+
     '<p class="cvr-d">'+esc(nomeCurto(e.name,40))+' • '+esc(capt(quandoCompleto(e.date)))+(e.venue?' • '+esc(e.venue):'')+'</p>'+
     '<button type="button" class="cvr-det" id="cvr-det">Ver detalhes do rolê</button></div>'+
-    '<div class="cvr-pe"><div class="cvr-sl" id="cvr-sl"><button type="button" class="cvr-knob" id="cvr-ok" aria-label="Aceitar o convite">'+ic('heart','#fff',22)+'</button><span class="cvr-sl-tx">Aceitar</span><span class="cvr-sl-set" aria-hidden="true">›››</span></div>'+
+    '<div class="cvr-pe"><button type="button" class="btn primary lg block cvr-aceitar" id="cvr-ok">'+ic('heart','#fff',20)+'Aceitar</button>'+
       '<div class="cvr-dupla"><button type="button" class="cvr-bt" id="cvr-talvez">Talvez</button><button type="button" class="cvr-bt" id="cvr-nao">Recusar</button></div></div>';
   cvEl.hidden=false;document.documentElement.classList.add('cvr-on');requestAnimationFrame(function(){cvEl.classList.add('on');});
   var fecha=function(cb){cvEl.classList.remove('on');document.documentElement.classList.remove('cvr-on');document.removeEventListener('keydown',esc1,true);
@@ -9222,13 +9228,8 @@ function cvAbrir(o){// o: {a: amigo, e: rolê}
   document.getElementById('cvr-talvez').onclick=function(){cvGrava(id,'talvez');if(!state.going[e.id]){snapshotGoing(e);persist();render();}fecha(function(){toast('Salvo na agenda como talvez. Avisamos '+a.n+'.');});};
   document.getElementById('cvr-nao').onclick=function(){cvGrava(id,'nao');fecha(function(){toast('Tudo bem. Avisamos '+a.n+' que dessa vez não rola.');});};
   document.getElementById('cvr-det').onclick=function(){fecha(function(){openEvent(e.id);});};
-  // arrastar a bolinha até o fim aceita; um toque também aceita
-  var kn=document.getElementById('cvr-ok'),sl=document.getElementById('cvr-sl'),x0=null,dx=0,max=0,moveu=false;
-  kn.addEventListener('pointerdown',function(ev){x0=ev.clientX;dx=0;moveu=false;max=sl.clientWidth-kn.offsetWidth-12;kn.setPointerCapture(ev.pointerId);kn.style.transition='none';});
-  kn.addEventListener('pointermove',function(ev){if(x0==null) return;dx=Math.max(0,Math.min(max,ev.clientX-x0));if(dx>4) moveu=true;kn.style.transform='translateX('+dx+'px)';sl.style.setProperty('--p',(dx/max).toFixed(2));});
-  kn.addEventListener('pointerup',function(){if(x0==null) return;x0=null;kn.style.transition='';if(!moveu||dx>max*.7){kn.style.transform='translateX('+max+'px)';setTimeout(aceita,180);}else{kn.style.transform='';sl.style.setProperty('--p',0);}});
-  kn.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();aceita();}});
-  setTimeout(function(){kn.focus({preventScroll:true});},120);}
+  document.getElementById('cvr-ok').onclick=aceita;
+  setTimeout(function(){var b=document.getElementById('cvr-ok');if(b) b.focus({preventScroll:true});},120);}
 // notificação "quer ir com você em …" abre o convite
 var ntItens0=ntItens;
 ntItens=function(){var l=ntItens0();l.forEach(function(x){if(x.cat==='amigos'&&/^quer ir com você em /.test(x.tx)){var aid=x.id.split(':')[1];x.convite={a:galAmigo(aid),ev:x.ev};}});return l;};
@@ -9339,13 +9340,13 @@ function cvNovo(){var amg=(GAL&&GAL.amigos||[]),l=cvLista(),ja={};l.forEach(func
   var e=base[Math.floor(Math.random()*Math.min(base.length,12))],a=amg[Math.floor(Math.random()*amg.length)],x={a:a.id,ev:e.id,em:Date.now()};
   var todos=null;try{todos=JSON.parse(localStorage.getItem('radar-convites')||'[]');}catch(er){todos=[];}todos.push(x);cvSalva(todos);cvBadge();return x;}
 function cvAbrirItem(x){var e=findEvent(x.ev),a=galAmigo(x.a);if(e&&a) cvAbrir({a:a,e:e});}
-// simulação: de tempos em tempos um amigo manda um convite (no app real, chega quando um amigo convida)
-var cvUlt=Date.now();
-setInterval(function(){try{
-  if(typeof RT_AV!=='undefined'&&RT_AV.convite===false) return;if(!lgLogado()||!homeOpen||document.hidden) return;
+// simulação do protótipo: um convite chega UMA vez, num momento aleatório (20 s a 2 min com a Home aberta); no app real ele aparece assim que o amigo envia
+var CV_DEMO_EM=Date.now()+20000+Math.floor(Math.random()*100000);
+var cvDemoT=setInterval(function(){try{
+  if(localStorage.getItem('radar-cv-demo')){clearInterval(cvDemoT);return;}
+  if(typeof RT_AV!=='undefined'&&RT_AV.convite===false) return;if(Date.now()<CV_DEMO_EM||!lgLogado()||!homeOpen||document.hidden) return;
   if(rtAberto||!cvEl.hidden||sheet.classList.contains('open')||pfOpen||evsOpen||vsOpen||arOpen||galOpen||mnOpen||!document.getElementById('ob').hidden) return;
-  if(Date.now()-cvUlt<(cvUlt===0?0:4*6e4)) return;cvUlt=Date.now();var x=cvNovo();if(x) cvAbrirItem(x);}catch(e){}},15000);
-cvUlt=Date.now()-3*6e4; // o primeiro convite chega ~1 min depois de abrir o app
+  var x=cvNovo();if(!x) return;localStorage.setItem('radar-cv-demo','1');clearInterval(cvDemoT);cvAbrirItem(x);}catch(e){}},5000);
 // o convite respondido some dos pendentes
 var cvGrava0=cvGrava;cvGrava=function(id,r){cvGrava0(id,r);cvBadge();if(pfOpen&&pfTela==='convites'){var y=pfEl.scrollTop;pfRender();pfEl.scrollTop=y;}};
 
