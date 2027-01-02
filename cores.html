@@ -3149,6 +3149,8 @@ html.cvr-on{overflow:hidden}
 .cvr-painel .cvr-pe{align-self:stretch;padding:8px 0 calc(24px + env(safe-area-inset-bottom,0px))}
 .cvr .cvr-bt{border-color:var(--action);color:var(--action);background:transparent}
 .cvr .cvr-bt:active{background:rgba(201,46,19,.08)}
+/* modo edição dos gostos: sem barra de progresso */
+#ob.ob-editando .ob-prog{visibility:hidden}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9899,6 +9901,28 @@ var cvAbrirFundo=cvAbrir;
 cvAbrir=function(o){cvAbrirFundo(o);var inn=cvEl.querySelector('.cvr-in'),pe=cvEl.querySelector('.cvr-pe');if(!inn||!pe||cvEl.querySelector('.cvr-painel')) return;
   var p=document.createElement('div');p.className='cvr-painel';['.cvr-t','.cvr-d','.cvr-det'].forEach(function(q){var n=inn.querySelector(q);if(n) p.appendChild(n);});
   p.appendChild(pe);cvEl.appendChild(p);};
+
+// ===== 02/01: "Editar" dos gostos musicais abre a mesma etapa de gostos do cadastro (modo edição) e volta pras preferências =====
+var OB_EDIT=false;
+function obEditarGostos(){var ob=document.getElementById('ob');OB_EDIT=true;
+  abrirOnboarding(false);obOrdem=['1'];
+  var p=state.profile||{};obSel=Object.keys(p).sort(function(a,b){return p[b]-p[a];});obFonte=null;
+  var m=document.getElementById('ob-man'),bt=document.getElementById('ob-manual');m.hidden=false;document.getElementById('ob-foot1').hidden=false;bt.setAttribute('aria-expanded','true');bt.textContent='Esconder a lista de gêneros';
+  ob.classList.add('ob-editando');renderObChips();obPasso('1');
+  var nx=document.getElementById('ob-next');nx.firstChild.nodeValue='Salvar gostos';}
+function obFimEdicao(salvar){var ob=document.getElementById('ob');if(!OB_EDIT) return;OB_EDIT=false;
+  if(salvar&&obSel.length){obSalvarGosto();render();if(homeOpen&&typeof renderHome==='function') renderHome();}
+  ob.classList.add('sai');document.documentElement.classList.remove('ob-on');setTimeout(function(){ob.hidden=true;ob.classList.remove('sai','ob-editando');
+    var nx=document.getElementById('ob-next');if(nx&&nx.firstChild) nx.firstChild.nodeValue='Continuar';},350);
+  if(pfOpen&&pfTela==='pref'){var y=pfEl.scrollTop;pfRender();pfEl.scrollTop=y;}
+  if(salvar) toast('Gostos musicais atualizados.');}
+// conectar um app de música no modo edição também salva e volta (no cadastro ele seguiria pra cidade)
+var obPassoEd=obPasso;
+obPasso=function(n){if(OB_EDIT&&String(n)==='2'){obFimEdicao(true);return;}obPassoEd(n);};
+document.getElementById('ob').addEventListener('click',function(ev){if(!OB_EDIT) return;
+  if(ev.target.closest('#ob-next')){ev.stopImmediatePropagation();if(obSel.length) obFimEdicao(true);return;}
+  if(ev.target.closest('.ob-volta,.ob-voltar')&&ev.target.closest('[data-step="1"]')){ev.stopImmediatePropagation();obFimEdicao(false);}},true);
+pfEl.addEventListener('click',function(ev){if(ev.target.closest('#pf-gostos')){ev.stopImmediatePropagation();ev.preventDefault();obEditarGostos();}},true);
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
