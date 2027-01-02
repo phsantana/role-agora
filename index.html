@@ -3115,6 +3115,14 @@ html.cvr-on{overflow:hidden}
 .cv-st.ok{background:rgb(227,241,232);color:rgb(20,92,52)}
 .cv-st.tv{background:rgb(250,238,206);color:rgb(138,94,10)}
 .cv-st.no{background:rgb(238,240,243);color:rgb(92,92,92)}
+/* topo do evento (Figma 11 Evento) */
+.ev-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;min-height:24px}
+.ev-top-am{display:flex;align-items:center;gap:4px;min-width:0}
+.ev-top-am .sp-avs .ga-av{width:24px;height:24px;font-size:10px;border:1.5px solid var(--page,#FEF6E6);margin-left:-8px;box-sizing:content-box}
+.ev-top-am .sp-avs .ga-av:first-child{margin-left:0}
+.ev-top-am span:last-child,.ev-top-cl{font-size:12px;line-height:1.5;color:rgb(37,67,91);white-space:nowrap}
+.ev-top-cl{flex:none}
+.evs .evh-mais .evh-tags{margin:0 0 8px}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9810,6 +9818,18 @@ pfRender=function(){if(pfTela!=='convites') return pfRenderCv();
   pfEl.querySelectorAll('[data-cv]').forEach(function(b){b.onclick=function(){var p=b.getAttribute('data-cv').split('|'),x={a:p[0],ev:p[1]};
     if(!cvSt(x)){cvAbrirItem(x);return;}PF_SEM_MENU=true;pfOpen=false;pfEl.classList.remove('open');pfEl.setAttribute('aria-hidden','true');syncScreenLock();openEvent(x.ev);};});};
 cvBadge();
+
+// ===== 02/01: topo da tela do evento no layout do Figma (11 Evento, 2520:122951) =====
+// 1) linha com os amigos que vão (esquerda) e o clima (direita), no lugar do "3 mil fãs"; 2) nome e lugar; 3) data e hora; 4) tags e depois a descrição
+var renderEvScreenTopo=renderEvScreen;
+renderEvScreen=function(e){renderEvScreenTopo(e);var tx=evsEl.querySelector('.evh-tx'),h1=evsEl.querySelector('#evs-title');if(!tx||!h1) return;
+  ['.evh-olho','.ev-ctx','.evh-tx>.sp','.evs .sp'].forEach(function(q){evsEl.querySelectorAll(q).forEach(function(n){if(!n.closest('.ev-top')) n.remove();});});
+  var s=spAmigos('ev'+e.id),cl=climaDe(e.date),esq='',dir='';
+  if(s.quem.length) esq='<div class="ev-top-am">'+spAvs(s)+'<span>'+(s.total===1?'1 amigo vai':s.total+' amigos vão')+'</span></div>';
+  if(cl) dir='<span class="ev-top-cl" title="'+esc(cl.resumo)+'">'+climaEmoji(cl)+' '+esc(climaCurto(cl))+' • '+cl.max+'°C</span>';
+  if(esq||dir) h1.insertAdjacentHTML('beforebegin','<div class="ev-top">'+(esq||'<span></span>')+dir+'</div>');
+  var mais=evsEl.querySelector('.evh-mais'),tags=mais&&mais.querySelector('.evh-tags'),desc=mais&&mais.querySelector('.evh-desc');
+  if(tags&&desc&&tags.compareDocumentPosition(desc)&Node.DOCUMENT_POSITION_PRECEDING) mais.insertBefore(tags,desc);};
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
