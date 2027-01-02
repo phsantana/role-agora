@@ -3149,8 +3149,12 @@ html.cvr-on{overflow:hidden}
 .cvr-painel .cvr-pe{align-self:stretch;padding:8px 0 calc(24px + env(safe-area-inset-bottom,0px))}
 .cvr .cvr-bt{border-color:var(--action);color:var(--action);background:transparent}
 .cvr .cvr-bt:active{background:rgba(201,46,19,.08)}
-/* modo edição dos gostos: sem barra de progresso */
+/* modo edição dos gostos: só a busca e os chips (os apps de música já estão nas preferências) */
 #ob.ob-editando .ob-prog{visibility:hidden}
+#ob.ob-editando [data-step="1"] .ob-sub,#ob.ob-editando .ob-plats,#ob.ob-editando .ob-ou-man,#ob.ob-editando #ob-manual{display:none!important}
+#ob.ob-editando .ob-man{margin-top:16px}
+#ob.ob-editando [data-step="1"] .ob-body{justify-content:flex-start;padding-top:8px;margin-top:0}
+#ob.ob-editando [data-step="1"] .ob-h{margin-top:0}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9908,11 +9912,12 @@ function obEditarGostos(){var ob=document.getElementById('ob');OB_EDIT=true;
   abrirOnboarding(false);obOrdem=['1'];
   var p=state.profile||{};obSel=Object.keys(p).sort(function(a,b){return p[b]-p[a];});obFonte=null;
   var m=document.getElementById('ob-man'),bt=document.getElementById('ob-manual');m.hidden=false;document.getElementById('ob-foot1').hidden=false;bt.setAttribute('aria-expanded','true');bt.textContent='Esconder a lista de gêneros';
-  ob.classList.add('ob-editando');renderObChips();obPasso('1');
+  ob.classList.add('ob-editando');var h=document.getElementById('ob-t1');h.dataset.orig=h.dataset.orig||h.textContent;h.textContent='Seus gostos musicais';
+  renderObChips();obPasso('1');
   var nx=document.getElementById('ob-next');nx.firstChild.nodeValue='Salvar gostos';}
 function obFimEdicao(salvar){var ob=document.getElementById('ob');if(!OB_EDIT) return;OB_EDIT=false;
   if(salvar&&obSel.length){obSalvarGosto();render();if(homeOpen&&typeof renderHome==='function') renderHome();}
-  ob.classList.add('sai');document.documentElement.classList.remove('ob-on');setTimeout(function(){ob.hidden=true;ob.classList.remove('sai','ob-editando');
+  ob.classList.add('sai');document.documentElement.classList.remove('ob-on');setTimeout(function(){ob.hidden=true;ob.classList.remove('sai','ob-editando');var h=document.getElementById('ob-t1');if(h.dataset.orig) h.textContent=h.dataset.orig;
     var nx=document.getElementById('ob-next');if(nx&&nx.firstChild) nx.firstChild.nodeValue='Continuar';},350);
   if(pfOpen&&pfTela==='pref'){var y=pfEl.scrollTop;pfRender();pfEl.scrollTop=y;}
   if(salvar) toast('Gostos musicais atualizados.');}
