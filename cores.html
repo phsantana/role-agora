@@ -3133,6 +3133,22 @@ html.cvr-on{overflow:hidden}
 .nh-chip.chip-pv{display:inline-flex;align-items:center;gap:6px;border:1.5px solid transparent;background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(90deg,#C92E13,#C98703,#F0A103) border-box;color:#C92E13}
 .nh-chip.chip-pv svg{width:14px;height:14px;flex:none}
 .nh-chip.chip-pv[aria-pressed="true"]{background:linear-gradient(90deg,#C92E13,#C98703,#F0A103) border-box;color:#FFFFFF;border-color:transparent}
+/* Convite: fundo de raios azul e creme com textura de papel */
+.cvr{color:var(--text);background:repeating-conic-gradient(from -4deg at 50% 30%,rgb(47,124,195) 0deg 6.5deg,rgb(75,146,207) 6.5deg 8deg,rgb(238,231,214) 8deg 14.5deg,rgb(231,223,203) 14.5deg 16deg)}
+.cvr .cvr-am,.cvr .cvr-ev-tx{color:rgb(255,255,255)}
+.cvr::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cvr>*{position:relative}
+.cvr .cvr-in{justify-content:center;padding-bottom:16px}
+.cvr .cvr-eye{background:rgb(248,238,218);color:rgb(9,43,70);padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(82,38,12,.15)}
+.cvr .cvr-cards{margin:20px 0 0}
+.cvr-painel{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;background:rgb(255,255,255);border-radius:32px 32px 0 0;padding:24px 24px 0;box-shadow:0 -10px 30px rgba(82,38,12,.18)}
+.cvr .cvr-t{color:rgb(9,43,70);font-size:28px;max-width:320px}
+.cvr .cvr-t em{color:var(--action)}
+.cvr .cvr-d{color:rgb(37,67,91);margin-top:8px}
+.cvr .cvr-det{color:rgb(9,43,70);margin-top:4px}
+.cvr-painel .cvr-pe{align-self:stretch;padding:8px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.cvr .cvr-bt{border-color:var(--action);color:var(--action);background:transparent}
+.cvr .cvr-bt:active{background:rgba(201,46,19,.08)}
 
 
 /* ================= Estilo original do app com a Paleta Brasileira Modernista (2288:26132) ================= */
@@ -9877,6 +9893,12 @@ function renderNhGostar(base){base=base.filter(function(e){return !e.meu;});
   document.getElementById('nh-gostar').hidden=!base.length;}
 if(homeOpen&&typeof renderNh==='function'){nhGen=null;try{renderNh();}catch(e){}}
 rdGenChips();
+
+// ===== 02/01: convite com fundo de raios (azul e creme, textura de papel); texto e ações num painel branco embaixo =====
+var cvAbrirFundo=cvAbrir;
+cvAbrir=function(o){cvAbrirFundo(o);var inn=cvEl.querySelector('.cvr-in'),pe=cvEl.querySelector('.cvr-pe');if(!inn||!pe||cvEl.querySelector('.cvr-painel')) return;
+  var p=document.createElement('div');p.className='cvr-painel';['.cvr-t','.cvr-d','.cvr-det'].forEach(function(q){var n=inn.querySelector(q);if(n) p.appendChild(n);});
+  p.appendChild(pe);cvEl.appendChild(p);};
 
 // boas-vindas: "Criar uma conta" vai direto pro cadastro
 (function(){var b=document.getElementById('it-criar');if(!b) return;b.onclick=function(){document.getElementById('it-comecar').click();setTimeout(function(){var c=document.getElementById('lg-criar');if(c) c.click();},60);};})();
